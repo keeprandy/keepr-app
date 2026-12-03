@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-03T22:22:27.731Z",
+  "repository": "keeprandy/keepr-app",
+  "branch": "release/production-2026-12-03-checkpoint",
+  "artifactCommit": "70d05315f17b5256eabc95a3959dd074f7f9cd1e",
+  "artifactCommitUrl": "https://github.com/keeprandy/keepr-app/commit/70d05315f17b5256eabc95a3959dd074f7f9cd1e",
+  "deploymentId": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "backend": "jjzjuqxysucqutgjnrkk",
+  "verification": {
+    "remoteBranchHeadMatchesArtifactCommit": true,
+    "remoteManifestReadBack": true,
+    "archiveChunksGitBlobIdsMatched": 21,
+    "restoredArtifactFilesMatched": 3294,
+    "authoredSourceInputsMatched": 41,
+    "bundleSha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962",
+    "productionChanged": false,
+    "databaseChanged": false
+  },
+  "limitations": [
+    "Authored source snapshot is partial; exact deployed artifact is complete.",
+    "Ten inherited public-link dist/index.html shells differ from static shell; preserved and recorded, not repaired."
+  ]
+}

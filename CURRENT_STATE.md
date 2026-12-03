@@ -4,7 +4,7 @@
 
 - Andy requested a GitHub checkpoint of the promoted release before further planning work. Dedicated branch: `release/production-2026-12-03-checkpoint`.
 - Exact backup: [release checkpoint](releases/production-2026-12-03/README.md); [production pointer](RELEASE_BASELINE.md). All 3,294 packaged files restore with matching SHA256, including the approved browser bundle. 41 hash-matched authored inputs/migrations are included separately; complete rebuildable Expo source equivalence is not established.
-- All 21 archive chunks uploaded through GitHub and their returned Git blob IDs match the locally computed identities. Exact checkpoint is on this release branch; final commit/branch verification is recorded in the follow-up checkpoint receipt.
+- GitHub checkpoint complete: artifact commit `70d05315f17b5256eabc95a3959dd074f7f9cd1e` on `release/production-2026-12-03-checkpoint`. All 21 archive chunks have matching server-returned Git blob IDs; remote branch and manifest independently read back. Fresh restore verifies 3,294 files and 41 authored inputs. Receipt: `docs/releases/2026-12-03/github-checkpoint.json`. This local development checkout stays on its original branch/HEAD with unrelated work preserved; use the remote release checkpoint for recovery.
 - Fresh restoration check found ten inherited public-link `dist/index.html` shell mismatches. Renderer prefers that shell over root `index.html`; record as an existing release issue. Archive remains exact. Do not silently fix or redeploy while checkpointing.
 - Original checkout and dirty work remain intact; no app runtime files, database data, production settings or aliases changed during this checkpoint.
 
