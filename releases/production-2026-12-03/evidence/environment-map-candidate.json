@@ -1,0 +1,72 @@
+{
+  "createdAt": "2026-12-03T21:49:39.679Z",
+  "status": "place-metadata-deployed-schema-and-controls-verified",
+  "directory": "/Users/andydrake/keepr/.local-env/continuity-environment-20261203-r6",
+  "output": "/Users/andydrake/keepr/.local-env/continuity-environment-20261203-r6/.vercel/output",
+  "parentDeployment": {
+    "id": "dpl_Ajv6zVz3NaiMT1EZpMXjKbcyR54h",
+    "url": "https://keepr-d7e5jdrby-see-you-then.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "automaticDomainPromotion": false,
+    "aliases": []
+  },
+  "bundle": "index-05cf029e2be9241aab3a7a6f847c595f.js",
+  "bundleSha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962",
+  "changedModule": 3878,
+  "unchangedModuleDefinitions": 2435,
+  "productionChanged": false,
+  "deployment": {
+    "id": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+    "url": "https://keepr-6maei6mf2-see-you-then.vercel.app",
+    "alias": "https://keepr-continuity-preview-see-you-then.vercel.app",
+    "state": "READY",
+    "automaticDomainPromotion": false
+  },
+  "limitations": [
+    "Short links require a map-provider redirect to a full pin/address URL; place-ID-only provider lookup is not enabled.",
+    "Delete Place needs separately prepared owner-safe database support; no Delete action enabled."
+  ],
+  "sourceFiles": [
+    {
+      "file": "lib/environmentPlaces.mjs",
+      "sha256": "55e585b68f0aac7efa594962c8aa2048117542c90c9ae7f92f95103affd9dbfc"
+    },
+    {
+      "file": "lib/placeMapImport.mjs",
+      "sha256": "0e219b65e8005cec1cd532ddd1d52b25d35f8e5b230dc4a6747dd03d8d314091"
+    },
+    {
+      "file": "lib/placeMapClient.js",
+      "sha256": "178773155077c0149436d22e85be7e985614308747918cee7171d930085e1060"
+    },
+    {
+      "file": "components/EnvironmentPlaces.js",
+      "sha256": "f87f2315f34d5edbcf1b857710252dbdaeed47c66671162a424774fb0432390e"
+    },
+    {
+      "file": "components/EnvironmentWorkspace.js",
+      "sha256": "dd1485164aa3afc487cb88c7a0567875d6bace66759e9e985a7303c2ab6810b2"
+    },
+    {
+      "file": "api/environment/location.js",
+      "sha256": "9b79d1236425ee185087cd29b304d748b1157a79e6a1e0a72d51831d419a5a95"
+    }
+  ],
+  "verification": {
+    "databaseMigration": "20261203220000",
+    "databaseVerificationReceipt": "place-metadata-database-verification.json",
+    "isolatedPostgresMetadataChecksPassed": true,
+    "mapLocationChecksPassed": 10,
+    "deployedNewPlaceShowsDealerAndOemHq": true,
+    "deployedNewPlaceShowsRoutineContext": true,
+    "combinedMapPlaceholderRemoved": true,
+    "newBusinessRowsWrittenByAgent": false,
+    "actualNewMetadataUserSaveVerified": false
+  },
+  "userReportedAcceptance": {
+    "fullAppleMapsLinkSaved": true,
+    "savedPinOpensOnMap": true,
+    "shorterLinkStillUnverified": true
+  }
+}

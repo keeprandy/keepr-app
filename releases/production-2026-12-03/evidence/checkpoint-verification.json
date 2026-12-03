@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-12-03T22:20:29.858Z",
+  "exactArtifactRestore": {
+    "passed": true,
+    "files": 3294,
+    "bundleSha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962"
+  },
+  "deploymentShellCheck": {
+    "passed": false,
+    "exitCode": 1,
+    "findings": [
+      "functions/api/og/h/[slug].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/hub-card/[slug].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/invite/[slug].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/invite-card/[slug].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/k/[kac].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/k-card/[kac].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/message/[token].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/message-card/[token].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/system/[kac]/[nodeId].func/dist/index.html: app scripts differ from static shell",
+      "functions/api/og/system-card/[kac]/[nodeId].func/dist/index.html: app scripts differ from static shell"
+    ],
+    "reason": "Inherited exact-release nested public function shells differ; public renderer prioritizes dist/index.html. Not corrected in an exact checkpoint."
+  },
+  "productionChanged": false,
+  "databaseChanged": false,
+  "sourceSnapshotComplete": false
+}

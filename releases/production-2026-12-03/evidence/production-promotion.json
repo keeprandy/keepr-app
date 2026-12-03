@@ -1,0 +1,36 @@
+{
+  "promotedAt": "2026-12-03T21:54:12.079395+00:00",
+  "authorization": "Andy: Let\u2019s promote it (explicitly repeated)",
+  "deploymentId": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "liveUrl": "https://app.keeprhome.com",
+  "fixedDeploymentUrl": "https://keepr-6maei6mf2-see-you-then.vercel.app",
+  "rollbackDeploymentId": "dpl_usfvdXKFEzbCisT16Cn89EQr6vkx",
+  "bundle": "index-05cf029e2be9241aab3a7a6f847c595f.js",
+  "bundleSha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962",
+  "sourceHead": "18314cdb39797f77c465681bb4f06e359d580795",
+  "sourceState": "uncommitted bounded changes; exact artifact promoted without rebuild",
+  "verification": {
+    "promotionAliasesCompleted": true,
+    "liveHtmlReferencesExactBundle": true,
+    "liveBundleSha256Matches": true,
+    "analyticsUnauthenticatedStatus": 401,
+    "locationGetStatus": 405,
+    "apiDataProject": "jjzjuqxysucqutgjnrkk",
+    "signedInEnvironmentLoaded": true,
+    "savedAssetEnvironmentsLoaded": 11,
+    "newPlaceTypeAndNotesControlsVisible": true,
+    "dashboardActiveCount": 11,
+    "dashboardArchivedCount": 1,
+    "directSignupVisualVerification": "Existing authenticated session redirected; HTTP shell and bundle checked only",
+    "businessWritesDuringSmoke": false
+  },
+  "notes": "Promotion approved with remaining broader release verification gaps documented; do not represent all gates as certified.",
+  "remainingLimitations": [
+    "Full Garage/Other transfer and role-appropriate Remove parity incomplete",
+    "Participant handoff email worker remains disabled; actual delivery unverified",
+    "Fresh confirmed signup attribution receipt unverified",
+    "Controlled pending reviewed Inbox acceptance, approved-document reconciliation and fresh selected-hero handoff remain open",
+    "Place deletion and shorter shared-map-link behavior incomplete",
+    "Source changes uncommitted; exact prebuilt deployment and bundle hashes recorded"
+  ]
+}

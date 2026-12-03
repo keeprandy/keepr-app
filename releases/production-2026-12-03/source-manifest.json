@@ -1,0 +1,170 @@
+{
+  "note": "Hash-matched authored release inputs from retained receipts, not a complete rebuildable Expo source tree. The exact artifact is authoritative.",
+  "files": [
+    {
+      "file": "components/AssetPortfolioFilters.js",
+      "sha256": "7e1027855a79a6428b51592e9a893712a88b4870923110ccaee15de4f6b86b60"
+    },
+    {
+      "file": "lib/assetPortfolioProjection.mjs",
+      "sha256": "5504f5200975d1e54ad399c95030a536ebf93edb3925640885c2ec6f711e9de9"
+    },
+    {
+      "file": "hooks/useAssetHandoffs.js",
+      "sha256": "e928044e211cad22d7bdfbedb85c32e164b6c1c5422690f6edc053bdec62d17f"
+    },
+    {
+      "file": "components/RemoveAssetDialog.js",
+      "sha256": "3465ce099bfcd622f10767cc55850bfd93f5556bf07629aa3dd2df722b0d029e"
+    },
+    {
+      "file": "components/AssetContinuityActions.js",
+      "sha256": "bae5f6a57310fde9ac15077aeb6e2a55072b236f9c142d8bb934757fcc8bf755"
+    },
+    {
+      "file": "components/AssetLifecycleSettings.js",
+      "sha256": "3eb4bcf6d4b443f12044706d0d6689b6c31772f93433142b1baaa113980a2a71"
+    },
+    {
+      "file": "lib/assetArchiveService.mjs",
+      "sha256": "3022317e5193cc45d12e44272420744e8d3bb83e59049e195b8636b4a667bc78"
+    },
+    {
+      "file": "components/OwnerAssetRemoval.js",
+      "sha256": "4e0262b9b15da1c80cfb622b2f9e97ac5dca4d1a48cec168843572ad18b125dc"
+    },
+    {
+      "file": "lib/reviewedOwnerHandoff.js",
+      "sha256": "54659d6163e73f562ad3f11cbaa69d800d45a08f061ac6bdb728d876c8965cee"
+    },
+    {
+      "file": "components/TransferOwnershipModal.js",
+      "sha256": "0286f7842346394a4328c3e526910e4707b4f62858d4d5f5b2f8c0ad2066a2ab"
+    },
+    {
+      "file": "lib/assetTransferPreview.js",
+      "sha256": "a29510573861b207b6ad4cc7b261da962ef0a4d61dffa8c6c61fdfcdff07ac89"
+    },
+    {
+      "file": "components/ReviewedOwnerTransferModal.js",
+      "sha256": "81af7f7cb3293e0c56b1ab342d6f6e6278a3a9616f6b8cea22e13af4a496d9cc"
+    },
+    {
+      "file": "components/AssetHandoffList.js",
+      "sha256": "863c2ff09d96e04b2438f622ae4a11e53fbb7375f18e9396eecd72508a2cf6af"
+    },
+    {
+      "file": "supabase/migrations/20261130190000_reviewed_owner_handoff.sql",
+      "sha256": "0f47e5bb82e32883f0333e2e4b4fc3f654db0c1296362874bcec6b73f53461b6"
+    },
+    {
+      "file": "supabase/migrations/20261202160000_continuity_retained_chapters_and_updates.sql",
+      "sha256": "da621d94667faac4b99025f9f7b01812a0d421d68f528c49ad260b1a84dde804"
+    },
+    {
+      "file": "api/public-node/[kac]/[nodeId].js",
+      "sha256": "ea746d1506b9917742e013adcead821eed79bbb25f4f82698cf8315dc98cf746"
+    },
+    {
+      "file": "lib/publicOwnershipBoundary.mjs",
+      "sha256": "3e0a721bd43d5d03e3ad219f831400927307f05e5df141c922cf4e8691476ea9"
+    },
+    {
+      "file": "api/continuity/deliver-notifications.js",
+      "sha256": "1a575b97d53724897cfc5dadcc19f2e92338f8016610542f0bac3371c1f6eaee"
+    },
+    {
+      "file": "lib/handoffNoticeDelivery.mjs",
+      "sha256": "3e605ff5a7e7e8e0fbf78c4064f8a89d45a82de2808ef1aacab38e7c5893a9fe"
+    },
+    {
+      "file": "lib/retainedStoryPresentation.mjs",
+      "sha256": "1ad8759c2ef8bc88130cda3582047ce50ff8a85c6b940680d14ea1b5a60e3fe1"
+    },
+    {
+      "file": "screens/ArchivedOwnershipStoryScreen.js",
+      "sha256": "9c3d75cc5355d4d91eb064f4ef69e2b1a2c9863e75495c55f9c51c79636e99d5"
+    },
+    {
+      "file": "components/AssetActionDialog.js",
+      "sha256": "6a4af3e87da758390776c9598a21aca5add97d4f4273a7400022dbcace18e410"
+    },
+    {
+      "file": "components/ReviewedHandoffReviewDialog.js",
+      "sha256": "98937a17df4befb31dc3fa2f82fcc0d5943db637ce9682cb848d8506cb7be3f5"
+    },
+    {
+      "file": "supabase/migrations/20261202220000_reviewed_handoff_preserve_approved_hero.sql",
+      "sha256": "5aedf6e37ff484dda43f3b6405e8e8d98627cb10ed4f3cc7598b6b43718f8eba"
+    },
+    {
+      "file": "lib/authEntry.mjs",
+      "sha256": "175244a55848bfd4bb6c81fa29c5095140603fce68a80edaf381b88ffb0cdffe"
+    },
+    {
+      "file": "lib/marketingAttribution.js",
+      "sha256": "40fc0d7ab3e0f8783f09ddb2996b7a28d6f22e661a973a84600e859870355918"
+    },
+    {
+      "file": "lib/analytics.web.js",
+      "sha256": "df83b956692aa18365c7e92c242c173e3e4f2432294bae3c59502db49baa67e4"
+    },
+    {
+      "file": "lib/signupAnalytics.mjs",
+      "sha256": "3708afcf05a59de18adfac41407c4d7c4ff3bd2dfa827fdf2ddb132d9ce1e306"
+    },
+    {
+      "file": "lib/signupAnalyticsClient.js",
+      "sha256": "62b64e579f0124b5cb0b72f4772daaa17c46ee3a71ab26e0741d3942e46a58f4"
+    },
+    {
+      "file": "lib/verifiedSignupEvent.mjs",
+      "sha256": "f871383e8166e1a6721faa5bf2907926d144e461d47e06db652973f0e9349fd6"
+    },
+    {
+      "file": "components/AdminAnalyticsStatus.js",
+      "sha256": "63fadf332bd9a2e35bb285de4ddefe09805e115e2e7a42da8387a504e89fe163"
+    },
+    {
+      "file": "scripts/assemble-posthog-candidate.cjs",
+      "sha256": "4e29fa46023857855867a08f9526d1c0ec10da13973d8498324b51b60de8a6a1"
+    },
+    {
+      "file": "lib/environmentPlaces.mjs",
+      "sha256": "55e585b68f0aac7efa594962c8aa2048117542c90c9ae7f92f95103affd9dbfc"
+    },
+    {
+      "file": "lib/placeMapImport.mjs",
+      "sha256": "0e219b65e8005cec1cd532ddd1d52b25d35f8e5b230dc4a6747dd03d8d314091"
+    },
+    {
+      "file": "lib/placeMapClient.js",
+      "sha256": "178773155077c0149436d22e85be7e985614308747918cee7171d930085e1060"
+    },
+    {
+      "file": "components/EnvironmentPlaces.js",
+      "sha256": "f87f2315f34d5edbcf1b857710252dbdaeed47c66671162a424774fb0432390e"
+    },
+    {
+      "file": "components/EnvironmentWorkspace.js",
+      "sha256": "dd1485164aa3afc487cb88c7a0567875d6bace66759e9e985a7303c2ab6810b2"
+    },
+    {
+      "file": "api/environment/location.js",
+      "sha256": "9b79d1236425ee185087cd29b304d748b1157a79e6a1e0a72d51831d419a5a95"
+    },
+    {
+      "file": "api/analytics/signup.js",
+      "sha256": "6545850b997f13741bc7b14182c2444e93e4f5047b054ac0b6e0763767040107"
+    },
+    {
+      "file": "assets/kog/member-node-default.png",
+      "sha256": "7982c0f7c1e3b267c2cd75818f1da3e593d4e5198a5b98072c056651dad121ef"
+    },
+    {
+      "file": "supabase/migrations/20261203220000_environment_place_types_and_context.sql",
+      "sha256": "9e620691ffb580b4ec9ac6bd41162825759957a13508946c1942b96106876182",
+      "verification": "Installed migration evidence in place-metadata-database-verification.json"
+    }
+  ]
+}

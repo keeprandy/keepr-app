@@ -1,0 +1,33 @@
+[
+  {
+    "path": "/auth?mode=signup",
+    "status": 200,
+    "project": null,
+    "htmlReferencesExpectedBundle": true
+  },
+  {
+    "path": "/environment",
+    "status": 200,
+    "project": null,
+    "htmlReferencesExpectedBundle": true
+  },
+  {
+    "path": "/_expo/static/js/web/index-05cf029e2be9241aab3a7a6f847c595f.js",
+    "status": 200,
+    "project": null,
+    "sha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962",
+    "matchesExpected": true
+  },
+  {
+    "path": "/api/analytics/signup",
+    "status": 401,
+    "project": "jjzjuqxysucqutgjnrkk",
+    "htmlReferencesExpectedBundle": false
+  },
+  {
+    "path": "/api/environment/location",
+    "status": 405,
+    "project": "jjzjuqxysucqutgjnrkk",
+    "htmlReferencesExpectedBundle": false
+  }
+]

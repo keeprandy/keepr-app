@@ -1,0 +1,18 @@
+{
+  "project": "jjzjuqxysucqutgjnrkk",
+  "version": "20261203220000",
+  "approval": "Andy explicitly approved in chat",
+  "migrationSha256": "9e620691ffb580b4ec9ac6bd41162825759957a13508946c1942b96106876182",
+  "execution": "Authenticated Supabase SQL Editor; transaction plus migration version/name ledger insert",
+  "result": "Success. No rows returned",
+  "independentVerification": {
+    "migration_records": 1,
+    "notes_column": true,
+    "types_validated": true,
+    "rls_enabled": true,
+    "owner_policies": 1
+  },
+  "businessRowsWritten": false,
+  "fallbackReason": "Local PostgreSQL connection failed DNS resolution",
+  "queryUrl": "https://supabase.com/dashboard/project/jjzjuqxysucqutgjnrkk/sql/ad03cf10-02d7-4d19-ac12-4e9cc6105ede"
+}
