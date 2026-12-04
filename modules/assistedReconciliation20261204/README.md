@@ -1,3 +1,36 @@
+# KAI Gmail relationship monitoring — private candidate, December 4, 2026
+
+Current increment replaces the manual receipt-selection overlay with a separate Gmail connection on the existing company's primary Work view. The older assisted-reconciliation notes below are historical; their SQL is not installed and their review UI is not mounted in this candidate.
+
+## Current implementation and boundaries
+
+- Exact December 3 recovered artifact plus module 1615 overlay and new module 4902; 2,435 unrelated module definitions preserved. See assembly.json. Full Expo source equivalence is not established.
+- Private URL: http://localhost:8220/pros. Production database target: jjzjuqxysucqutgjnrkk. Production app and existing Google login remain unchanged. No staging database used.
+- Separate Google OAuth web client in project keepr-493911, exact callback http://localhost:8220/api/kai-mailbox/callback, gmail.readonly only. Google API enabled, testing audience retained, approved test user configured. Client secret and production backend credential saved outside source with 0600 permissions; backend credential validated with a limit=0 request returning no customer rows.
+- Google consent and monitoring are distinct. Connection alone reads no mail. Explicit contact monitoring grant checks new incoming/outgoing messages after authorization, every 30 seconds while this private server runs. Pause, reconnect, account change and disconnect invalidate old jobs; disconnect removes encrypted tokens.
+- Conservative rule-based Pool/cover/closing pilot, not general model extraction. Existing owned provider, assets, Systems, Actions and saved PDF content supply context. Ambiguous work stays unassigned for review. Existing documents are compared by content; new mail with new status is retained even if its attachment was already saved.
+- Only new private existing event_inbox drafts may be created after an explicit monitoring grant. No Action/date/status/Plan/amount/completion mutation, no Gmail send/edit, no provider sharing. Source Gmail links and bounded excerpts support review. New PDF files are not uploaded; original Gmail links remain available. Pure duplicates and unrelated mail are ignored.
+- Server authentication and owner/target checks are independent of proposed classifications. Owner-bound encrypted SQLite vault and replay ledger are private local state, excluded from GitHub. Account isolation, CSRF, replay, disconnect races and failed capture recovery have automated fixture tests.
+
+## Verification and outstanding work
+
+- 22 automated mailbox/repository tests PASS on December 4. They use synthetic Gmail/HTTP/DB adapters; real two-account RLS and live Gmail processing are not certified by these tests.
+- No real Gmail consent, token, monitoring grant or automatic Inbox write has yet been verified. Main Work UI on port 8220 still needs authenticated owner walkthrough. Gmail end-to-end, live replay, ambiguous/unrelated mail and disconnect require acceptance evidence.
+- Earlier detached servers lost their per-command outbound network proxy. Foreground persistent command sessions resolve the credential validation failure. Do not bypass proxy/network controls. Old detached port 8220 must be stopped by its owner before replacing it; the agent cannot signal that older process under current permissions.
+- Local worker is not a deployed scheduler. Hosted private deployment needs durable server-side encrypted storage and background execution; a static Vercel preview alone is insufficient. No production deployment or external Google rollout performed.
+- Source email boundary is now an explicitly authorized saved provider contact, not arbitrary mailbox discovery. The owner sees the broader Google read-only grant and Keepr's narrower application boundary. Historical mail is not silently processed.
+- HTML-only messages, broad attachment ingestion, push/history sync, Calendar adapter, general provider discovery and production distributed jobs remain future work. Payment receipts never imply settlement or completed work.
+
+## Run and recover
+
+Restore releases/production-2026-12-03 using scripts/restore-production-release.cjs into candidate/.local-env/baseline, then run node source/assemble.cjs. Assembly asserts the baseline hash and unchanged unrelated modules. Start PORT=8220 node source/server.mjs in a persistent foreground command session. Runtime dependencies resolve from the existing Keepr checkout; Node 24 supplies node:sqlite. Keep private env, AES key and SQLite state outside source control. Run node --test source/mailbox/mailbox.test.mjs source/mailbox/repository.test.mjs.
+
+The private credential setup utility is an internal one-shot masked operator transfer, not a product UI. It checks project/role and validates the credential without customer rows before saving. Never paste credentials into chat, commit them, expose them in a frontend bundle, or save them into browser password managers.
+
+---
+
+## Historical assisted-review increment
+
 # KAI assisted receipt reconciliation — private candidate, December 4, 2026
 
 Owner-initiated review inside the existing KeeprPro detail screen. Reuses the signed-in Keepr session, existing Inbox source, original PDF storage object, saved provider, asset/System and existing Action. The next step is owner sign-in and live read-only acceptance, followed by a separate decision on the guarded database installation. This candidate is not a deployed Gmail integration.

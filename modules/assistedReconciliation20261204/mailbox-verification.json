@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "preview": "http://localhost:8220/pros",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "productionDeployed": false,
+  "schemaChanged": false,
+  "existingGoogleLoginChanged": false,
+  "googleConfiguration": "separate private testing client; API enabled; readonly scope; approved tester configured",
+  "privateBackendConfiguration": "saved 0600 and validated with limit=0; no customer rows returned",
+  "automatedTests": {
+    "passed": 22,
+    "failed": 0,
+    "adapters": "synthetic Gmail/HTTP/DB"
+  },
+  "liveGmailConnected": false,
+  "monitoringEnabled": false,
+  "liveInboxWritesVerified": false,
+  "authenticatedCurrentUI": "pending",
+  "realTwoAccountTest": "pending",
+  "nextAction": "Replace detached port 8220 server with foreground session, owner sign-in, separate Google consent, then explicit contact monitoring grant and live acceptance."
+}

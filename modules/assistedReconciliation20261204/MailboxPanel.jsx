@@ -1,0 +1,43 @@
+function createMailboxPanel(React){
+ const {useState,useEffect,useRef}=React;
+ const style={background:'white',border:'1px solid #d9e3ed',borderRadius:14,padding:20,margin:'14px 0',fontFamily:'system-ui',color:'#18324b',lineHeight:1.5};
+ const button={padding:'10px 15px',minHeight:44,borderRadius:8,border:'1px solid #c9d9ee',background:'#edf4ff',color:'#184ba1',cursor:'pointer',marginRight:8,marginTop:8};
+ return function MailboxPanel({client,provider,navigation}){
+  const [state,setState]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[email,setEmail]=useState(''),[consent,setConsent]=useState(false);
+  const id=provider?.legacyIds?.[0]||provider?.id,generation=useRef(0);
+  async function call(path,body){const {data}=await client.auth.getSession();if(!data.session)throw Error('Sign in to Keepr.');const response=await fetch('/api/kai-mailbox/'+path+(body?'':'?provider='+encodeURIComponent(id)),{method:body?'POST':'GET',headers:{Authorization:'Bearer '+data.session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const result=await response.json();if(!response.ok){const messages={gmail_not_configured:'Gmail test credentials are not configured yet.',sign_in_required:'Sign in to Keepr again.',provider_email_required:'Select a saved provider contact email.',context_unavailable:'The background connection or ownership context is unavailable.',reconnect_required:'Reconnect Gmail to continue.'};throw Error(messages[result.error]||'The connection could not complete. No Action changes were made.');}return result;}
+  async function refresh(){const version=generation.current,next=await call('status');if(version!==generation.current)return;setState(next);setEmail(old=>next.relationship?.emails.includes(old)?old:next.relationship?.emails?.[0]||'');}
+  async function run(fn){setBusy(true);setError('');try{await fn();}catch(e){setError(e.message);}finally{setBusy(false);}}
+  useEffect(()=>{let active=true;generation.current++;setState(null);setError('');setConsent(false);if(!id)return;call('status').then(s=>{if(active){setState(s);setEmail(s.relationship?.emails?.[0]||'');}}).catch(()=>{if(active)setError('Connection status is unavailable.');});
+   // Status refresh does not read Gmail; only the separately granted server job does that.
+   const timer=setInterval(()=>{if(active)refresh().catch(()=>{});},15000);
+   const {data}=client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){active=false;generation.current++;setState(null);setConsent(false);}});
+   return()=>{active=false;generation.current++;clearInterval(timer);data.subscription.unsubscribe();};
+  },[id]);
+  const connection=state?.connection,grant=connection?.grants?.find(g=>g.provider===id&&g.enabled);
+  return <section aria-label="KAI provider mailbox connection" style={style}>
+   <h2 style={{fontSize:19,margin:'0 0 6px'}}>KAI · Keep this relationship current</h2>
+   <p>Notice new correspondence with {provider?.name}, check what is already saved, and bring new findings into your Keepr Inbox. No forwarding or per-message context selection.</p>
+   {!state?<p>{error||'Checking connection…'}</p>:<>
+    <p><strong>Gmail:</strong> {connection.email?connection.email+' · '+connection.state:'Not connected'}</p>
+    {state.relationship&&<p>Keepr context: {state.relationship.existingRecords} existing service records · {state.relationship.existingActions.length} open provider Actions. KAI uses these records to find the asset and System; uncertainty goes to review.</p>}
+    {!state.gmailConfigured&&<p role="status">The private Gmail test connection is awaiting Google OAuth configuration. Your current Google sign-in is unchanged.</p>}
+    {!state.backgroundReady&&<p role="status">Background access to Keepr is awaiting secure server configuration. Connecting your mailbox is unavailable until setup is complete.</p>}
+    <button style={button} disabled={busy||!state.gmailConfigured||!state.backgroundReady} onClick={()=>run(async()=>{const response=await call('connect',{});window.location.assign(response.authorizationUrl);})}>{connection.email?'Reconnect Gmail':'Connect Gmail'}</button>
+    {connection.email&&<button style={button} disabled={busy} onClick={()=>run(async()=>{await call('disconnect',{});setConsent(false);await refresh();})}>Disconnect Gmail</button>}
+    {connection.state==='connected'&&!grant&&<div>
+     <p><strong>Separate monitoring permission</strong></p>
+     <label>Provider email <select aria-label="Provider email to monitor" value={email} onChange={e=>{setEmail(e.target.value);setConsent(false);}} style={{display:'block',padding:10,width:'100%',maxWidth:460}}>{!state.relationship?.emails.length&&<option value="">Add a provider email to this saved relationship first</option>}{state.relationship?.emails.map(e=><option key={e}>{e}</option>)}</select></label>
+     <label style={{display:'flex',gap:10,marginTop:14}}><input type="checkbox" aria-label="Authorize provider mailbox monitoring" checked={consent} onChange={e=>setConsent(e.target.checked)}/>I authorize KAI to check new incoming and outgoing mail with this contact and create private Keepr Inbox reviews. This does not authorize changes to my Actions, dates, Plans, payments or completion.</label>
+     <p style={{fontSize:13}}>Google grants broader read-only mailbox access. Keepr enforces this selected-contact boundary. Monitoring begins with new mail after authorization and runs while Keepr is closed, while the private server is running.</p>
+     {!state.backgroundReady&&<p>Background access to Keepr is not configured for this candidate yet.</p>}
+     <button style={button} disabled={busy||!consent||!email||!state.backgroundReady} onClick={()=>run(async()=>{await call('monitor',{providerId:id,emails:[email],monitorConsent:'read-new-provider-mail-and-create-inbox-reviews'});setConsent(false);await refresh();})}>Enable monitoring for this relationship</button>
+    </div>}
+    {grant&&<div><p><strong>Monitoring new mail:</strong> {grant.emails.join(', ')}. New findings require review; Action changes remain off.</p><button style={button} disabled={busy} onClick={()=>run(async()=>{await call('pause',{providerId:id});await refresh();})}>Pause monitoring</button><button style={button} onClick={()=>navigation.navigate('Notifications')}>Open Keepr Inbox</button></div>}
+    <p>Last successful check: {connection.last_sync?new Date(connection.last_sync).toLocaleString('en-US',{timeZone:'America/Detroit'}):'None yet'}{connection.error?' · Attention: '+connection.error.replaceAll('_',' '):''}</p>
+   </>}
+   {state&&error&&<p role="alert" style={{color:'#9c2525'}}>{error}</p>}
+  </section>;
+ };
+}
+module.exports={createMailboxPanel};
