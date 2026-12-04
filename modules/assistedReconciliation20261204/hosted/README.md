@@ -1,3 +1,11 @@
+# Hosted storage concurrency correction
+
+Live safe diagnostic identified state_open_BlobPreconditionFailedError. Status polling previously acquired and wrote the same lease as mutations. Status and idle cron now inspect committed encrypted state without writes. Mutating lease-acquisition conflicts return a busy response rather than a generic service failure. The Blob adapter uses head() metadata ETags for conditional writes and brackets uncached downloads with metadata checks; it never pairs stale bytes with a newer write version. The configured server-only Blob credential is explicitly passed to the SDK. No unconditional overwrite or access widening was introduced.
+
+39 synthetic tests pass, including no writes during status/idle cron and canonical metadata ETag consistency. These are regression checks; actual hosted authorization must be retried and verified after this deployment. Google hosted callback is saved and verified; mailbox remains unconnected and monitoring remains off.
+
+---
+
 # Build and copy correction
 
 The cached restore failure is fixed: each build restores and verifies all 3,294 archived files into a fresh empty directory, then preserves any older generated cache aside and uses the fresh copy. A build against a deliberately incomplete cached directory passed locally. Assembly runs with the module as its working directory. This does not modify the approved release archive or private vault.

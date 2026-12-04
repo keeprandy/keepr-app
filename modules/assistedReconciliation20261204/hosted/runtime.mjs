@@ -30,6 +30,15 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
   else if(url.pathname!=='/api/kai-mailbox/callback'){await repository.authenticate(req.headers.authorization?.match(/^Bearer ([A-Za-z0-9._-]+)$/)?.[1]);}
  }catch{return fail(401,'sign_in_required');}
  const state=new DurableState({blob:blob||await vercelBlobAdapter(),key});
+ // UI polling must never compete with connection changes for a write lease.
+ if(req.method==='GET'&&(url.pathname.endsWith('/status')||cron)){
+  let view;try{view=await state.inspect();}catch{return fail(503,'mailbox_service_unavailable');}
+  const readStore=new MailboxStore(':memory:',key);restore(readStore,view.rows);
+  try{if(cron&&!readStore.jobs().length){res.writeHead(200,{'Content-Type':'application/json'});res.end('{"ok":true}');return;}
+   if(!cron){const gmail=gmailFactory({clientId:env.KEEPR_GMAIL_CLIENT_ID,clientSecret:env.KEEPR_GMAIL_CLIENT_SECRET,baseUrl:origin});const routes=new MailboxRoutes({store:readStore,gmail,repository,baseUrl:origin});await routes.handle(req,res,url);return;}
+  }finally{readStore.close();}
+ }
+
  // Buffer route output: a successful response is released only AFTER durable save.
  let stage='state_open';
  let status=200,headers={},body='';const buffered={setHeader:(k,v)=>{headers[k]=v;},writeHead:(s,h={})=>{status=s;Object.assign(headers,h);},end:(s='')=>{body=String(s);}};
