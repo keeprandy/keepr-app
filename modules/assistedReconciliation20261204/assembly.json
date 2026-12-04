@@ -1,0 +1,18 @@
+{
+  "baselineDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "baselineSha256": "630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "sourceEquivalence": "exact recovered artifact plus bounded authored overlay; no full Expo source equivalence",
+  "changedModules": [
+    1626
+  ],
+  "addedModules": [
+    4900,
+    4901
+  ],
+  "unrelatedModulesPreserved": 2435,
+  "bundle": "index-d0d700c6497056255c7ab045bc3bb4f9.js",
+  "bundleSha256": "6126833c617529bd6300edd21904bfacbcbcf9b3621f6167657352b146925a9d",
+  "writeFunctionsInstalled": false,
+  "productionDeployed": false
+}

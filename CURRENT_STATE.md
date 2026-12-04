@@ -1,5 +1,14 @@
 # Keepr current work
 
+## Assisted provider reconciliation — December 4, 2026
+
+- Approved bounded increment: owner-initiated review first; existing receipt and closing Action; explicit Pool System confirmation; provider identity unresolved. No monitoring, dates/scheduling/Plan changes, settlement or completion assumptions.
+- Private candidate: http://localhost:8216/pros, existing KeeprPro detail module plus bounded overlay, exact December 3 artifact baseline. Database target production jjzjuqxysucqutgjnrkk, reads only. Root dirty checkout preserved; isolated authored inputs in modules/assistedReconciliation20261204 on feature/kai-assisted-reconciliation-20261204.
+- 19 isolated PostgreSQL/domain tests PASS, 3,294 recovered artifact files verified, 2,435 unrelated modules byte-preserved. Running candidate bundle matches assembly SHA256. Browser loads existing login; authenticated owner review and mobile/keyboard remain unverified.
+- Guarded SQL is prepared and fixture-tested, NOT installed in production. Live approval disabled. Final read-only check confirms source/Action unchanged and new RPCs absent. No production deployment, Google login change, mailbox connection or customer data export.
+- Next: owner signs in to separate private local origin and reviews source/Action/Pool. Separately decide guarded database installation, then certify real two-account RLS, save/reload/replay/correction and evidence through existing entry points. Full Gmail/Outlook authorization, cross-transport document dedupe and complete Action-detail evidence projection remain unfinished.
+- Detailed source, boundaries, reproduction and acceptance: [candidate handoff](modules/assistedReconciliation20261204/README.md); [verification](modules/assistedReconciliation20261204/verification.json).
+
 ## Release checkpoint — December 3, 2026
 
 - Andy requested a GitHub checkpoint of the promoted release before further planning work. Dedicated branch: `release/production-2026-12-03-checkpoint`.

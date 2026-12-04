@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-04",
+  "privatePreview": "http://localhost:8216/pros",
+  "baselineDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "implementation": {
+    "existingKeeprProScreenOverlay": true,
+    "ownerInitiatedExistingInboxRead": true,
+    "selectedSourceAndOriginalPdfReferences": true,
+    "explicitExistingActionAndSystemSelection": true,
+    "exactProposedChanges": true,
+    "guardedSqlPrepared": true,
+    "productionSqlInstalled": false,
+    "mailboxOAuth": false,
+    "monitoring": false,
+    "productionDeployment": false
+  },
+  "passed": {
+    "isolatedPostgresqlAndDomainTests": 19,
+    "restoredArtifactFiles": 3294,
+    "verifiedPartialAuthoredInputs": 41,
+    "unchangedMetroModules": 2435,
+    "assembledBundleServedWithMatchingSha256": true,
+    "candidateBrowserLoadsExistingSignIn": true,
+    "finalReadOnlyCheckSourceAndActionUnchanged": true,
+    "finalReadOnlyCheckGuardedProductionRpcsAbsent": true
+  },
+  "blockedOrUnverified": [
+    "Owner sign-in on separate local candidate origin",
+    "Authenticated existing provider review and original PDF open",
+    "Desktop/mobile and keyboard interaction after sign-in",
+    "Authorized database migration installation",
+    "Real Supabase two-account authorization and RLS checks",
+    "Real save, persistence after reload, replay and correction",
+    "Complete Action detail/completion/export projection of new private evidence links",
+    "Gmail-original versus forwarded-copy content/provenance deduplication",
+    "Separate Gmail/Outlook OAuth and restricted-scope readiness"
+  ],
+  "secretsOrCustomerExportsCommitted": false,
+  "productionBusinessDataChanged": false,
+  "googleSignInChanged": false
+}

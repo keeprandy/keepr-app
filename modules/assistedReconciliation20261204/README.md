@@ -1,0 +1,62 @@
+# KAI assisted receipt reconciliation — private candidate, December 4, 2026
+
+Owner-initiated review inside the existing KeeprPro detail screen. Reuses the signed-in Keepr session, existing Inbox source, original PDF storage object, saved provider, asset/System and existing Action. The next step is owner sign-in and live read-only acceptance, followed by a separate decision on the guarded database installation. This candidate is not a deployed Gmail integration.
+
+## Exact baseline and target
+
+- Verified production alias: `app.keeprhome.com`, READY deployment `dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m`.
+- Exact recovered December 3 artifact: 3,294 files verified; 41 partial authored inputs verified. Browser bundle SHA256 `630ff219fac75f1935953d9bc79e88fd78477a4898760f0ce487eb9ac0348962`.
+- Parent GitHub recovery commit: `70d05315f17b5256eabc95a3959dd074f7f9cd1e` in `keeprandy/keepr-app`.
+- Database target: **production `jjzjuqxysucqutgjnrkk`**, owner-authenticated reads only in the running candidate. No hosted staging database, mailbox tokens, service-role credentials, production migration or publication.
+- This is an exact recovered artifact plus a bounded authored overlay. It is not a complete rebuildable Expo source baseline. Original root HEAD `18314cdb39797f77c465681bb4f06e359d580795` and 548 existing changed/untracked entries were preserved.
+- Candidate isolated under `.local-env/kai-assisted-reconciliation-20261204/`. Root Git worktree creation was denied by filesystem permissions; no escalation, reset, clean or unrelated commit attempted. Candidate source was initialized independently and is checkpointed separately.
+- Assembly changes only Metro module 1626 (existing KeeprPro detail) and adds modules 4900/4901. Every other module definition is byte-identical. `assembly.json` records output hashes.
+
+## Owner experience
+
+1. Open the existing private candidate Keepr app at `http://localhost:8216/pros`, sign in through existing Keepr authentication, and open the saved Amazing Pool provider. Localhost is a separate origin, so the production browser session is not copied.
+2. Select **Review existing Keepr Inbox**. This deliberate action reads the owner's recent Inbox metadata, existing provider-targeted open Actions and owned assets. No mail API is called. Name suggestions are not asserted provider identities.
+3. Select the existing forwarded receipt, existing closing Action, and explicitly select **Pool** among that asset's actual Systems.
+4. Select **Show evidence and proposed changes**. The component loads only that selected Inbox source's original plain text and stored attachment references. It never substitutes `ki_summary` or the unsafe legacy timeline prefill for source evidence. Open the original PDF using the existing owner-authenticated Storage policy and a short-lived signed URL.
+5. Review current/proposed receipt asset and System fields and the private evidence link to the existing Action. A separate checkbox confirms the Pool/receipt association. No amount extraction, invoice settlement, completed service, new Action, dates, scheduling, status, responsibility, Plan membership, organization identity merge, provider access or automation consent.
+6. **Approve these changes once is disabled in the live candidate** because production lacks the new guarded RPCs. The UI explicitly explains that nothing was applied. The SQL below is implemented and tested in isolated PostgreSQL, not installed in production. Existing source and Action remained unchanged in the final read-only production check.
+
+When an approved database target has these functions installed, preparation records a short-lived proposal and returns an authoritative current view; approval accepts only its ID and reviewed fingerprint. Execution links the same original PDF; it does not upload or regenerate a PDF. History and guarded reversal are exposed in the component. Original storage identity is retained privately so later Inbox promotion cannot erase the document pointer. Integration of this new evidence association into every existing Action detail/completion/export projection remains a follow-up; do not claim complete cross-entry-point evidence display yet.
+
+## Read and execution boundaries
+
+- No background job, interval, automatic reply reading, sending, mailbox editing, model invocation, Google/Microsoft authorization or Calendar dependency.
+- No Gmail/Calendar scopes added to sign-in. A future separate optional mailbox connection must have owner-bound OAuth, server-side revocable token storage and explicit selected-conversation access. Ongoing monitoring needs a separate explicit grant. ChatGPT's connector is not Keepr's mailbox connection.
+- Existing real records confirmed read-only: receipt still draft/unassigned, closing Action still open with its original deadline and provider target, Pool System still under the same owned Home. Customer IDs/content/documents/tokens are intentionally excluded from this checkpoint.
+- `reconciliation.REVIEW.sql` validates `auth.uid()` against source, Action, asset and private saved provider. System must belong to the owned asset; the existing Action must already target that provider. Original PDF must belong to that exact source; generated email-proof PDFs cannot substitute.
+- Narrow writes: `event_inbox.asset_id`, `event_inbox.system_id`; new private evidence association and approval/correction ledger. No existing Action field is updated. No raw mail, portal bearer URLs or credentials are copied into the ledger.
+- Fingerprints cover separate complete source, Action, asset, System, provider and selected attachment rows. Locks plus a reviewed expected fingerprint, expiry and status checks reject stale/mismatched proposals. Multiple-tab refresh cannot authorize a previously displayed stale view.
+- One transaction covers association, evidence and approval. Repeat approval returns the applied receipt without another write. Correction retains approval/undo timestamps and refuses changed records or another dependent association. Undone proposals are never automatically reapplied.
+- New tables have owner-only SELECT RLS; clients cannot directly insert/update/delete approval or evidence rows. Private validator has no authenticated/anonymous EXECUTE grant. Public RPCs deny anonymous calls. Existing deployed functions/grants are not modified by the proposed migration.
+- Cross-transport Gmail-original/forward dedupe is **not implemented** in this increment; replay protection concerns the same existing Inbox source and existing attachment. Filename alone is never used as a document identity.
+- Local server is loopback-only, has no tokens or backend mutation API, uses no request logging, and blocks analytics connections through CSP. It serves only the recovered static app and bounded bundle. Do not host it publicly or call it a protected Vercel deployment.
+
+## Validation
+
+19 PostgreSQL/domain tests pass using isolated PGlite PostgreSQL and synthetic rows. Tests cover exact field preservation, same-document reuse, replay, one-time consent, cross-owner reads/mutations, anonymous denial, raw-write denial, owner/asset/System/provider checks, source/PDF binding, stale source/Action/metadata, proposal expiry and multi-tab fingerprints, unsupported fields, transactional failure recovery, reversible history, and correction conflicts. Fixture role claims are not a live Supabase two-account certification.
+
+Artifact assembly verifies parent/output hashes, JavaScript parseability and 2,435 unchanged module definitions. Loopback HTTP serves the expected assembled bundle hash. Browser: existing Keepr sign-in screen loads in the candidate; no production session is copied. Authenticated native review flow, real Storage PDF open, desktop/mobile review interaction, production RLS under two actual accounts, applied writes after reload and correction in the real database remain **unverified**. These are acceptance blockers, not passes.
+
+## Reproduce and recover
+
+From the normal Keepr repository, first restore the verified release to a fresh candidate baseline directory using its archived restore script. Place these authored inputs in the candidate's `source/` directory:
+
+```sh
+node scripts/restore-production-release.cjs releases/production-2026-12-03 .local-env/kai-assisted-reconciliation-20261204/.local-env/baseline
+node --test .local-env/kai-assisted-reconciliation-20261204/source/reconciliation.test.mjs
+node .local-env/kai-assisted-reconciliation-20261204/source/assemble.cjs
+node .local-env/kai-assisted-reconciliation-20261204/source/server.mjs
+```
+
+Tests use the already-installed PGlite package at `/tmp/keepr-pglite-runtime/package/dist/index.js`; set `PGLITE_MODULE` to the installed package's `dist/index.js` elsewhere. Babel tools resolve through the existing Keepr dependencies. No package installation was performed. Do not run the review SQL against production as part of these commands.
+
+Stop the candidate server to remove the local overlay; production remains the original deployment. Restore the exact archive and rerun assembly for artifact recovery. The inherited public-link shell discrepancy remains outside this candidate, and no Vercel functions are redeployed.
+
+## Next action
+
+Andy signs in to the private local candidate, then validates the source/closing Action/Pool review. Separately decide the database installation and two-account verification target before enabling approval. After that, verify save, reload, replay, correction and existing Inbox/Action entry points. Mailbox OAuth, external Google rollout, subsequent reply monitoring, company partner activation and production publication are separate increments/decisions.
