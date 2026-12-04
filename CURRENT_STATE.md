@@ -1,5 +1,20 @@
 # Keepr current work
 
+## KAI Inbox Intelligence — explicit implementation request, December 4, 2026
+
+- Isolated executable preview `modules/kaiInboxIntelligence20261204/`, http://localhost:8215/kai-intelligence. Synthetic local SQLite staging only; no live mailbox, production writes, sign-in modifications or hosted deployment.
+- Separate Connected Apps/fixture connection, explicit one-thread watch, two-second background polling, exact structured-proposal checks and transactions, one existing Home/Pool Action, payment evidence without settlement, tentative versus provider-confirmed timing with unchanged due date, source/history, Inbox-shaped ambiguity/delay alerts, replay/forward dedupe, disconnect/reconnect and guarded latest-change undo.
+- 12 automated tests PASS; desktop browser flow PASS including two synthetic accounts. Pure existing OwnerHub/calendar and Inbox projection code reused. Local route mounted alongside recovered static app; native App.js/Settings route and real Supabase mutation integration NOT complete. Real OAuth, encrypted token vault, sender/MIME/model validation, RLS integration and real Gmail end-to-end remain unverified/unimplemented; preview clearly labels fixture mode.
+- Full boundaries, sources, changed paths, run commands, restricted-scope review and next action in module README. Checkpoint branch `feature/kai-inbox-intelligence-20261204`; do not promote this synthetic adapter as a production feature.
+
+## Agentic provider continuity — December 4, 2026
+
+- Andy approved moving from assistive to agentic continuity. First bounded increment is isolated at `modules/providerContinuity20261204/`; production remains unchanged.
+- Source inspection found `utils/emailToTimeline.js` removes all URLs/Jobber footers before extraction, generates unsupported completion/payment claims, and invents pump/heater specifications from keywords. Deployed artifact parity of this root helper remains unverified.
+- Executable candidate preserves exact-host HTTPS Jobber/LOU links before cleanup, labels private unsynchronized source evidence, retains cleaned text, and removes those generated claims. No inferred provider IDs, booking confirmation, new attachments, external calls or DB writes. Six focused tests PASS.
+- Local preview `http://localhost:8214/` verified in browser with synthetic LOU and Jobber examples. This is an evidence-review rehearsal, not production Inbox integration or a complete agentic executor. No staging database used. No release commit or deployment created.
+- Next: reconcile deployed Inbox/promotion source; carry evidence independently of the summary override and persist only through verified owner-private storage, preserving original attachment/message IDs. Then certify exact provider/asset matching and governed execution. See candidate README for boundaries and next steps.
+
 ## First provider bug — Admin classification, December 4, 2026
 
 - Andy prioritized the missing classification RPC before Orchestration V2. Use production DB only; no hosted staging. Amazing Poolz already exists; do not recreate it.

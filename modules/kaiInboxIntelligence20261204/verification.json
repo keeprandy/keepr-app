@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "mode": "local_fixture_staging",
+  "preview_url": "http://localhost:8215/kai-intelligence",
+  "baseline_deployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "browser": "PASS desktop fixture workflow",
+  "production_changed": false,
+  "live_mailbox_connected": false,
+  "existing_signin_changed": false,
+  "native_react_integration": "unfinished",
+  "real_google_oauth": "not configured or verified",
+  "source_hashes": {
+    "modules/kaiInboxIntelligence20261204/README.md": "9ebb9fd7c86e6447be36e14ba656cc8f13d8da006d1fe0dfb85a2f3a446a9833",
+    "modules/kaiInboxIntelligence20261204/engine.mjs": "2365feb916aae7e0eaf7614302ec722a3390b646c52325a8c0b1043db765022b",
+    "modules/kaiInboxIntelligence20261204/gmailAdapter.mjs": "21bc026b3463ac9cddaf4703aef9b17a876fb3cc81d73a8823f4ac17876abdbc",
+    "modules/kaiInboxIntelligence20261204/index.html": "6be41c30fe95043edda99d69d3e28a22e338d874338d7c5d02cb2e5547878ffb",
+    "modules/kaiInboxIntelligence20261204/intelligence.test.mjs": "93703c8235ffbb1580833744f5f879c0b3089ad4d0fd06f1e62101b70460e0ee",
+    "modules/kaiInboxIntelligence20261204/reuse/localInboxProjection.mjs": "e74fa37901078d64959722ec86c7e523a4b6d5062f610f889ffa84fafd9aec1d",
+    "modules/kaiInboxIntelligence20261204/reuse/ownerHubModel.mjs": "fe07e7badc0e6861101cc45c3678640709f80ba4948e6c948136217459d35437",
+    "modules/kaiInboxIntelligence20261204/reuse/ownershipCalendar.mjs": "8d241fee62c2082736dadf32a6c29b611f748fec630e41c824d6c7c3b9515434",
+    "modules/kaiInboxIntelligence20261204/server.mjs": "ca564670cef0ae00f04dcaea86b30b109f52e4cdb813a1cb36640bb3723f145d",
+    "modules/kaiInboxIntelligence20261204/ui.mjs": "775c974886155d1b93339c50ce7ff4add295fbfd1dca996a176bef8f6a0b92f1"
+  }
+}
