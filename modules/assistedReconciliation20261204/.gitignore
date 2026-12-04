@@ -3,3 +3,4 @@ hosted/public/
 .local-env/
 .env*
 *.sqlite*
+hosted/public-config.generated.json

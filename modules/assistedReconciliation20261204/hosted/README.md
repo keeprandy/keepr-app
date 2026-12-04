@@ -1,3 +1,29 @@
+# Current candidate revision
+
+The corrected hosted build extracts only the already-public production Supabase URL/anon key from the hash-verified archive into generated function config. The seven existing private server secrets are preserved. Public env vars are optional and must be Config if used. Generated config is excluded from GitHub.
+
+35 fixture tests pass. Repeated local build now handles read-only modes inherited by generated static copies. API rewrite path identity is explicitly preserved and tested. One-minute cron is configured for the separate private project's primary deployment; it cannot read Gmail without a connected mailbox and explicit monitoring grant. Registration and execution must be verified after deployment. The private OAuth callback still needs to be added to Google's NEW private client, and the Codex Google Cloud tab requires owner sign-in. Do not weaken project SSO or change original Google login.
+
+---
+
+# Configuration correction
+
+Andy reported duplicate-name errors for all seven private server variables, confirming those names already exist in the isolated project's Production target. EXPO_PUBLIC_* variables were rejected as Secret. Do not recreate or rotate the seven saved secrets. The hosted build now recovers its public Supabase URL/anon key from the hash-verified app bundle and includes them only as generated function config, so those two optional environment variables are not required. No server secret is embedded during build. The generated config is excluded from source control; the exact archived bundle makes it reproducible. Explicit environment overrides still work if the owner saved the two as Config.
+
+The duplicate error does not certify that the live backend uses the expected values; a new hosted deployment and authenticated API verification are still required. Chrome extension continues timing out even after user requested retry. Google Cloud is open in the Codex browser but requires owner's sign-in before adding the approved hosted callback.
+
+---
+
+# Latest setup status
+
+Owner explicitly approved hosted private setup. Private Blob store store_66JFhcbS7wmxTirJ was created through the approved Vercel dashboard session and verified PRIVATE, iad1, connected to keepr-kai-private with a server-only read/write token. Store connection variables appear in project settings. No mail state has been written.
+
+Environment creation through the connector returned 403. The approved private .env was imported through the dashboard into nine variables. Type Secret is selected and Production is selected; Save has NOT been verified. Chrome's form shows red key borders; native/extension controls then stopped responding. User was asked only for any displayed validation error, never secret values. Do not reimport duplicates without checking whether a save occurred. Local source/config files remain outside source control with 0600 permissions.
+
+Hosted callback addition to the separate Google client remains pending. Cron scheduling remains disabled. Existing login, production app and database schema remain unchanged. Do not report live Gmail connection, monitoring or Inbox capture as complete.
+
+---
+
 # Private hosted KAI Gmail candidate
 
 Separate Vercel project: keepr-kai-private (prj_aOSabLsWu1YKqR1ew7rHnDxT2qRU), team see-you-then. SSO protection is enabled on all deployments. This is separate from keepr-app and app.keeprhome.com. No production app alias or database schema change.

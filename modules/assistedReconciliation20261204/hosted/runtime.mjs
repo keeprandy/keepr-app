@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import {timingSafeEqual} from 'node:crypto';
 import {MailboxStore} from '../mailbox/store.mjs';
 import {Gmail} from '../mailbox/gmail.mjs';
@@ -14,11 +15,14 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
  const fail=(status,error)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify({error}));};
  const origin=env.KEEPR_MAILBOX_BASE_URL;
  if(!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin||''))return fail(503,'hosted_setup_required');
- const url=new URL(req.url,origin),cron=url.pathname==='/api/kai-mailbox/cron';
+ const url=new URL(req.url,origin);
+ if(url.pathname==='/api/index'){const route=url.searchParams.get('_kaiRoute');if(!['status','connect','callback','monitor','pause','disconnect','cron'].includes(route))return fail(404,'not_found');url.pathname='/api/kai-mailbox/'+route;}
+ const cron=url.pathname==='/api/kai-mailbox/cron';
  if(!url.pathname.startsWith('/api/kai-mailbox/'))return fail(404,'not_found');
  const key=Buffer.from(env.KEEPR_MAILBOX_ENCRYPTION_KEY||'','base64');
  if(key.length!==32||!env.BLOB_READ_WRITE_TOKEN||!env.KEEPR_GMAIL_CLIENT_ID||!env.KEEPR_GMAIL_CLIENT_SECRET||!env.KEEPR_MAILBOX_SERVICE_ROLE_KEY||!env.KEEPR_MAILBOX_ALLOWED_OWNER||!env.CRON_SECRET)return fail(503,'hosted_setup_required');
- const repository=repositoryFactory({url:env.EXPO_PUBLIC_SUPABASE_URL,anonKey:env.EXPO_PUBLIC_SUPABASE_ANON_KEY,serviceKey:env.KEEPR_MAILBOX_SERVICE_ROLE_KEY});
+ let publicConfig={};try{publicConfig=JSON.parse(fs.readFileSync(new URL('./public-config.generated.json',import.meta.url),'utf8'));}catch{}
+ const repository=repositoryFactory({url:env.EXPO_PUBLIC_SUPABASE_URL||publicConfig.url,anonKey:env.EXPO_PUBLIC_SUPABASE_ANON_KEY||publicConfig.anonKey,serviceKey:env.KEEPR_MAILBOX_SERVICE_ROLE_KEY});
  const originalAuthenticate=repository.authenticate.bind(repository);
  repository.authenticate=async(token)=>{const owner=await originalAuthenticate(token);if(owner!==env.KEEPR_MAILBOX_ALLOWED_OWNER)throw Error('sign_in_required');return owner;};
  // Authenticate before a client can acquire the global pilot lease.

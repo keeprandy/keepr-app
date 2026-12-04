@@ -8,13 +8,14 @@
   ],
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 300
+      "maxDuration": 300,
+      "includeFiles": "hosted/public-config.generated.json"
     }
   },
   "rewrites": [
     {
       "source": "/api/kai-mailbox/:path*",
-      "destination": "/api/index"
+      "destination": "/api/index?_kaiRoute=:path*"
     },
     {
       "source": "/(.*)",
@@ -42,6 +43,12 @@
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://jjzjuqxysucqutgjnrkk.supabase.co wss://jjzjuqxysucqutgjnrkk.supabase.co; img-src 'self' data: blob: https://jjzjuqxysucqutgjnrkk.supabase.co; font-src 'self' data:; frame-src 'self' blob: https://jjzjuqxysucqutgjnrkk.supabase.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/kai-mailbox/cron",
+      "schedule": "* * * * *"
     }
   ]
 }

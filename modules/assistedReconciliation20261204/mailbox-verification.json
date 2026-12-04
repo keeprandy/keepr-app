@@ -31,13 +31,13 @@
     "protection": "Vercel SSO on all deployments",
     "implementation": "private encrypted Blob CAS state; owner-allowlisted function; protected cron adapter",
     "tests": {
-      "passed": 34,
+      "passed": 35,
       "failed": 0,
       "adapters": "fixtures; actual Blob/Gmail not connected"
     },
-    "storage": "NOT CREATED: connector 403 forbidden",
-    "credentialsTransferred": false,
-    "scheduledJobEnabled": false,
+    "storage": "CREATED and browser-verified PRIVATE; store_66JFhcbS7wmxTirJ; iad1; connected only to keepr-kai-private",
+    "credentialsTransferred": "Imported to approved browser form; persistent hosted save unverified",
+    "scheduledJobEnabled": "Cron configured in candidate; deployment/registration/execution pending",
     "deployed": true,
     "deploymentId": "dpl_8Wzqz3CPi4fxyPnm2utVwtGhrsCu",
     "url": "https://keepr-kai-private.vercel.app",
@@ -45,6 +45,10 @@
     "sourceCommit": "a650b4ee009f2403d858b2e0579e287d79b17d81",
     "sourceReadBackFiles": 32,
     "unauthenticatedProtection": "PASS: HTTP 302 to Vercel SSO",
-    "activationApproval": "pending"
+    "activationApproval": "Approved hosted private setup: store/token, server secrets, hosted OAuth callback",
+    "environment": "Seven server names already exist per owner-reported Vercel errors. Existing public Supabase settings recovered from verified bundle at build; no public secret env variables required.",
+    "oauthHostedCallback": "NOT configured yet",
+    "mailboxConnected": false,
+    "nextAction": "Deploy build-config correction, owner signs into Google Cloud in Codex browser, add approved new-client hosted callback, verify backend and obtain mailbox consent."
   }
 }
