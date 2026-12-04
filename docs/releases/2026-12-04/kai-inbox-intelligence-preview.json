@@ -1,0 +1,11 @@
+{
+  "branch": "feature/kai-inbox-intelligence-20261204",
+  "sourceCommit": "87fa7661777f68a8bcf06e2ae80d4d181fac6ee6",
+  "preview": "http://localhost:8215/kai-intelligence",
+  "testsPassed": 12,
+  "testsFailed": 0,
+  "remoteFilesReadBack": 13,
+  "mode": "local synthetic staging fixture",
+  "productionChanged": false,
+  "nextAction": "Native React route and Supabase auth/storage integration, separate Google test OAuth and credential vault; no live-mail rollout"
+}
