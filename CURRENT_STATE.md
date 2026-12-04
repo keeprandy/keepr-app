@@ -1,5 +1,13 @@
 # Keepr current work
 
+## First provider bug — Admin classification, December 4, 2026
+
+- Andy prioritized the missing classification RPC before Orchestration V2. Use production DB only; no hosted staging. Amazing Poolz already exists; do not recreate it.
+- Read-only production SQL verified missing classification function AND missing legacy audit helper; existing audit table/Admin guard present. Amazing Poolz remains `oem / manufacturer / keeproem`.
+- Prepared migration `20261204143000_restore_admin_org_classification.sql`, matching existing client signature and directly using the existing audit table. No application bundle change. Existing classification/workspace separation preserved.
+- 32 isolated synthetic PostgreSQL checks pass. No production schema or business-row changes. Production installation and live save acceptance still pending. Review: `docs/releases/2026-12-04/org-classification-repair.md`.
+- Andy authorized fixing/installing the repair: “Let's fix the error and see where the gaps are.” Do not ask again for that same scoped installation. Browser control timed out three times before submitting SQL; fallback PostgreSQL connection still fails DNS. No installation was attempted. Next: checkpoint the fix, recover browser SQL access, install exact tested migration, record its ledger/source hash and verify live Admin saves. Organization classification and KeeprPro workspace conversion remain distinct; do not invoke activation as a shortcut that overwrites capabilities/operator roles.
+
 ## Release checkpoint — December 3, 2026
 
 - Andy requested a GitHub checkpoint of the promoted release before further planning work. Dedicated branch: `release/production-2026-12-03-checkpoint`.
