@@ -1,8 +1,14 @@
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'),candidate=path.dirname(root),repo=process.env.KEEPR_RELEASE_ROOT||path.resolve(root,'../..');
 const baseline=path.join(candidate,'.local-env/baseline');
-if(!fs.existsSync(path.join(baseline,'.vercel/output/static/index.html'))){fs.mkdirSync(path.dirname(baseline),{recursive:true});cp.execFileSync(process.execPath,[path.join(repo,'scripts/restore-production-release.cjs'),path.join(repo,'releases/production-2026-12-03'),baseline],{stdio:'inherit'});}
-cp.execFileSync(process.execPath,[path.join(root,'assemble.cjs')],{stdio:'inherit'});
+// A platform cache can retain only part of the hidden artifact tree. Restore
+// into a fresh empty directory on every build; preserve any cached copy aside.
+fs.mkdirSync(path.dirname(baseline),{recursive:true});
+const fresh=fs.mkdtempSync(path.join(path.dirname(baseline),'baseline-restore-'));
+cp.execFileSync(process.execPath,[path.join(repo,'scripts/restore-production-release.cjs'),path.join(repo,'releases/production-2026-12-03'),fresh],{stdio:'inherit'});
+if(fs.existsSync(baseline))fs.renameSync(baseline,baseline+'-previous-'+Date.now());
+fs.renameSync(fresh,baseline);
+cp.execFileSync(process.execPath,[path.join(root,'assemble.cjs')],{stdio:'inherit',cwd:root});
 const out=path.join(__dirname,'public');
 function writable(folder){if(!fs.existsSync(folder))return;for(const e of fs.readdirSync(folder,{withFileTypes:true})){const p=path.join(folder,e.name);if(e.isDirectory())writable(p);else fs.chmodSync(p,0o600);}fs.chmodSync(folder,0o700);}
 // Repeated builds may inherit read-only release modes in this generated output.

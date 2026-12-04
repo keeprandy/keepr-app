@@ -49,6 +49,9 @@
     "environment": "Seven server names already exist per owner-reported Vercel errors. Existing public Supabase settings recovered from verified bundle at build; no public secret env variables required.",
     "oauthHostedCallback": "NOT configured yet",
     "mailboxConnected": false,
-    "nextAction": "Deploy build-config correction, owner signs into Google Cloud in Codex browser, add approved new-client hosted callback, verify backend and obtain mailbox consent."
+    "nextAction": "Deploy build-config correction, owner signs into Google Cloud in Codex browser, add approved new-client hosted callback, verify backend and obtain mailbox consent.",
+    "cacheRecoveryBuild": "PASS: deliberately incomplete generated cache; fresh archive restore of 3294 files and 41 source inputs; assembly/static build passed",
+    "uiCopy": "KAI \u00b7 Email assistance; explicit connection/monitoring distinction; actionable unavailable states and retry",
+    "candidateBundleSha256": "054356bd0e1fa22bff69ec0dd1c5330cc6a3ae138533969dc348e77dd2a69e3b"
   }
 }

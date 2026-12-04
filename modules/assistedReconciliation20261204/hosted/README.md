@@ -1,3 +1,11 @@
+# Build and copy correction
+
+The cached restore failure is fixed: each build restores and verifies all 3,294 archived files into a fresh empty directory, then preserves any older generated cache aside and uses the fresh copy. A build against a deliberately incomplete cached directory passed locally. Assembly runs with the module as its working directory. This does not modify the approved release archive or private vault.
+
+Owner feedback: the selected-company section is now KAI · Email assistance. It explains connecting Gmail, separately choosing a contact and enabling monitoring, and reviewing findings in existing Inbox. Connecting alone does not start monitoring. Unavailable setup/service states have specific messages and a Check connection again action. Actual Google and monitoring activation remain unfinished.
+
+---
+
 # Current candidate revision
 
 The corrected hosted build extracts only the already-public production Supabase URL/anon key from the hash-verified archive into generated function config. The seven existing private server secrets are preserved. Public env vars are optional and must be Config if used. Generated config is excluded from GitHub.
