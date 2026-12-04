@@ -12,7 +12,7 @@ export function snapshot(store){return Object.fromEntries(Object.keys(tables).ma
 const constantEqual=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 export async function hostedHandler(req,res,{env=process.env,blob,repositoryFactory=options=>new KeeprRepository(options),gmailFactory=options=>new Gmail(options)}={}){
  res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
- const fail=(status,error)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify({error}));};
+ const fail=(status,error,supportCode)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify({error,...(supportCode?{supportCode}:{})}));};
  const origin=env.KEEPR_MAILBOX_BASE_URL;
  if(!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin||''))return fail(503,'hosted_setup_required');
  const url=new URL(req.url,origin);
@@ -31,17 +31,23 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
  }catch{return fail(401,'sign_in_required');}
  const state=new DurableState({blob:blob||await vercelBlobAdapter(),key});
  // Buffer route output: a successful response is released only AFTER durable save.
+ let stage='state_open';
  let status=200,headers={},body='';const buffered={setHeader:(k,v)=>{headers[k]=v;},writeHead:(s,h={})=>{status=s;Object.assign(headers,h);},end:(s='')=>{body=String(s);}};
  try{await state.run(async(saved,assertLease)=>{
+  stage='state_restore';
   const store=new MailboxStore(':memory:',key);restore(store,saved.rows);
   const gmail=gmailFactory({clientId:env.KEEPR_GMAIL_CLIENT_ID,clientSecret:env.KEEPR_GMAIL_CLIENT_SECRET,baseUrl:origin});gmail.states=new Map(saved.oauth||[]);
   const routes=new MailboxRoutes({store,gmail,repository,baseUrl:origin});routes.sessions=new Map(saved.sessions||[]);
   const originalGet=gmail.get.bind(gmail),originalCapture=repository.capture.bind(repository);
   gmail.get=async(...args)=>{await assertLease();return originalGet(...args);};
   repository.capture=async(args)=>{await assertLease();return originalCapture(args);};
-  try{if(cron){const monitor=new Monitor({store,gmail,repository});await monitor.tick();buffered.writeHead(200,{'Content-Type':'application/json'});buffered.end('{"ok":true}');}
+  try{stage='route_execute';if(cron){const monitor=new Monitor({store,gmail,repository});await monitor.tick();buffered.writeHead(200,{'Content-Type':'application/json'});buffered.end('{"ok":true}');}
    else await routes.handle(req,buffered,url);
-  }finally{const now=Date.now();saved.rows=snapshot(store);saved.sessions=[...routes.sessions].filter(([,v])=>v.expires>now);saved.oauth=[...gmail.states].filter(([,v])=>v.expires>now);store.close();}
- });res.writeHead(status,headers);res.end(body);
- }catch(error){fail(error.message==='state_busy'?409:503,error.message==='state_busy'?'mailbox_busy_retry':'mailbox_service_unavailable');}
+  }finally{const now=Date.now();saved.rows=snapshot(store);saved.sessions=[...routes.sessions].filter(([,v])=>v.expires>now);saved.oauth=[...gmail.states].filter(([,v])=>v.expires>now);store.close();stage='state_persist';}
+ });stage='response_write';res.writeHead(status,headers);res.end(body);
+ }catch(error){const name=error.constructor?.name||'Error';const safeName=/^(?:Blob[A-Za-z]{0,60}|Error|TypeError|RangeError)$/.test(name)?name:'Error';const supportCode=stage+'_'+safeName;
+  // Deliberately omit message, stack, URL, request body, owner and credentials.
+  console.warn('kai_mailbox_failure',supportCode);
+  fail(error.message==='state_busy'?409:503,error.message==='state_busy'?'mailbox_busy_retry':'mailbox_service_unavailable',supportCode);
+ }
 }
