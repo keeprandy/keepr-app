@@ -38,6 +38,13 @@
     "storage": "NOT CREATED: connector 403 forbidden",
     "credentialsTransferred": false,
     "scheduledJobEnabled": false,
-    "deployed": false
+    "deployed": true,
+    "deploymentId": "dpl_8Wzqz3CPi4fxyPnm2utVwtGhrsCu",
+    "url": "https://keepr-kai-private.vercel.app",
+    "state": "READY",
+    "sourceCommit": "a650b4ee009f2403d858b2e0579e287d79b17d81",
+    "sourceReadBackFiles": 32,
+    "unauthenticatedProtection": "PASS: HTTP 302 to Vercel SSO",
+    "activationApproval": "pending"
   }
 }
