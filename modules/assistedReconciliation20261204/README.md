@@ -1,3 +1,7 @@
+# Hosted continuation
+
+See [hosted candidate](hosted/README.md) for the separate private Vercel project, durable state adapter, 34 passing fixture tests and exact unresolved activation dependencies. No hosted credentials or mailbox access configured yet.
+
 # KAI Gmail relationship monitoring — private candidate, December 4, 2026
 
 Current increment replaces the manual receipt-selection overlay with a separate Gmail connection on the existing company's primary Work view. The older assisted-reconciliation notes below are historical; their SQL is not installed and their review UI is not mounted in this candidate.

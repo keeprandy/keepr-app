@@ -13,7 +13,7 @@ export class MailboxRoutes {
     this.sessions.delete(cookie);
     const owner=await this.repository.authenticate(session.token);if(owner!==session.owner)throw Error('oauth_state_rejected');
     const result=await this.gmail.callback({state:url.searchParams.get('state'),code:url.searchParams.get('code'),browserBinding:cookie,owner});
-    this.store.connect(owner,result.email,result.tokens);res.setHeader('Set-Cookie','kai_gmail_state=; HttpOnly; SameSite=Lax; Path=/api/kai-mailbox; Max-Age=0');
+    this.store.connect(owner,result.email,result.tokens);res.setHeader('Set-Cookie','kai_gmail_state=; HttpOnly; SameSite=Lax; Path=/api/kai-mailbox; Max-Age=0'+(this.baseUrl.startsWith('https:')?'; Secure':''));
     res.writeHead(303,{Location:'/pros'});res.end();return true;
    }
    if(!['GET','POST'].includes(req.method)){json(405,{error:'method_not_allowed'});return true;}
@@ -32,7 +32,7 @@ export class MailboxRoutes {
     for(const [key,value] of this.sessions)if(value.expires<Date.now())this.sessions.delete(key);
     this.sessions.set(binding,{owner,token,expires:Date.now()+600000});
     const authorizationUrl=this.gmail.begin(owner,binding);
-    res.setHeader('Set-Cookie',`kai_gmail_state=${binding}; HttpOnly; SameSite=Lax; Path=/api/kai-mailbox; Max-Age=600`);json(200,{authorizationUrl});return true;
+    res.setHeader('Set-Cookie',`kai_gmail_state=${binding}; HttpOnly; SameSite=Lax; Path=/api/kai-mailbox; Max-Age=600${this.baseUrl.startsWith('https:')?'; Secure':''}`);json(200,{authorizationUrl});return true;
    }
    if(url.pathname.endsWith('/monitor')&&req.method==='POST'){
     if(body.monitorConsent!=='read-new-provider-mail-and-create-inbox-reviews'||!this.repository.ready)throw Error('context_unavailable');

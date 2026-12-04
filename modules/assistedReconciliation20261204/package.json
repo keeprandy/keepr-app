@@ -1,0 +1,22 @@
+{
+  "name": "keepr-kai-private-candidate",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node hosted/build.cjs",
+    "test": "node --test mailbox/*.test.mjs hosted/*.test.mjs"
+  },
+  "dependencies": {
+    "@babel/core": "7.28.5",
+    "@babel/parser": "7.28.5",
+    "@babel/traverse": "7.28.5",
+    "@babel/generator": "7.28.5",
+    "@babel/plugin-transform-react-jsx": "7.27.1",
+    "@supabase/supabase-js": "2.98.0",
+    "@vercel/blob": "2.9.0"
+  }
+}

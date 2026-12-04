@@ -24,5 +24,20 @@
     "connectedMailboxes": 0,
     "enabledGrants": 0,
     "processedMessages": 0
+  },
+  "hosted": {
+    "project": "keepr-kai-private",
+    "projectId": "prj_aOSabLsWu1YKqR1ew7rHnDxT2qRU",
+    "protection": "Vercel SSO on all deployments",
+    "implementation": "private encrypted Blob CAS state; owner-allowlisted function; protected cron adapter",
+    "tests": {
+      "passed": 34,
+      "failed": 0,
+      "adapters": "fixtures; actual Blob/Gmail not connected"
+    },
+    "storage": "NOT CREATED: connector 403 forbidden",
+    "credentialsTransferred": false,
+    "scheduledJobEnabled": false,
+    "deployed": false
   }
 }
