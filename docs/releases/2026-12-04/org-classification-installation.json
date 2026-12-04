@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-12-04T14:08:43.509Z",
+  "target": "jjzjuqxysucqutgjnrkk",
+  "migration": "20261204143000",
+  "sourceCommit": "73dcf0fefd80dda226be3ae7443634bcf2625ab8",
+  "migrationSha256": "6196cd64dc6e5381500f860e484c355179122d149487614954c50d3d8e92c0cc",
+  "functionBodyMd5": "7fd9bea7a705769d293fc5591d83ca6a",
+  "installed": true,
+  "ledgerRows": 1,
+  "anonExecute": false,
+  "authenticatedExecute": true,
+  "internalAdminGuard": true,
+  "searchPath": "public",
+  "syntheticPostgresChecks": 32,
+  "actualAdminSave": {
+    "verified": true,
+    "source": "keepr_admin_org_detail",
+    "at": "2026-12-04T14:05:54.22786+00:00",
+    "organizationId": "45619473-f2ae-4b71-a270-3b9b942bb7ae",
+    "previousClassification": "oem",
+    "currentClassification": "org",
+    "workspace": "keeproem",
+    "workspaceChanged": false
+  },
+  "snapshots": {
+    "teamBefore": "facef81ae2748f3f6d0306200297fef0",
+    "teamAfter": "facef81ae2748f3f6d0306200297fef0",
+    "activationBefore": "b78333f42ad8936dbf6b12eb9d544979",
+    "activationAfter": "b78333f42ad8936dbf6b12eb9d544979"
+  },
+  "agentAuthenticatedTest": "Executed inside explicit rolled-back transaction; concurrent Andy save preserved. Not a committed test write.",
+  "webDeploymentChanged": false,
+  "next": "Explicit service-provider setup; classification does not configure industry, workspace or System stewardship."
+}
