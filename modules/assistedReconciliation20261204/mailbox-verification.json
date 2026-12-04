@@ -15,7 +15,14 @@
   "liveGmailConnected": false,
   "monitoringEnabled": false,
   "liveInboxWritesVerified": false,
-  "authenticatedCurrentUI": "pending",
+  "authenticatedCurrentUI": "PASS: signed-in owner; Amazing Poolz main Work panel; 7 service records and 1 closing Action; Connect Gmail enabled",
   "realTwoAccountTest": "pending",
-  "nextAction": "Replace detached port 8220 server with foreground session, owner sign-in, separate Google consent, then explicit contact monitoring grant and live acceptance."
+  "nextAction": "Obtain permitted backend network access or prepare a hosted private backend with durable token storage/job execution; then repeat Google connection and explicitly grant monitoring.",
+  "googleAuthorizationScreen": "PASS: separate client, gmail.readonly, exact localhost callback; owner consent incomplete",
+  "runtimeBlocker": "Persistent local backend terminated when execution policy blocked outbound production Supabase access. No listener on 8220. Do not bypass restriction.",
+  "localStateChecked": {
+    "connectedMailboxes": 0,
+    "enabledGrants": 0,
+    "processedMessages": 0
+  }
 }

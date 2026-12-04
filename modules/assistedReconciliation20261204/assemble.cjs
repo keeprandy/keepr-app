@@ -12,8 +12,9 @@ const companyAst=parser.parse(original.slice(companyModule.start,companyModule.e
 companyAst.program.body[0].expression.arguments[0].body.body.splice(1,0,parser.parse('const ProviderMailboxPanel=_r(4902).createMailboxPanel(_r(11));').program.body[0]);
 let mailboxMounted=0;
 traverse(companyAst,{ObjectExpression(p){const props=p.node.properties,kids=props.find(n=>n.key?.name==='children');
- if(props.some(n=>n.key?.name==='onBack'&&n.value?.name==='Qt')&&kids?.value?.type==='ArrayExpression'&&kids.value.elements.some(el=>el&&generate(el).code.includes('COMPANIES IN YOUR KEEPR'))){
-  const index=kids.value.elements.findIndex(el=>el&&generate(el).code.includes('COMPANIES IN YOUR KEEPR'));
+ const isCompanyHeader=el=>el?.type==='CallExpression'&&el.arguments[1]?.type==='ObjectExpression'&&el.arguments[1].properties.some(n=>n.key?.name==='eyebrow'&&n.value?.value==='COMPANIES IN YOUR KEEPR');
+ if(kids?.value?.type==='ArrayExpression'&&kids.value.elements.some(isCompanyHeader)){
+  const index=kids.value.elements.findIndex(isCompanyHeader);
   kids.value.elements.splice(index+1,0,parser.parseExpression("'work'===ae&&(0,D.jsx)(ProviderMailboxPanel,{client:w.supabase,provider:St,navigation:e})"));mailboxMounted++;
  }
 }});assert.equal(mailboxMounted,1,'Current company Work mount changed');
