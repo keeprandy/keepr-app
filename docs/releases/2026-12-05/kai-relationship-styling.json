@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "ce1b5fab59c98edd700c93ee6a8b47ca0d244229",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "preview": "https://keepr-kai-private.vercel.app/pros",
+  "deployment": "dpl_55eeq5yYYuRFaMKUpYzaLdGSqDRU",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "productionAppChanged": false,
+  "changedPaths": [
+    "modules/assistedReconciliation20261204/RelationshipSystems.jsx",
+    "modules/assistedReconciliation20261204/assembly.json",
+    "modules/assistedReconciliation20261204/README.md"
+  ],
+  "changes": [
+    "Scoped system font replaces serif browser defaults",
+    "White rounded card, Asset header, nested System rows, assignment badges and pill actions",
+    "Keyboard focus and responsive narrow-screen wrapping",
+    "Additional System chooser uses collapsible Asset groups"
+  ],
+  "verification": {
+    "freshBuild": "PASS: exact archived restore verifies 3294 files and 41 inputs",
+    "assembly": "PASS: lexical bindings and 2433 unrelated modules byte-preserved",
+    "remoteFiles": "3 exact matches; no secrets/customer data",
+    "desktop": "PASS: authenticated styled Asset header, nested System rows and badges; screenshot reviewed",
+    "narrowScreen": "PASS: 390px viewport, card clientWidth=340/scrollWidth=340, explicit system font, 44px System/link controls; screenshot reviewed; viewport restored",
+    "persistence": "Not exercised: styling only; no saves or grants performed"
+  },
+  "artifact": {
+    "bundle": "index-77a1f41649d73cca38e0f3a18fc7c520.js",
+    "sha256": "d66253775d6f600c15c9ffe5ee3db6b47f65ef4c1e98de6ca512bbfbc6e5c2af"
+  },
+  "unchanged": [
+    "Relationship projection and persistence",
+    "Google login and mailbox grants",
+    "Actions, dates, Plans, permissions and database schema"
+  ],
+  "rollback": {
+    "deployment": "dpl_6JR6Duon2dQVEgb3oRpPY3nSRZtv",
+    "sourceCommit": "2ba7ef4217236b599d3e310ee54c0c7736fb0ed6",
+    "note": "Restore prior private deployment, preserve encrypted mailbox state and keys"
+  },
+  "next": "Settings Connected Apps overview and broader live acceptance remain unfinished",
+  "deploymentState": "READY"
+}
