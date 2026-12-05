@@ -15,7 +15,7 @@ traverse(companyAst,{ObjectExpression(p){const props=p.node.properties,kids=prop
  const isCompanyHeader=el=>el?.type==='CallExpression'&&el.arguments[1]?.type==='ObjectExpression'&&el.arguments[1].properties.some(n=>n.key?.name==='eyebrow'&&n.value?.value==='COMPANIES IN YOUR KEEPR');
  if(kids?.value?.type==='ArrayExpression'&&kids.value.elements.some(isCompanyHeader)){
   const index=kids.value.elements.findIndex(isCompanyHeader);
-  kids.value.elements.splice(index+1,0,parser.parseExpression("'work'===ae&&(0,D.jsx)(ProviderMailboxPanel,{client:w.supabase,provider:St,navigation:e})"));mailboxMounted++;
+  kids.value.elements.splice(index+1,0,parser.parseExpression("'work'===ae&&(0,D.jsx)(ProviderMailboxPanel,{client:w.supabase,provider:St,navigation:e,onEditContacts:()=>ne('contacts')})"));mailboxMounted++;
  }
 }});assert.equal(mailboxMounted,1,'Current company Work mount changed');
 const contextProps="work:{assets:ye.assets,systems:ye.systems,services:ye.services,actions:Wt,plans:Dt},assignedSystems:ye.systems.filter(Lt).map(s=>s.id),assignedAssets:ye.assets.filter(Lt).map(a=>a.id),loading:ge,error:je,onOpenAsset:Vt,onOpenSystem:(a,s)=>e.navigate('EditSystemEnrichment',{assetId:a.id,assetName:a.name,assetType:a.type,systemId:s.id,systemName:s.name}),onManage:()=>ne('assets'),client:w.supabase,providerIds:St.legacyIds,onSaved:yt";
@@ -33,6 +33,10 @@ traverse(companyAst,{CallExpression(p){
   }
  }
 },StringLiteral(p){if(p.node.value==='Assets'&&p.parentPath.isObjectProperty()&&p.parentPath.node.key?.name==='assets')p.node.value='Assets & Systems';}});
+let prominentEdit=0;
+traverse(companyAst,{ArrayExpression(p){const more=p.node.elements.findIndex(el=>el?.arguments?.[1]?.properties?.some(prop=>prop.key?.name==='children'&&prop.value?.value==='More'));if(more<0)return;
+ if(p.node.elements.some(el=>el?.arguments?.[1]?.properties?.some(prop=>prop.key?.name==='children'&&prop.value?.value==='Create Action'))){p.node.elements.splice(more,0,parser.parseExpression('(0,D.jsx)(M,{onPress:()=>Te(true),children:"Edit company"})'));prominentEdit++;}
+}});assert.equal(prominentEdit,1,'Primary company edit entry point');
 assert.equal(assetsReplaced,1);assert.equal(contextSummaryMounted,1);assert.equal(labelsLinked,1);
 traverse(companyAst,{ReferencedIdentifier(p){if(['RelationshipSystems','ProviderMailboxPanel'].includes(p.node.name))assert.ok(p.scope.getBinding(p.node.name),'Injected component must have a lexical binding: '+p.node.name);}});
 let result=original.slice(0,companyModule.start)+generate(companyAst,{compact:true}).code+original.slice(companyModule.end);

@@ -128,3 +128,9 @@ Private candidate permits differently named contacts to share an email address o
 - Add a KeeprPro expands an owner-saved company picker directly in Settings. Reuses existing loadRelationships/mapKpcToKeeprPro with media resolution disabled and legacyOwnedIds only. Reuses the existing MailboxPanel and existing provider-bound status/monitor/pause endpoints in relationship-only mode; no duplicated records, new consent semantics or additional mailbox permissions.
 - Owner must still select and authorize the contact. Choosing a company does not create a monitoring grant. Already enabled relationship shows existing status. The current pilot classifier remains limited; setup is not a promise of verified support across every provider workflow. Provider activation/organization linkage remains separate.
 - Global list now prefers saved company display names from the same relationship projection. No real grant changes are performed during UI verification. Existing synthetic suite and bounded assembly are run, with authenticated picker/status checks recorded in the release receipt.
+
+## Contact and company edit shortcuts — December 5
+
+- Edit / add contacts sits to the right of the contact email selector, wrapping beneath it on narrow screens. Also available for the existing monitored address without pausing monitoring. Settings opens the same saved company's Contacts tab in KeeprProCompany with stable IDs; company Work uses its local Contacts tab.
+- Edit company is a primary company-header action beside Create Action and More, reusing the existing saved-company editor. No change to profile persistence, contact identity, sharing, monitoring consent or backend permissions. No new editor or duplicate company record.
+- Bounded assembly asserts one primary Edit company mount; fresh baseline and authenticated navigation checks recorded in receipt. No contact/company saves or monitoring actions during verification.
