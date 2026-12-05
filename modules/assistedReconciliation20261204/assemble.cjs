@@ -9,7 +9,7 @@ const original=fs.readFileSync(input,'utf8');assert.equal(hash(original),expecte
 const defs=s=>parser.parse(s).program.body.filter(n=>n.expression?.callee?.name==='__d');
 const companyModule=defs(original).find(n=>n.expression.arguments[1].value===1615);assert.ok(companyModule);
 const companyAst=parser.parse(original.slice(companyModule.start,companyModule.end));
-companyAst.program.body[0].expression.arguments[0].body.body.splice(1,0,parser.parse('const ProviderMailboxPanel=_r(4902).createMailboxPanel(_r(11)); const RelationshipSystems=_r(4903).createRelationshipSystems(_r(11),_r(4903));').program.body[0]);
+companyAst.program.body[0].expression.arguments[0].body.body.splice(1,0,parser.parse('const ProviderMailboxPanel=_r(4902).createMailboxPanel(_r(11)), RelationshipSystems=_r(4903).createRelationshipSystems(_r(11),_r(4903));').program.body[0]);
 let mailboxMounted=0;
 traverse(companyAst,{ObjectExpression(p){const props=p.node.properties,kids=props.find(n=>n.key?.name==='children');
  const isCompanyHeader=el=>el?.type==='CallExpression'&&el.arguments[1]?.type==='ObjectExpression'&&el.arguments[1].properties.some(n=>n.key?.name==='eyebrow'&&n.value?.value==='COMPANIES IN YOUR KEEPR');
@@ -34,6 +34,7 @@ traverse(companyAst,{CallExpression(p){
  }
 },StringLiteral(p){if(p.node.value==='Assets'&&p.parentPath.isObjectProperty()&&p.parentPath.node.key?.name==='assets')p.node.value='Assets & Systems';}});
 assert.equal(assetsReplaced,1);assert.equal(contextSummaryMounted,1);assert.equal(labelsLinked,1);
+traverse(companyAst,{ReferencedIdentifier(p){if(['RelationshipSystems','ProviderMailboxPanel'].includes(p.node.name))assert.ok(p.scope.getBinding(p.node.name),'Injected component must have a lexical binding: '+p.node.name);}});
 let result=original.slice(0,companyModule.start)+generate(companyAst,{compact:true}).code+original.slice(companyModule.end);
 // Allow distinct people to share a company mailbox or switchboard.
 const contactDef=defs(result).find(n=>n.expression.arguments[1].value===798);assert.ok(contactDef);
