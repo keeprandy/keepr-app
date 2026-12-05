@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "2ba7ef4217236b599d3e310ee54c0c7736fb0ed6",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "preview": "https://keepr-kai-private.vercel.app/pros",
+  "deployment": "dpl_6JR6Duon2dQVEgb3oRpPY3nSRZtv",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "productionAppChanged": false,
+  "changedPaths": [
+    "modules/assistedReconciliation20261204/relationship-context.cjs",
+    "modules/assistedReconciliation20261204/RelationshipSystems.jsx",
+    "modules/assistedReconciliation20261204/mailbox/relationship-context.test.mjs",
+    "modules/assistedReconciliation20261204/assemble.cjs",
+    "modules/assistedReconciliation20261204/assembly.json",
+    "modules/assistedReconciliation20261204/README.md"
+  ],
+  "automatedTests": {
+    "passed": 53,
+    "failed": 0
+  },
+  "remoteAuthoredFilesVerified": 6,
+  "baselineRestore": {
+    "files": 3294,
+    "authoredInputs": 41
+  },
+  "artifact": {
+    "bundle": "index-93cb2ea2a881a99c38621747247f8103.js",
+    "sha256": "9d6f77d62577c6c01e09184f6aa2c60bc88fc59b2c8aff41da538997ac4589a6",
+    "changedModules": [
+      798,
+      1615,
+      1623
+    ],
+    "addedModules": [
+      4902,
+      4903
+    ],
+    "unrelatedModulesPreserved": 2433
+  },
+  "behavior": [
+    "Group existing provider System assignments and provider-linked record/Action/Plan System references beneath each Asset",
+    "Distinguish assigned provider from recorded work; never infer every System from Asset-only history",
+    "Link another System opens existing System editor without new mutation endpoint",
+    "Add or manage tags opens existing owner-private custom tag configuration"
+  ],
+  "unchanged": [
+    "Google sign-in",
+    "Mailbox grants and tokens",
+    "Provider access permissions",
+    "Actions, dates, scheduling and Plan membership",
+    "Database schema"
+  ],
+  "unverified": [
+    "New System assignment and custom tag save/reload with real data",
+    "Full live Gmail new-message/replay acceptance",
+    "Real second-account end-to-end test"
+  ],
+  "next": "Settings Connected Apps overview remains in progress; system relationship browsing does not grant email monitoring",
+  "rollback": {
+    "deployment": "dpl_BDvxE2zYpCsjoKhaXSVGRw1uA6ie",
+    "sourceCommit": "1dd8d7fae6d07b99cfa2489e03b2fb6c77bf4121",
+    "note": "Restore previous private deployment; preserve encrypted mailbox state/keys"
+  },
+  "initialBrowserFailure": {
+    "deployment": "dpl_Hfq1KgpqjqgETeEtVxTKB9jDpmtR",
+    "error": "RelationshipSystems is not defined",
+    "resolved": "Combined component declaration plus lexical-binding assembly assertion"
+  },
+  "deploymentState": "READY",
+  "browserVerification": {
+    "authenticatedRelationship": "PASS: parent Asset and two existing assigned Systems visible",
+    "systemEditor": "PASS: correct existing System route and current provider assignments loaded; no save",
+    "customTags": "PASS: Add or manage tags, Add tag, freeform entry, Cancel; no save",
+    "overview": "PASS: existing Action and Asset/System summary",
+    "additionalSystemChooser": "PASS: expands authorized existing Asset/System list"
+  }
+}
