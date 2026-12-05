@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "3a46010ec19e301f9f0d7df1de3d2b74a0e2d636",
+  "parentEditCommit": "17dbfb4bc0c26dbe64d7fe9c6ba0acdea5c5bd80",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "deployment": "dpl_jZjM5yyTnRmU9CV5NkWFaLX13P6z",
+  "preview": "https://keepr-kai-private.vercel.app/settings",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "productionAppChanged": false,
+  "changedPaths": [
+    "MailboxPanel.jsx",
+    "GmailSettings.jsx",
+    "assemble.cjs",
+    "assembly.json",
+    "README.md"
+  ],
+  "artifact": {
+    "bundle": "index-6fd1b4277bfa83903dc4515abe94bf8c.js",
+    "sha256": "1476ad140ca33a062ca58b06dff176a2d7f15ad6a9229214b0dfbaf575e65874",
+    "unrelatedModulesPreserved": 2432
+  },
+  "verification": {
+    "build": "Fresh exact baseline restore 3294 files/41 authored inputs; bounded assembly and primary Edit company assertion PASS",
+    "remoteSource": "4 files in edit commit and 4 in final commit read back exactly",
+    "tests": "Existing 63 synthetic checks passed before these UI/navigation-only changes; no new tests",
+    "browser": {
+      "contactShortcut": "PASS: selector right edge 851px, edit button left edge 861px; Settings opened exact saved company Contacts tab and original Add contact editor; Cancel only",
+      "companyShortcut": "PASS: primary Edit company opened original saved-company editor; Cancel only",
+      "forwardingSetup": "PASS: configured forwarding address visible; Manage forwarding address opened original Profile Inbox section",
+      "inbox": "PASS: Open Keepr Inbox opened existing /inbox",
+      "monitoring": "Existing grants preserved; no Start/Pause/Connect/Disconnect actions"
+    }
+  },
+  "features": [
+    "Edit/add contacts to right of contact selector and beside active monitoring address",
+    "Settings navigates to matching company's existing Contacts tab; company Work opens local Contacts tab",
+    "Edit company primary header action reuses existing editor",
+    "Keepr Inbox destination description, Open Inbox and owner profile forwarding address/setup links"
+  ],
+  "boundaries": [
+    "Selective Gmail review ingestion is not forwarding every email",
+    "Manual forwarding address is optional and separate from Gmail monitoring",
+    "No contact/company/profile save, mailbox grant, shared access or schema changes performed"
+  ],
+  "unverified": [
+    "Live new message capture/replay and new inline grant creation",
+    "Changed-value System saves and real two-account RLS acceptance",
+    "No evidence of how many users have configured a forwarding address"
+  ],
+  "rollback": {
+    "deployment": "dpl_6odMsbgaQgUyuHjn6uPCFDCZn2gT",
+    "sourceCommit": "da6274ac8a6812e8e2cdf6dbd477a0b37df6401d",
+    "note": "Restore prior verified private deployment preserving existing encrypted mailbox state/keys"
+  },
+  "deploymentState": "READY"
+}
