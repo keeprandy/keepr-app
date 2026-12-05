@@ -101,3 +101,11 @@ Andy signs in to the private local candidate, then validates the source/closing 
 ## Shared company contact details — December 5
 
 Private candidate permits differently named contacts to share an email address or phone number. Exact same-person/contact matches remain blocked; editing the same ID remains allowed. Existing contact metadata storage and owner authorization are unchanged. Adding contacts does not modify Gmail monitoring grants. Six new policy checks pass (45 total), and a fresh build verifies all 3,294 baseline files and preserves 2,434 unrelated module definitions. Private deployment/real contact save verification is recorded separately. Settings Connected Apps discovery remains in progress.
+
+## Asset/System relationship context and custom tag discovery — December 5
+
+- Added a compact Asset → System relationship summary and an Assets & Systems tab. Uses existing System provider assignments, provider-linked Actions/Plans and service records. Asset-only history does not imply a relationship with every System. Work/history references are distinguished from direct provider assignment.
+- Link another System opens the existing EditSystemEnrichment screen; use that screen's Keepr Pros controls and existing save/authorization. No new relationship tables, mutation endpoints or mailbox grants. No Action, date or Plan edits are made by the new projection.
+- Your relationship now offers Add or manage tags, opening the existing owner-private Tags & segments configuration. Add a tag there, save configuration, then select it with Edit → Save labels on the company. Existing label IDs/configuration and optimistic relationship-save checks are preserved.
+- 53 automated fixture checks pass, including eight relationship projection cases. Exact baseline restore/byte preservation and private deployment/browser verification are recorded in the release receipt. New System assignment or custom tag save persistence is not claimed until verified with authorized data.
+- Settings Connected Apps discoverability remains unfinished; this patch does not broaden the Pool pilot into general industry extraction.

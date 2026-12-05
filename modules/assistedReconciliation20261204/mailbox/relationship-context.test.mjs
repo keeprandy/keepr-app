@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import model from '../relationship-context.cjs';
+const work={assets:[{id:'home',name:'Home'},{id:'boat',name:'Boat'}],systems:[{id:'pool',name:'Pool',asset_id:'home'},{id:'hvac',name:'HVAC',asset_id:'home'},{id:'engine',name:'Engine',asset_id:'boat'}],services:[],actions:[],plans:[]};
+test('System provider assignment projects parent Asset and specific System',()=>assert.deepEqual(model.relationshipGroups(work,['pool']).map(g=>[g.asset.id,g.systems.map(s=>s.id)]),[['home',['pool']]]));
+test('Asset-only history never implies all Systems are related',()=>assert.equal(model.relationshipGroups({...work,services:[{asset_id:'home'}]})[0].systems.length,0));
+test('System history preserves recorded relationship without claiming an assignment',()=>assert.equal(model.relationshipGroups({...work,services:[{asset_id:'home',system_id:'pool'}]})[0].systems[0].relationship,'Referenced in work or history'));
+test('Action and Plan references support the same System context',()=>assert.equal(model.relationshipGroups({...work,actions:[{asset_id:'home',system_id:'pool'}],plans:[{asset_id:'home',system_id:'pool'}]})[0].systems.length,1));
+test('mismatched Asset/System pair is not projected',()=>assert.equal(model.relationshipGroups({...work,actions:[{asset_id:'home',system_id:'engine'}]})[0].systems.length,0));
+test('unknown Systems and outside Assets are excluded',()=>assert.deepEqual(model.relationshipGroups(work,['outside']),[]));
+test('explicit Asset assignment can appear without any System',()=>assert.equal(model.relationshipGroups(work,[],['home'])[0].systems.length,0));
+test('projection leaves source work untouched',()=>{const before=JSON.stringify(work);model.relationshipGroups(work,['pool']);assert.equal(JSON.stringify(work),before)});
