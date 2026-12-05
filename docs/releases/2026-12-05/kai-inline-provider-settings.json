@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "da6274ac8a6812e8e2cdf6dbd477a0b37df6401d",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "deployment": "dpl_6odMsbgaQgUyuHjn6uPCFDCZn2gT",
+  "preview": "https://keepr-kai-private.vercel.app/settings",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "productionAppChanged": false,
+  "changedPaths": [
+    "modules/assistedReconciliation20261204/GmailSettings.jsx",
+    "modules/assistedReconciliation20261204/MailboxPanel.jsx",
+    "modules/assistedReconciliation20261204/assemble.cjs",
+    "modules/assistedReconciliation20261204/assembly.json",
+    "modules/assistedReconciliation20261204/README.md"
+  ],
+  "tests": {
+    "pass": 63,
+    "fail": 0,
+    "adapters": "synthetic; no live grant changes"
+  },
+  "remoteFileVerification": 5,
+  "artifact": {
+    "bundle": "index-00e9508b5093c8b6b58cf136d66e51ea.js",
+    "sha256": "9a5675b7ca810f98259408f523617da73c409703a3ff30ddac18c0f3859305f7",
+    "unrelatedModulesPreserved": 2432
+  },
+  "changes": [
+    "Three-step description separates mailbox connection, saved company selection and explicit contact authorization",
+    "Inline owner-saved KeeprPro picker reuses existing relationship loader without media",
+    "Relationship-only presentation reuses existing mailbox panel/status/consent/monitor/pause APIs",
+    "Saved company names preferred in monitoring list"
+  ],
+  "boundaries": [
+    "Selecting company creates no grant",
+    "No mailbox access shared with provider",
+    "No new organization/provider identity linking or duplicate records",
+    "Pool/cover classifier pilot limit remains",
+    "No forwarding behavior changes"
+  ],
+  "unverified": [
+    "New inline grant write against real mailbox",
+    "Full live new-message/replay and second-account acceptance",
+    "Changed-value System selection persistence"
+  ],
+  "rollback": {
+    "deployment": "dpl_9gvmeBhnWut2jeBN54frneyYvxth",
+    "sourceCommit": "815b58f3b5d070cf371280bf1c854a198c0bde42",
+    "note": "Restore previous private project deployment preserving encrypted mailbox state and keys"
+  },
+  "deploymentState": "READY",
+  "browser": {
+    "instructions": "PASS: three-step connection/company/consent instructions visible",
+    "picker": "PASS: owner-saved companies loaded directly in Settings",
+    "existingGrant": "PASS: selected existing monitored company showed current grant and original record/Action counts; one global reconnect control",
+    "unmonitoredRelationship": "PASS: another saved company showed its existing contact, checkbox unchecked, Start disabled",
+    "noAuthorizationChanged": "No consent, Start, Pause, Disconnect or Reconnect action performed"
+  }
+}
