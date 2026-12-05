@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "815b58f3b5d070cf371280bf1c854a198c0bde42",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "preview": "https://keepr-kai-private.vercel.app/pros",
+  "settings": "https://keepr-kai-private.vercel.app/settings",
+  "deployment": "dpl_9gvmeBhnWut2jeBN54frneyYvxth",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "productionAppChanged": false,
+  "changedPaths": [
+    "modules/assistedReconciliation20261204/GmailSettings.jsx",
+    "modules/assistedReconciliation20261204/RelationshipSystems.jsx",
+    "modules/assistedReconciliation20261204/system-selection.cjs",
+    "modules/assistedReconciliation20261204/mailbox/system-selection.test.mjs",
+    "modules/assistedReconciliation20261204/mailbox/mailbox.test.mjs",
+    "modules/assistedReconciliation20261204/assemble.cjs",
+    "modules/assistedReconciliation20261204/assembly.json",
+    "modules/assistedReconciliation20261204/README.md"
+  ],
+  "automated": {
+    "pass": 63,
+    "fail": 0,
+    "adapters": "synthetic HTTP/Gmail/repository/selection clients; not live DB mutation"
+  },
+  "remoteFilesVerified": 8,
+  "artifact": {
+    "bundle": "index-84993a8f10076c72830e3891a4dcc4d4.js",
+    "sha256": "56c897398fdcc36dee08d9122008b754eb70d29db9c14c02d1a2e0ae069d5823",
+    "changedModules": [
+      798,
+      1615,
+      1623,
+      2297
+    ],
+    "addedModules": [
+      4902,
+      4903,
+      4904
+    ],
+    "unrelatedModulesPreserved": 2432
+  },
+  "boundaries": [
+    "Existing system provider field, signed-in client/RLS, owned provider+Asset checks per save and metadata CAS",
+    "Sequential per-System writes with explicit partial-failure reporting; not atomic",
+    "Settings reuses existing mailbox status/connect/pause/disconnect; no new server auth or grant",
+    "Default open-System action remains distinct from checkbox selection",
+    "Old noncanonical assignments read-only in selection mode",
+    "No Gmail sending, token migration, broad monitoring or Action/date/Plan mutation"
+  ],
+  "forwardingAudit": {
+    "thirdPartyForward": "ignored even when watched sender appears in quote or CC",
+    "directWatchedSender": "accepted; owner CC parsed",
+    "scope": "Gmail query uses actual from/to, not arbitrary body discovery; no monitor changes"
+  },
+  "unverified": [
+    "Changed-value System save/reload against real Supabase",
+    "Real two-account RLS acceptance",
+    "Real Gmail CC delivery/search, forwarded evidence capture and new-message replay"
+  ],
+  "rollback": {
+    "deployment": "dpl_55eeq5yYYuRFaMKUpYzaLdGSqDRU",
+    "sourceCommit": "ce1b5fab59c98edd700c93ee6a8b47ca0d244229",
+    "note": "Restore prior private project deployment preserving active encrypted mailbox state/keys"
+  },
+  "deploymentState": "READY",
+  "verification": {
+    "systemSelection": "PASS authenticated: existing two assignments prechecked, checkbox toggled then Cancel, reopen preserved selection, unchanged selection Save returned success; no changed-value writes",
+    "gmailSettings": "PASS authenticated: same connected Gmail, active watched provider/address, recent successful check, reconnect/disconnect/pause controls; none activated",
+    "navigation": "PASS Settings manage relationships routes to KeeprPros",
+    "liveChangedValueSave": "UNVERIFIED; no production relationship mutation performed",
+    "newGmailCapture": "UNVERIFIED; current scope unchanged"
+  }
+}
