@@ -134,3 +134,9 @@ Private candidate permits differently named contacts to share an email address o
 - Edit / add contacts sits to the right of the contact email selector, wrapping beneath it on narrow screens. Also available for the existing monitored address without pausing monitoring. Settings opens the same saved company's Contacts tab in KeeprProCompany with stable IDs; company Work uses its local Contacts tab.
 - Edit company is a primary company-header action beside Create Action and More, reusing the existing saved-company editor. No change to profile persistence, contact identity, sharing, monitoring consent or backend permissions. No new editor or duplicate company record.
 - Bounded assembly asserts one primary Edit company mount; fresh baseline and authenticated navigation checks recorded in receipt. No contact/company saves or monitoring actions during verification.
+
+## Keepr Inbox destination and forwarding discovery — December 5
+
+- Connected Apps now explains where relevant KAI findings appear and links to the existing Inbox. Distinguishes selective Inbox review creation from forwarding every Gmail message.
+- Shows existing owner profile inbox_name as the manual forwarding address, or a not-configured explanation and setup action. Uses the current Settings profile projection and original Profile route for setup/management. No new inbox/account/address record or mail routing logic.
+- Explicitly explains that forwarding receipts/documents from any email account is separate from optional Gmail monitoring, which does not require claiming a forwarding address. No live profile saves during verification.

@@ -72,7 +72,7 @@ settingsAst.program.body[0].expression.arguments[0].body.body.splice(1,0,parser.
 let settingsMounts=0;
 traverse(settingsAst,{ObjectExpression(p){const kids=p.node.properties.find(n=>n.key?.name==='children');if(kids?.value?.type!=='ArrayExpression')return;
  const index=kids.value.elements.findIndex(el=>el?.arguments?.[1]?.properties?.some(prop=>prop.key?.name==='children'&&prop.value?.value==='Security'));
- if(index>=0){kids.value.elements.push(parser.parseExpression('(0,S.jsx)(GlobalGmailSettings,{client:j.supabase,navigation:e,loadProviders:()=>r(797).loadRelationships(j.supabase,r(796).mapKpcToKeeprPro,{resolveMedia:false})})'));settingsMounts++;}
+ if(index>=0){kids.value.elements.push(parser.parseExpression('(0,S.jsx)(GlobalGmailSettings,{client:j.supabase,navigation:e,inboxName:G,openInboxSetup:()=>r(1303).navigationRef.navigate(\"Profile\"),loadProviders:()=>r(797).loadRelationships(j.supabase,r(796).mapKpcToKeeprPro,{resolveMedia:false})})'));settingsMounts++;}
 }});assert.equal(settingsMounts,1);
 result=result.slice(0,settingsDef.start)+generate(settingsAst,{compact:true}).code+result.slice(settingsDef.end);
 
