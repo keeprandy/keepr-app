@@ -14,9 +14,9 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
  res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
  const fail=(status,error,supportCode)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify({error,...(supportCode?{supportCode}:{})}));};
  const origin=env.KEEPR_MAILBOX_BASE_URL;
- if(!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin||''))return fail(503,'hosted_setup_required');
+ if(!/^https:\/\/(?:[a-z0-9-]+\.vercel\.app|app\.keeprhome\.com)$/.test(origin||''))return fail(503,'hosted_setup_required');
  const url=new URL(req.url,origin);
- if(url.pathname==='/api/index'){const route=url.searchParams.get('_kaiRoute');if(!['status','connect','callback','monitor','pause','disconnect','cron'].includes(route))return fail(404,'not_found');url.pathname='/api/kai-mailbox/'+route;}
+ if(['/api/index','/api/kai-mailbox'].includes(url.pathname)){const route=url.searchParams.get('_kaiRoute');if(!['status','connect','callback','monitor','pause','disconnect','cron'].includes(route))return fail(404,'not_found');url.pathname='/api/kai-mailbox/'+route;}
  const cron=url.pathname==='/api/kai-mailbox/cron';
  if(!url.pathname.startsWith('/api/kai-mailbox/'))return fail(404,'not_found');
  const key=Buffer.from(env.KEEPR_MAILBOX_ENCRYPTION_KEY||'','base64');

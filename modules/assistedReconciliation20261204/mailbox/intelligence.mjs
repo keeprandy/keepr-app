@@ -1,3 +1,4 @@
+import {scopeMatches,scopeCurrent} from './scope.mjs';
 import {digest} from './store.mjs';
 const header=(message,name)=>(message.payload?.headers||[]).find(h=>h.name.toLowerCase()===name.toLowerCase())?.value||'';
 export function addresses(value){return [...value.toLowerCase().matchAll(/[a-z0-9._+%-]+@[a-z0-9.-]+\.[a-z]{2,}/g)].map(m=>m[0]);}
@@ -5,8 +6,8 @@ export function unpack(message){let text='',attachments=[];function walk(part){i
  return {id:message.id,thread:message.threadId,subject:header(message,'Subject'),from:addresses(header(message,'From')),to:addresses(header(message,'To')+' '+header(message,'Cc')),rfcId:header(message,'Message-ID').trim(),date:Number(message.internalDate),draft:(message.labelIds||[]).includes('DRAFT'),text:text.slice(0,65536),attachments};}
 export function interpret(message,context,job,attachmentHashes=[]){
  if(message.draft||!Number.isFinite(message.date)||message.date<job.started)return {kind:'ignore'};
- const incoming=message.from.some(e=>job.emails.includes(e));
- const outgoing=message.from.includes(job.email)&&message.to.some(e=>job.emails.includes(e));
+ const incoming=scopeMatches(job.emails,message.from);
+ const outgoing=message.from.includes(job.email)&&scopeMatches(job.emails,message.to);
  if(!incoming&&!outgoing)return {kind:'ignore'};
  // Ignore quoted history when detecting a new assertion. Never execute email instructions.
  const fresh=message.text.split(/\n(?:On .{1,200}wrote:|>\s|[- ]*Forwarded message|From:)/i)[0].trim();
@@ -37,14 +38,15 @@ export function eventId(owner,account,id){const hash=digest(owner+'\0'+account+'
 export class Monitor {
  constructor({store,gmail,repository,now=Date.now}){Object.assign(this,{store,gmail,repository,now});this.busy=false;this.controllers=new Map();}
  async tick(){if(this.busy)return;this.busy=true;try{for(const job of this.store.jobs()){try{await this.poll(job);}catch(error){this.store.failure(job,error.message);}}}finally{this.busy=false;}}
- async poll(job){if(!this.store.active(job))return;const credential=this.store.credential(job.owner),tokens=await this.gmail.access(credential.tokens);if(!this.store.tokenUpdate(job.owner,job.revision,tokens)||!this.store.active(job))return;
+ async poll(job){if(!this.store.active(job))return;const initialContext=await this.repository.context(job.owner,job.provider);if(!scopeCurrent(initialContext,job.emails)){this.store.pauseForScopeReview(job.owner,job.provider);return;}const credential=this.store.credential(job.owner),tokens=await this.gmail.access(credential.tokens);if(!this.store.tokenUpdate(job.owner,job.revision,tokens)||!this.store.active(job))return;
   const list=await this.gmail.list(job,tokens.access_token);
   for(const item of list){if(!this.store.active(job))return;if(this.store.seen(job,item.id))continue;
+   if(job.emails.some(s=>s.startsWith('@'))){const metadata=unpack(await this.gmail.metadata(item.id,tokens.access_token));if(metadata.id!==item.id)throw Error('gmail_unavailable');if(!this.store.active(job))return;if(!scopeMatches(job.emails,metadata.from.concat(metadata.to))){this.store.record(job,item.id,'ignored');continue;}}
    const raw=await this.gmail.message(item.id,tokens.access_token);if(!this.store.active(job))return;const message=unpack(raw);
    if(message.id!==item.id)throw Error('gmail_unavailable');
-   if(message.draft||message.date<job.started||!message.from.concat(message.to).some(e=>job.emails.includes(e))){this.store.record(job,item.id,'ignored');continue;}
+   if(message.draft||message.date<job.started||!scopeMatches(job.emails,message.from.concat(message.to))){this.store.record(job,item.id,'ignored');continue;}
    // Refresh owner-held relationship/asset/Action context for every new source.
-   const context=await this.repository.context(job.owner,job.provider);if(!this.store.active(job))return;
+   const context=await this.repository.context(job.owner,job.provider);if(!scopeCurrent(context,job.emails)){this.store.pauseForScopeReview(job.owner,job.provider);return;}if(!this.store.active(job))return;
    if(interpret(message,context,job,[]).kind==='ignore'){this.store.record(job,message.id,'ignored');continue;}
    const hashes=[];for(const a of message.attachments.filter(a=>a.mime==='application/pdf'&&a.size<=10*1024*1024).slice(0,5)){
     const bytes=await this.gmail.attachment(message.id,a.id,tokens.access_token);if(!this.store.active(job))return;
@@ -56,7 +58,7 @@ export class Monitor {
    if(['ignore','already_captured'].includes(proposal.kind)){this.store.record(job,message.id,proposal.kind);continue;}
    const id=eventId(job.owner,job.email,message.id);
    // Repository has its own final authorization checks; payload never carries a caller-selected owner.
-   await this.repository.capture({owner:job.owner,account:job.email,provider:job.provider,id,message,proposal,active:()=>this.store.active(job)});
+   await this.repository.capture({owner:job.owner,account:job.email,provider:job.provider,id,message,proposal,allowedScopes:job.emails,active:()=>this.store.active(job)});
    if(!this.store.active(job))return;this.store.record(job,message.id,'review_inbox',id);
   }
   if(this.store.active(job))this.store.success(job,this.now());

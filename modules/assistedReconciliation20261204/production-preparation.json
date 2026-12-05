@@ -1,0 +1,133 @@
+{
+  "productionBaseline": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "targetOrigin": "https://app.keeprhome.com",
+  "preparedOnly": true,
+  "deployed": false,
+  "googleSettingsChanged": false,
+  "environmentConfigured": false,
+  "allUserReady": false,
+  "mailboxFunctionAdded": "api/kai-mailbox",
+  "existingFunctionsPreserved": 36,
+  "baselineFilesPreserved": 3269,
+  "htmlShellsUpdated": [
+    {
+      "path": "functions/api/og/h/[slug].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/h/[slug].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/hub-card/[slug].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/hub-card/[slug].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/invite/[slug].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/invite/[slug].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/invite-card/[slug].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/invite-card/[slug].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/k/[kac].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/k/[kac].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/k-card/[kac].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/k-card/[kac].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/member-node-default.func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/message/[token].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/message/[token].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/message-card/[token].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/message-card/[token].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/system/[kac]/[nodeId].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/system/[kac]/[nodeId].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/system-card/[kac]/[nodeId].func/dist/index.html",
+      "before": "8d26eecae7cf6abe1f897fff29cbf0d0753943c1905975041cceab6ad6fb3edb",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "functions/api/og/system-card/[kac]/[nodeId].func/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    },
+    {
+      "path": "static/index.html",
+      "before": "fc046a2320e5d20f68b526edb2c70c96682c24b2e3c63a50bbc4e9a2d664ff15",
+      "after": "4bb0c4473afa69c27096f14388f675f5c85956c1958973a61f1398f3aed1272d"
+    }
+  ],
+  "bundle": "index-8c0b57227807c1ab5307961e389cf6a6.js",
+  "bundleSha256": "2f5e7ff6d54ffd07ba0de0311db5fed5e3d8e5cbb4e14ad9c154dfacfcdf178e",
+  "output": "candidate .local-env/production-origin-package",
+  "blocking": [
+    "Google testing audience and restricted-scope verification/security assessment",
+    "Production runtime environment access, tokens/state and single-runner migration",
+    "Multi-user isolation/load, live domain mail/replay and app-origin OAuth verification"
+  ]
+}

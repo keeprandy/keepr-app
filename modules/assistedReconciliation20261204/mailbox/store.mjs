@@ -1,3 +1,4 @@
+import {validScopes} from './scope.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {randomBytes,createCipheriv,createDecipheriv,createHash} from 'node:crypto';
 export const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -19,8 +20,9 @@ export class MailboxStore {
  status(owner){const row=this.db.prepare('SELECT email,state,last_sync,error,revision FROM mailbox WHERE owner=?').get(owner);return row?{...row,grants:this.db.prepare('SELECT provider,emails,started,enabled FROM grants WHERE owner=?').all(owner).map(g=>({...g,emails:JSON.parse(g.emails)}))}:{state:'disconnected',grants:[]};}
  credential(owner){const row=this.db.prepare('SELECT * FROM mailbox WHERE owner=?').get(owner);if(!row||row.state!=='connected'||!row.tokens)throw Error('reconnect_required');return {...row,tokens:this.open(owner,row.tokens)};}
  tokenUpdate(owner,revision,tokens){return this.db.prepare(`UPDATE mailbox SET tokens=? WHERE owner=? AND revision=? AND state='connected'`).run(this.seal(owner,tokens),owner,revision).changes===1;}
- grant(owner,provider,emails,now){this.credential(owner);if(!emails.length||emails.length>5||emails.some(e=>!/^[-a-z0-9._+]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(e)))throw Error('provider_email_required');this.db.prepare(`INSERT INTO grants(owner,provider,emails,started) VALUES(?,?,?,?) ON CONFLICT(owner,provider) DO UPDATE SET emails=excluded.emails,started=excluded.started,enabled=1`).run(owner,provider,JSON.stringify([...new Set(emails.map(e=>e.toLowerCase()))]),now);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
+ grant(owner,provider,emails,now){this.credential(owner);emails=validScopes(emails);this.db.prepare(`INSERT INTO grants(owner,provider,emails,started) VALUES(?,?,?,?) ON CONFLICT(owner,provider) DO UPDATE SET emails=excluded.emails,started=excluded.started,enabled=1`).run(owner,provider,JSON.stringify([...new Set(emails.map(e=>e.toLowerCase()))]),now);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
  pause(owner,provider){this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=? AND provider=?').run(owner,provider);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
+ pauseForScopeReview(owner,provider){this.pause(owner,provider);this.db.prepare('UPDATE mailbox SET error=? WHERE owner=?').run('provider_scope_changed',owner);}
  disconnect(owner){this.db.prepare(`UPDATE mailbox SET tokens=NULL,state='disconnected',revision=revision+1,error=NULL WHERE owner=?`).run(owner);this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=?').run(owner);}
  jobs(){return this.db.prepare(`SELECT g.*,m.email,m.revision FROM grants g JOIN mailbox m ON m.owner=g.owner WHERE g.enabled=1 AND m.state='connected'`).all().map(g=>({...g,emails:JSON.parse(g.emails)}));}
  active(job){return this.db.prepare(`SELECT 1 FROM mailbox m JOIN grants g ON g.owner=m.owner WHERE m.owner=? AND m.revision=? AND m.state='connected' AND g.provider=? AND g.enabled=1 AND g.started=?`).get(job.owner,job.revision,job.provider,job.started)!==undefined;}

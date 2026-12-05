@@ -1,3 +1,4 @@
+import {scopeMatches,scopeCurrent} from './scope.mjs';
 import {createClient} from '@supabase/supabase-js';
 import {addresses} from './intelligence.mjs';
 import {digest} from './store.mjs';
@@ -9,7 +10,7 @@ export class KeeprRepository {
  async authenticate(token){if(!token||token.length>8192)throw Error('sign_in_required');const user=this.userClient(token),result=await user.auth.getUser(token);if(result.error||!result.data.user)throw Error('sign_in_required');return result.data.user.id;}
  async context(owner,provider,client=this.service){if(!client)fail();
   const [p,a,r]=await Promise.all([
-   client.from('keepr_pros').select('id,user_id,name,email').eq('user_id',owner).eq('id',provider).maybeSingle(),
+   client.from('keepr_pros').select('id,user_id,name,email,website').eq('user_id',owner).eq('id',provider).maybeSingle(),
    client.from('assets').select('id,name').eq('owner_id',owner),
    client.from('profile_kpc_relationships').select('metadata,status').eq('profile_id',owner).eq('keepr_pro_id',provider),
   ]);
@@ -46,13 +47,13 @@ export class KeeprRepository {
   }
   return {...context,knownHashes,hashRecords};
  }
- async capture({owner,account,provider,id,message,proposal,active}){
+ async capture({owner,account,provider,id,message,proposal,allowedScopes,active}){
   // Re-check ownership with current database state, independently of the classifier.
   const context=await this.context(owner,provider);if(!active())return;
   const action=context.actions.find(a=>a.id===proposal.actionId);
   const system=context.systems.find(s=>s.id===proposal.systemId&&s.asset_id===action?.asset_id);
   const scoped=!!action&&!!system&&action.asset_id===proposal.assetId&&!proposal.ambiguous;
-  if(!message.from.concat(message.to).some(e=>context.emails.includes(e)))fail();
+  const scopes=allowedScopes||context.emails;if(!scopeCurrent(context,scopes)||!scopeMatches(scopes,message.from.concat(message.to)))fail();
   const sourceUrl='https://mail.google.com/mail/u/?authuser='+encodeURIComponent(account)+'#all/'+message.id;
   const event={id,owner_id:owner,status:'draft',title:proposal.ambiguous?'KAI · Ownership context needs review':'KAI · '+message.subject.slice(0,180),
    notes:proposal.summary,asset_id:scoped?action.asset_id:null,system_id:scoped?system.id:null,keepr_pro_id:provider,
