@@ -109,3 +109,8 @@ Private candidate permits differently named contacts to share an email address o
 - Your relationship now offers Add or manage tags, opening the existing owner-private Tags & segments configuration. Add a tag there, save configuration, then select it with Edit → Save labels on the company. Existing label IDs/configuration and optimistic relationship-save checks are preserved.
 - 53 automated fixture checks pass, including eight relationship projection cases. Exact baseline restore/byte preservation and private deployment/browser verification are recorded in the release receipt. New System assignment or custom tag save persistence is not claimed until verified with authorized data.
 - Settings Connected Apps discoverability remains unfinished; this patch does not broaden the Pool pilot into general industry extraction.
+
+## Relationship card visual polish — December 5
+
+- Scoped system font, Keepr white card/radius/spacing, Asset header with nested System rows, small assignment badges, rounded actions and visible keyboard focus. Replaces browser-default serif text and bullet lists. Additional System chooser groups Assets in collapsible sections rather than expanding the entire portfolio at once.
+- Responsive header/actions and wrapping content for narrow screens. Relationship projection, storage, mailbox grants and existing System editor route are unchanged. Build/assembly checks pass; desktop/mobile browser checks recorded separately.
