@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import policy from '../contact-policy.cjs';
+const check=policy.isDuplicateContact;
+const original={id:'jim',name:'Jim',email:'office@example.test',phone:'810-555-0100'};
+test('different people may share an office email and phone',()=>assert.equal(check(original,{...original,id:'allison',name:'Allison'}),false));
+test('distinct contact email is allowed',()=>assert.equal(check(original,{id:'other',name:'Allison',email:'allison@example.test'}),false));
+test('same person and normalized email remains a duplicate',()=>assert.equal(check(original,{id:'copy',name:' JIM ',email:' OFFICE@example.test '}),true));
+test('same person and normalized phone remains a duplicate',()=>assert.equal(check(original,{id:'copy',name:'Jim',phone:'(810) 555-0100'}),true));
+test('editing existing contact is allowed',()=>assert.equal(check(original,{...original}),false));
+test('archived contacts do not block a new contact',()=>assert.equal(check({...original,archivedAt:'2026-12-01'},{...original,id:'new'}),false));

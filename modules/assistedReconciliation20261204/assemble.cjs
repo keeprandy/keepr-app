@@ -19,15 +19,27 @@ traverse(companyAst,{ObjectExpression(p){const props=p.node.properties,kids=prop
  }
 }});assert.equal(mailboxMounted,1,'Current company Work mount changed');
 let result=original.slice(0,companyModule.start)+generate(companyAst,{compact:true}).code+original.slice(companyModule.end);
+// Allow distinct people to share a company mailbox or switchboard.
+const contactDef=defs(result).find(n=>n.expression.arguments[1].value===798);assert.ok(contactDef);
+const contactAst=parser.parse(result.slice(contactDef.start,contactDef.end));
+const duplicateRule=require('./contact-policy.cjs').isDuplicateContact.toString();
+let contactRulePatched=0;
+traverse(contactAst,{CallExpression(p){
+ if(p.node.callee?.property?.name==='find'&&generate(p.node,{compact:true}).code.includes('t.id!==a.id')&&generate(p.node,{compact:true}).code.includes('t.email')){
+  p.node.arguments=[parser.parseExpression(`t=>(${duplicateRule})(t,a)`)];contactRulePatched++;
+ }
+}});assert.equal(contactRulePatched,1,'Contact duplicate guard changed');
+result=result.slice(0,contactDef.start)+generate(contactAst,{compact:true}).code+result.slice(contactDef.end);
+
 const mailboxUi=babel.transformSync(fs.readFileSync(path.join(root,'MailboxPanel.jsx'),'utf8'),{configFile:false,babelrc:false,plugins:[['@babel/plugin-transform-react-jsx',{runtime:'classic'}]],compact:true}).code;
 const extra=`\n__d(function(g,r,i,a,module,exports,d){${mailboxUi}},4902,[]);\n`;
 const lastDef=defs(result).at(-1);result=result.slice(0,lastDef.end)+extra+result.slice(lastDef.end);
 new vm.Script(result);
-const kept=s=>defs(s).filter(n=>![1615,4902].includes(n.expression.arguments[1].value)).map(n=>s.slice(n.start,n.end));assert.deepEqual(kept(original),kept(result));
+const kept=s=>defs(s).filter(n=>![798,1615,4902].includes(n.expression.arguments[1].value)).map(n=>s.slice(n.start,n.end));assert.deepEqual(kept(original),kept(result));
 const output=path.join(candidate,'mailbox-output');fs.mkdirSync(output,{recursive:true});
 const filename='index-'+crypto.createHash('md5').update(result).digest('hex')+'.js';fs.writeFileSync(path.join(output,filename),result);
 const html=fs.readFileSync(path.join(baseline,'index.html'),'utf8').replaceAll(path.basename(input),filename);
 fs.writeFileSync(path.join(output,'index.html'),html);
-const receipt={baselineDeployment:'dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m',baselineSha256:expected,databaseTarget:'jjzjuqxysucqutgjnrkk',sourceEquivalence:'exact recovered artifact plus bounded authored overlay; no full Expo source equivalence',changedModules:[1615],addedModules:[4902],unrelatedModulesPreserved:kept(result).length,bundle:filename,bundleSha256:hash(result),writeFunctionsInstalled:false,productionDeployed:false};
+const receipt={baselineDeployment:'dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m',baselineSha256:expected,databaseTarget:'jjzjuqxysucqutgjnrkk',sourceEquivalence:'exact recovered artifact plus bounded authored overlay; no full Expo source equivalence',changedModules:[798,1615],addedModules:[4902],unrelatedModulesPreserved:kept(result).length,bundle:filename,bundleSha256:hash(result),writeFunctionsInstalled:false,productionDeployed:false};
 fs.writeFileSync(path.join(root,'assembly.json'),JSON.stringify(receipt,null,2)+'\n');
 console.log(JSON.stringify(receipt));

@@ -4,14 +4,15 @@
   "databaseTarget": "jjzjuqxysucqutgjnrkk",
   "sourceEquivalence": "exact recovered artifact plus bounded authored overlay; no full Expo source equivalence",
   "changedModules": [
+    798,
     1615
   ],
   "addedModules": [
     4902
   ],
-  "unrelatedModulesPreserved": 2435,
-  "bundle": "index-4d50754603e3b579106910583d8110df.js",
-  "bundleSha256": "0476c0acc0e9b4a47c3c31e57d624bc4c4b76f5f1dab195a0758eeeb16e3fa35",
+  "unrelatedModulesPreserved": 2434,
+  "bundle": "index-df60e4908569eb5dcbd8f0ee1d571f71.js",
+  "bundleSha256": "e1d383b1871d999e2e67e808fd9fb0ba36593fb7b121334e424969d64252f532",
   "writeFunctionsInstalled": false,
   "productionDeployed": false
 }

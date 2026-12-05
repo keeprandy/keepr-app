@@ -97,3 +97,7 @@ Stop the candidate server to remove the local overlay; production remains the or
 ## Next action
 
 Andy signs in to the private local candidate, then validates the source/closing Action/Pool review. Separately decide the database installation and two-account verification target before enabling approval. After that, verify save, reload, replay, correction and existing Inbox/Action entry points. Mailbox OAuth, external Google rollout, subsequent reply monitoring, company partner activation and production publication are separate increments/decisions.
+
+## Shared company contact details — December 5
+
+Private candidate permits differently named contacts to share an email address or phone number. Exact same-person/contact matches remain blocked; editing the same ID remains allowed. Existing contact metadata storage and owner authorization are unchanged. Adding contacts does not modify Gmail monitoring grants. Six new policy checks pass (45 total), and a fresh build verifies all 3,294 baseline files and preserves 2,434 unrelated module definitions. Private deployment/real contact save verification is recorded separately. Settings Connected Apps discovery remains in progress.
