@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-05",
+  "sourceCommit": "be8be4940100171b7f836ec1fa2d171d2b0d86ba",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "targetOrigin": "https://app.keeprhome.com",
+  "productionDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "productionChanged": false,
+  "googleSettingsChanged": false,
+  "privatePreviewUpdated": false,
+  "tests": {
+    "pass": 75,
+    "fail": 0,
+    "type": "synthetic Gmail/HTTP/repository/storage/selection checks; no new live mailbox grant"
+  },
+  "sourceReadback": {
+    "files": 17,
+    "exact": true
+  },
+  "preparedArtifact": {
+    "existingFunctionsPreserved": 36,
+    "baselineFilesPreserved": 3269,
+    "htmlShellsUpdated": 22,
+    "bundle": "index-8c0b57227807c1ab5307961e389cf6a6.js",
+    "sha256": "2f5e7ff6d54ffd07ba0de0311db5fed5e3d8e5cbb4e14ad9c154dfacfcdf178e",
+    "functionImportAndConfigGate": "PASS",
+    "hosted": "NOT DEPLOYED"
+  },
+  "googleObserved": {
+    "project": "keepr-493911",
+    "audience": "External / Testing",
+    "testers": 1,
+    "userCap": 100,
+    "verification": "Not required in Testing; no public approval",
+    "productionCallback": "absent; only localhost and private callback present",
+    "existingGoogleLogin": "separate client, unchanged"
+  },
+  "blocks": [
+    "Restricted-scope public verification and annual server-side assessment/quote",
+    "App-origin callback and production server environment/state/runner migration",
+    "Single-owner allowlist and shared serial Blob state not ready for all-user removal",
+    "Real two-account, domain-message/replay/disconnect and production API acceptance",
+    "Incremental history/pagination/backoff and applied quota/cost validation"
+  ],
+  "envInspection": "Vercel environment list returned HTTP 403; browser metadata did not certify all required variables",
+  "audit": "docs/releases/2026-12-05/kai-production-rollout-audit.md",
+  "next": "Complete Google verification/assessment package and multi-user operational readiness before public app-origin promotion",
+  "rollback": "Production remained at original baseline; current private verified deployment retained. No new grant/state migration or live email send performed."
+}
