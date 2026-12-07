@@ -15,7 +15,8 @@ fs.copyFileSync(path.join(root,'hosted/public-config.generated.json'),path.join(
 fs.writeFileSync(path.join(func,'package.json'),JSON.stringify({type:'module'}));
 fs.cpSync(path.join(root,'node_modules'),path.join(func,'node_modules'),{recursive:true});
 // npm executable symlinks are build-only and can point outside the function.
-fs.rmSync(path.join(func,'node_modules/.bin'),{recursive:true,force:true});
+function removeBuildBins(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.name==='.bin')fs.rmSync(file,{recursive:true,force:true});else if(entry.isDirectory())removeBuildBins(file);else if(entry.isSymbolicLink())throw Error('Review runtime dependency symlink');}}
+removeBuildBins(path.join(func,'node_modules'));
 fs.writeFileSync(path.join(func,'.vc-config.json'),JSON.stringify({runtime:'nodejs24.x',handler:'api/index.mjs',launcherType:'Nodejs',shouldAddHelpers:true,maxDuration:300}));
 const configPath=path.join(out,'config.json'),config=JSON.parse(fs.readFileSync(configPath));
 config.routes.unshift({src:'^/api/kai-mailbox/(status|connect|callback|monitor|pause|disconnect|cron)/?$',dest:'/api/kai-mailbox?_kaiRoute=$1'});
