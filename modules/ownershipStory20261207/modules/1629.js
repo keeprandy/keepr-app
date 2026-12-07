@@ -2054,7 +2054,10 @@ __d(function (e, t, a, s, l, o, r) {
         onToggleShowcase: gs ? () => bs(gs) : null,
         showcaseBusy: ja,
         assetId: a,
-        assetName: s
+        assetName: s,
+        onMakeHero: gs?._isPhoto ? () => fs(gs) : undefined,
+        isCurrentHero: !!gs && !!va && va === le(gs, a),
+        heroBusy: ja
       }), (0, W.jsxs)(k.default, {
         style: {
           width: 0,

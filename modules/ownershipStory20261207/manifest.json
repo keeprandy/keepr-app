@@ -66,8 +66,56 @@
       "start": 8654489,
       "end": 8746043,
       "beforeSha256": "c499b3b3a44e336c4661534be1fd9de6481d1bf2f8ebce190bc2d85f56e369a6",
-      "afterSha256": "3b43ffb89ec2641d2315b54e2ebcfb2d10ed1d1fadb381a3ff3a06e2d7f478bd",
+      "afterSha256": "35164c2f6ba73ac2da58eac5d51e03ac48dde453e353daa9821e073bfeb5dbee",
       "file": "modules/1629.js"
+    },
+    {
+      "id": 806,
+      "start": 2729218,
+      "end": 2747873,
+      "beforeSha256": "f713e80051740cfd2535f293b73bfb89a95a3ae55011c7433232885332e27105",
+      "afterSha256": "3a626ef94fa6572f86e74401878f4b3a990e18c2078b721c11df3e2a2f7e34e1",
+      "file": "modules/806.js"
+    },
+    {
+      "id": 1543,
+      "start": 7512780,
+      "end": 7517390,
+      "beforeSha256": "f84d8649fa79916549288247322e2d22ad8e9465fc19c334c75f41afa7381a14",
+      "afterSha256": "1a698fe25177fbc6d79bc5dc99e98aab5c251067abea6c4c7e2817036844c9bc",
+      "file": "modules/1543.js"
+    },
+    {
+      "id": 1541,
+      "start": 7496838,
+      "end": 7512564,
+      "beforeSha256": "f964983c45434364b50534de97ebc2dcf26705bcb053b6ec6d36c8b0a7fb320b",
+      "afterSha256": "1030a2bdedb0cfd94d4037faa06e54b606314eb4a6cfc70d220d4686a30ef028",
+      "file": "modules/1541.js"
+    },
+    {
+      "id": 1577,
+      "start": 7804364,
+      "end": 7821064,
+      "beforeSha256": "eaffd7f54e2dcd737c61711d24de09dd60b51d605f7e7b37bc83649b3e97ae2f",
+      "afterSha256": "d2bbc8d4ca8afb96f9b04b60e58c3ca68b89d4d428c214c0d2b4f305927c0089",
+      "file": "modules/1577.js"
+    },
+    {
+      "id": 1589,
+      "start": 7986195,
+      "end": 8009149,
+      "beforeSha256": "9475afe5b423ba21deff98021edf3bddacfa5b93d0e49e7161775372882907e3",
+      "afterSha256": "74523d27cb4003ae5cd4edc5515b33dae60242c05b0227ac47dea910cc0ce188",
+      "file": "modules/1589.js"
+    },
+    {
+      "id": 1602,
+      "start": 8292638,
+      "end": 8308502,
+      "beforeSha256": "11e2287bbcb6572bb9d5d0049cb087f41e3807ee36e08c34bdfb31181a32bff8",
+      "afterSha256": "75e4af9bf116b52423dd77e7d71cf59d324429026aec50a4c743ca1ba40dbea3",
+      "file": "modules/1602.js"
     },
     {
       "id": 1471,
@@ -78,7 +126,7 @@
       "file": "modules/1471.js"
     }
   ],
-  "unchangedModules": 2427,
+  "unchangedModules": 2421,
   "scope": "Owner/public hero framing and dashboard thumbnail fit; existing owner asset pickers; avoid header/KAI overlap",
   "databaseChanged": false,
   "oneClickHero": "Atomic RPC with existing hero permissions, explicit Showcase audience confirmation, no client fallback",
