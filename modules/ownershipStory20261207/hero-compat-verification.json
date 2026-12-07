@@ -1,0 +1,25 @@
+{
+  "status": "partial correction deployed; browser access required to finish",
+  "sourceCommit": "0b2828cea318b565b5b6ed9b7f45136a0f16cc35",
+  "preview": "https://keepr-ownership-preview.vercel.app",
+  "deploymentId": "dpl_FUFMqTEgtSae1CTiVsw6ZbQHhEqH",
+  "bundle": "index-ff6a00deb799face80f749754f1b2329.js",
+  "bundleSha256": "0a32ccac7aa304ec90b52ad0ce941b9c0069c96d7066c308085e331b80e780de",
+  "correction": "Already-showcased images use existing set_asset_hero_placement RPC without the uninstalled combined-RPC dependency. Non-showcased images retain the atomic combined path, pending schema installation.",
+  "unitTests": {
+    "passed": 16,
+    "failed": 0,
+    "includesAlreadyShowcasedUsesExistingCommand": true
+  },
+  "sourceReadback": {
+    "files": 3,
+    "allExact": true
+  },
+  "backendMigrationInstalled": false,
+  "liveHeroSaveVerified": false,
+  "browserBlocker": "Browser state request timed out. Codex app open-browser request also failed. No access-control or network bypass attempted.",
+  "productionChanged": false,
+  "newBaselineEstablished": false,
+  "rollback": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "next": "Restore browser connection, install exact prepared additive migration, verify grants and function, run real test-media workflow on protected preview, then complete normal release and checkpoint."
+}
