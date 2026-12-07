@@ -24,6 +24,31 @@ test('cron meters persisted reads and excludes another owner even if its grant e
  const owners=[];opts.repositoryFactory=()=>({authenticate:async()=> 'owner-a',context:async owner=>{owners.push(owner);return {emails:['service@example.com']};},capture:async()=>{throw Error('unexpected write');}});
  opts.gmailFactory=()=>({get:async()=>({messages:[]}),access:async tokens=>tokens,list:async function(job,token){return (await this.get('messages',token)).messages;}});
  for(let i=0;i<2;i++)assert.equal((await call(opts,'cron','GET',{}, {authorization:'Bearer cron-fixture'})).status,200);
- assert.deepEqual(owners,['owner-a','owner-a']);assert.equal((await durable.inspect()).usage.readAttempts,2);
+ assert.deepEqual(owners,['owner-a','owner-a']);assert.equal((await durable.inspect()).usageByOwner['owner-a'].readAttempts,2);
  const status=JSON.parse((await call(opts,'status')).body);assert.equal(status.usage.readAttempts,2);assert.equal(status.usage.checkMinutes,15);
+});
+
+test('all-user mode isolates mailbox status, usage and disconnect by authenticated owner',async()=>{
+ const opts=setup();opts.env.KEEPR_MAILBOX_AUDIENCE='all';
+ const key=Buffer.from(opts.env.KEEPR_MAILBOX_ENCRYPTION_KEY,'base64'),durable=new DurableState({blob:opts.blob,key}),store=new MailboxStore(':memory:',key);
+ for(const owner of ['owner-a','owner-b']){store.connect(owner,owner+'@example.com',{access_token:owner+'-private'});store.grant(owner,owner+'-provider',['service@example.com'],Date.now());}
+ await durable.run(async state=>{state.rows=snapshot(store);state.usageByOwner={'owner-a':{day:new Date().toISOString().slice(0,10),readAttempts:900},'owner-b':{day:new Date().toISOString().slice(0,10),readAttempts:7}};});store.close();
+ const b={authorization:'Bearer other-token'},aStatus=JSON.parse((await call(opts,'status')).body),bStatus=JSON.parse((await call(opts,'status','GET',{},b)).body);
+ assert.equal(aStatus.connection.email,'owner-a@example.com');assert.equal(aStatus.usage.readAttempts,900);
+ assert.equal(bStatus.connection.email,'owner-b@example.com');assert.equal(bStatus.usage.readAttempts,7);assert.ok(!JSON.stringify(bStatus).includes('owner-a'));
+ const forged=await call(opts,'disconnect','POST',{owner:'owner-a'},b);assert.equal(forged.status,400);
+ assert.equal((await call(opts,'disconnect','POST',{},b)).status,200);
+ assert.equal(JSON.parse((await call(opts,'status')).body).connection.state,'connected');
+ assert.equal(JSON.parse((await call(opts,'status','GET',{},b)).body).connection.state,'disconnected');
+});
+
+test('all-user cron has independent owner budgets; an exhausted user cannot consume another user allowance',async()=>{
+ const opts=setup();opts.env.KEEPR_MAILBOX_AUDIENCE='all';
+ const key=Buffer.from(opts.env.KEEPR_MAILBOX_ENCRYPTION_KEY,'base64'),durable=new DurableState({blob:opts.blob,key}),store=new MailboxStore(':memory:',key);
+ for(const owner of ['owner-a','owner-b']){store.connect(owner,owner+'@example.com',{access_token:owner,expires_at:Date.now()+3600000});store.grant(owner,'provider',['service@example.com'],Date.now());}
+ await durable.run(async state=>{state.rows=snapshot(store);state.usageByOwner={'owner-a':{day:new Date().toISOString().slice(0,10),readAttempts:1000}};});store.close();
+ opts.repositoryFactory=()=>({context:async()=>({emails:['service@example.com']}),authenticate:async()=> 'owner-a',capture:async()=>{throw Error('unexpected capture');}});
+ const reads=[];opts.gmailFactory=()=>({get:async(path,token)=>{reads.push(token);return {messages:[]};},access:async tokens=>tokens,list:async function(job,token){return (await this.get('messages',token)).messages;}});
+ assert.equal((await call(opts,'cron','GET',{}, {authorization:'Bearer cron-fixture'})).status,200);
+ const state=await durable.inspect();assert.deepEqual(reads,['owner-b']);assert.equal(state.usageByOwner['owner-b'].readAttempts,1);assert.equal(state.usageByOwner['owner-a'].readAttempts,1000);
 });

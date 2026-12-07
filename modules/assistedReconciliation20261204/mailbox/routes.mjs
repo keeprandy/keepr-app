@@ -26,7 +26,7 @@ export class MailboxRoutes {
    if(url.pathname.endsWith('/status')&&req.method==='GET'){
     const context=provider?await this.repository.context(owner,provider,this.repository.userClient(token)):null;
     json(200,{connection:this.store.status(owner),usage:this.usage||null,gmailConfigured:this.gmail.ready,backgroundReady:this.repository.ready,
-     relationship:context?{id:context.provider.id,name:context.provider.name,emails:context.emails,domains:suggestedDomains(context),existingRecords:context.records.length,existingActions:context.actions.map(a=>({id:a.id,title:a.title})),systems:context.systems.filter(s=>context.actions.some(a=>a.asset_id===s.asset_id)&&/^(pool|swimming pool)$/i.test(s.name)).map(s=>({id:s.id,name:s.name,asset:s.asset_id}))}:null});return true;
+     relationship:context?{id:context.provider.id,name:context.provider.name,emails:context.emails,domains:suggestedDomains(context),existingRecords:context.records.length,existingActions:context.actions.map(a=>({id:a.id,title:a.title})),systems:context.systems.filter(s=>context.actions.some(a=>a.system_id===s.id)||context.records.some(r=>r.system_id===s.id)).map(s=>({id:s.id,name:s.name,asset:s.asset_id}))}:null});return true;
    }
    if(url.pathname.endsWith('/connect')&&req.method==='POST'){
     const binding=randomBytes(32).toString('hex');

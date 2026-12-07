@@ -6,6 +6,7 @@ export class MailboxStore {
  constructor(file,key){if(!Buffer.isBuffer(key)||key.length!==32)throw Error('Mailbox encryption key required');this.key=key;this.db=new DatabaseSync(file);
   this.db.exec(`PRAGMA journal_mode=WAL;CREATE TABLE IF NOT EXISTS mailbox(owner TEXT PRIMARY KEY,email TEXT NOT NULL,tokens TEXT,revision INTEGER NOT NULL DEFAULT 1,state TEXT NOT NULL,last_sync INTEGER,error TEXT);
   CREATE TABLE IF NOT EXISTS grants(owner TEXT NOT NULL,provider TEXT NOT NULL,emails TEXT NOT NULL,started INTEGER NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(owner,provider));
+  CREATE TABLE IF NOT EXISTS checkpoints(owner TEXT NOT NULL,provider TEXT NOT NULL,started INTEGER NOT NULL,checked_at INTEGER NOT NULL,PRIMARY KEY(owner,provider));
   CREATE TABLE IF NOT EXISTS processed(owner TEXT NOT NULL,account TEXT NOT NULL,message TEXT NOT NULL,outcome TEXT NOT NULL,event_id TEXT,PRIMARY KEY(owner,account,message));`);
  }
  seal(owner,value){const nonce=randomBytes(12),cipher=createCipheriv('aes-256-gcm',this.key,nonce);cipher.setAAD(Buffer.from(owner));const body=Buffer.concat([cipher.update(JSON.stringify(value)),cipher.final()]);return Buffer.concat([nonce,cipher.getAuthTag(),body]).toString('base64');}
@@ -27,11 +28,11 @@ export class MailboxStore {
  pause(owner,provider){this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=? AND provider=?').run(owner,provider);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
  pauseForScopeReview(owner,provider){this.pause(owner,provider);this.db.prepare('UPDATE mailbox SET error=? WHERE owner=?').run('provider_scope_changed',owner);}
  disconnect(owner){this.db.prepare(`UPDATE mailbox SET tokens=NULL,state='disconnected',revision=revision+1,error=NULL WHERE owner=?`).run(owner);this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=?').run(owner);}
- jobs(){return this.db.prepare(`SELECT g.*,m.email,m.revision FROM grants g JOIN mailbox m ON m.owner=g.owner WHERE g.enabled=1 AND m.state='connected'`).all().map(g=>({...g,emails:JSON.parse(g.emails)}));}
+ jobs(){return this.db.prepare(`SELECT g.*,m.email,m.revision,c.checked_at AS since FROM grants g JOIN mailbox m ON m.owner=g.owner LEFT JOIN checkpoints c ON c.owner=g.owner AND c.provider=g.provider AND c.started=g.started WHERE g.enabled=1 AND m.state='connected'`).all().map(g=>({...g,emails:JSON.parse(g.emails)}));}
  active(job){return this.db.prepare(`SELECT 1 FROM mailbox m JOIN grants g ON g.owner=m.owner WHERE m.owner=? AND m.revision=? AND m.state='connected' AND g.provider=? AND g.enabled=1 AND g.started=?`).get(job.owner,job.revision,job.provider,job.started)!==undefined;}
  seen(job,id){return !!this.db.prepare('SELECT 1 FROM processed WHERE owner=? AND account=? AND message=?').get(job.owner,job.email,id);}
  record(job,id,outcome,eventId=null){this.db.prepare('INSERT OR IGNORE INTO processed VALUES(?,?,?,?,?)').run(job.owner,job.email,id,outcome,eventId);}
- success(job,now){this.db.prepare(`UPDATE mailbox SET last_sync=?,error=NULL WHERE owner=? AND revision=?`).run(now,job.owner,job.revision);}
- failure(job,code){const safe=['reconnect_required','context_unavailable','gmail_unavailable','daily_read_limit','check_read_limit'].includes(code)?code:'sync_failed';this.db.prepare(`UPDATE mailbox SET error=?,state=CASE WHEN ?='reconnect_required' THEN 'reconnect_required' ELSE state END WHERE owner=? AND revision=?`).run(safe,safe,job.owner,job.revision);}
+ success(job,now){if(!this.active(job))return;this.db.prepare('INSERT INTO checkpoints VALUES(?,?,?,?) ON CONFLICT(owner,provider) DO UPDATE SET started=excluded.started,checked_at=excluded.checked_at').run(job.owner,job.provider,job.started,now);this.db.prepare(`UPDATE mailbox SET last_sync=?,error=NULL WHERE owner=? AND revision=?`).run(now,job.owner,job.revision);}
+ failure(job,code){const safe=['reconnect_required','context_unavailable','gmail_unavailable','daily_read_limit','check_read_limit','check_time_limit'].includes(code)?code:'sync_failed';this.db.prepare(`UPDATE mailbox SET error=?,state=CASE WHEN ?='reconnect_required' THEN 'reconnect_required' ELSE state END WHERE owner=? AND revision=?`).run(safe,safe,job.owner,job.revision);}
  close(){this.db.close();}
 }

@@ -4,9 +4,9 @@ import {addresses} from './intelligence.mjs';
 import {digest} from './store.mjs';
 const fail=()=>{throw Error('context_unavailable');};
 export class KeeprRepository {
- constructor({url,anonKey,serviceKey,fetcher=fetch}){if(url!=='https://jjzjuqxysucqutgjnrkk.supabase.co')throw Error('Unexpected Keepr database target');Object.assign(this,{url,anonKey,serviceKey,fetcher});this.service=serviceKey?createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}}):null;}
+ constructor({url,anonKey,serviceKey,fetcher=fetch}){if(url!=='https://jjzjuqxysucqutgjnrkk.supabase.co')throw Error('Unexpected Keepr database target');Object.assign(this,{url,anonKey,serviceKey,fetcher});this.network=(input,init={})=>fetcher(input,{...init,signal:init.signal?AbortSignal.any([init.signal,AbortSignal.timeout(15000)]):AbortSignal.timeout(15000)});this.service=serviceKey?createClient(url,serviceKey,{global:{fetch:this.network},auth:{persistSession:false,autoRefreshToken:false}}):null;}
  get ready(){return !!this.service;}
- userClient(token){return createClient(this.url,this.anonKey,{global:{headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});}
+ userClient(token){return createClient(this.url,this.anonKey,{global:{fetch:this.network,headers:{Authorization:'Bearer '+token}},auth:{persistSession:false,autoRefreshToken:false}});}
  async authenticate(token){if(!token||token.length>8192)throw Error('sign_in_required');const user=this.userClient(token),result=await user.auth.getUser(token);if(result.error||!result.data.user)throw Error('sign_in_required');return result.data.user.id;}
  async context(owner,provider,client=this.service){if(!client)fail();
   const [p,a,r]=await Promise.all([

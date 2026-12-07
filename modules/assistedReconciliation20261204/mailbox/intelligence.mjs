@@ -13,8 +13,8 @@ export function interpret(message,context,job,attachmentHashes=[]){
  const fresh=message.text.split(/\n(?:On .{1,200}wrote:|>\s|[- ]*Forwarded message|From:)/i)[0].trim();
  const combined=message.subject+'\n'+fresh;
  const lines=fresh.split(/\n+/).map(s=>s.trim()).filter(Boolean);
- const line=lines.find(s=>/cover|pool|clos(?:e|ing)|order|receipt|paid|payment|install|delay|schedule/i.test(s));
- if(!line&&!/pool|cover|receipt|payment|clos(?:e|ing)/i.test(message.subject))return {kind:'ignore'};
+ const line=lines.find(s=>/cover|pool|clos(?:e|ing)|order|receipt|paid|payment|install|delay|schedule|service|maintenance|repair|invoice|estimate|quote|warranty|appointment|pickup|storage|winteriz|delivery|inspection/i.test(s));
+ if(!line&&!/pool|cover|receipt|payment|clos(?:e|ing)|service|maintenance|repair|invoice|estimate|quote|warranty|appointment|pickup|storage|winteriz|delivery|inspection/i.test(message.subject))return {kind:'ignore'};
  const duplicateHash=context.knownHashes?.find(h=>attachmentHashes.includes(h));
  const duplicateMessage=message.rfcId&&context.knownMessageIds?.includes(message.rfcId);
  // A repeated document alone is not a repeated status change. Suppress only pure receipt/document notices.
@@ -22,9 +22,11 @@ export function interpret(message,context,job,attachmentHashes=[]){
  if((duplicateHash||duplicateMessage)&&simpleDocument)return {kind:'already_captured',record:context.hashRecords?.[duplicateHash]||null};
  const actions=context.actions.filter(a=>a.status==='open');
  const action=actions.length===1?actions[0]:null;
- const systems=action?context.systems.filter(s=>s.asset_id===action.asset_id&&/^(pool|swimming pool)$/i.test(s.name)):[];
+ const systems=action?context.systems.filter(s=>s.asset_id===action.asset_id&&(action.system_id?s.id===action.system_id:/^(pool|swimming pool)$/i.test(s.name))):[];
  const system=systems.length===1?systems[0]:null;
- const topicMatches=!!action&&/clos(?:e|ing)|winteriz|cover/i.test(action.title)&&/clos(?:e|ing)|winteriz|cover/i.test(combined)&&!/hot[ -]?tub|\bspa\b/i.test(combined);
+ const poolMatch=!!action&&/clos(?:e|ing)|winteriz|cover/i.test(action.title)&&/clos(?:e|ing)|winteriz|cover/i.test(combined)&&!!system&&/^(pool|swimming pool)$/i.test(system.name)&&!/hot[ -]?tub|\bspa\b/i.test(combined);
+ const explicitSystemMatch=!!action?.system_id&&!!system&&system.name.length>=4&&combined.toLowerCase().includes(system.name.toLowerCase())&&/service|maintenance|repair|inspection|install/i.test(action.title)&&/service|maintenance|repair|inspection|install/i.test(combined);
+ const topicMatches=poolMatch||explicitSystemMatch;
  const kind=/delay|slip|postpon|not ready|backorder/i.test(combined)?'needs_attention':
   /receipt|payment|paid/i.test(message.subject)?'payment_evidence':
   /ordered|order placed/i.test(fresh)?(incoming?'provider_order_update':'owner_order_statement'):
@@ -36,11 +38,11 @@ export function interpret(message,context,job,attachmentHashes=[]){
 }
 export function eventId(owner,account,id){const hash=digest(owner+'\0'+account+'\0'+id);return hash.slice(0,8)+'-'+hash.slice(8,12)+'-5'+hash.slice(13,16)+'-a'+hash.slice(17,20)+'-'+hash.slice(20,32);}
 export class Monitor {
- constructor({store,gmail,repository,now=Date.now,jobFilter=()=>true}){Object.assign(this,{store,gmail,repository,now,jobFilter});this.busy=false;this.controllers=new Map();}
- async tick(){if(this.busy)return;this.busy=true;try{for(const job of this.store.jobs().filter(this.jobFilter)){try{await this.poll(job);}catch(error){this.store.failure(job,error.message);}}}finally{this.busy=false;}}
- async poll(job){if(!this.store.active(job))return;const initialContext=await this.repository.context(job.owner,job.provider);if(!scopeCurrent(initialContext,job.emails)){this.store.pauseForScopeReview(job.owner,job.provider);return;}const credential=this.store.credential(job.owner),tokens=await this.gmail.access(credential.tokens);if(!this.store.tokenUpdate(job.owner,job.revision,tokens)||!this.store.active(job))return;
+ constructor({store,gmail,repository,now=Date.now,jobFilter=()=>true,shouldContinue=()=>true}){Object.assign(this,{store,gmail,repository,now,jobFilter,shouldContinue});this.busy=false;this.controllers=new Map();}
+ async tick(){if(this.busy)return;this.busy=true;try{for(const job of this.store.jobs().filter(this.jobFilter)){if(!this.shouldContinue())break;try{await this.poll(job);}catch(error){this.store.failure(job,error.message);}}}finally{this.busy=false;}}
+ async poll(job){const checkedFrom=this.now();if(!this.store.active(job))return;const initialContext=await this.repository.context(job.owner,job.provider);if(!scopeCurrent(initialContext,job.emails)){this.store.pauseForScopeReview(job.owner,job.provider);return;}const credential=this.store.credential(job.owner),tokens=await this.gmail.access(credential.tokens);if(!this.store.tokenUpdate(job.owner,job.revision,tokens)||!this.store.active(job))return;
   const list=await this.gmail.list(job,tokens.access_token);
-  for(const item of list){if(!this.store.active(job))return;if(this.store.seen(job,item.id))continue;
+  for(const item of list){if(!this.shouldContinue()||!this.store.active(job))return;if(this.store.seen(job,item.id))continue;
    if(job.emails.some(s=>s.startsWith('@'))){const metadata=unpack(await this.gmail.metadata(item.id,tokens.access_token));if(metadata.id!==item.id)throw Error('gmail_unavailable');if(!this.store.active(job))return;if(!scopeMatches(job.emails,metadata.from.concat(metadata.to))){this.store.record(job,item.id,'ignored');continue;}}
    const raw=await this.gmail.message(item.id,tokens.access_token);if(!this.store.active(job))return;const message=unpack(raw);
    if(message.id!==item.id)throw Error('gmail_unavailable');
@@ -61,6 +63,6 @@ export class Monitor {
    await this.repository.capture({owner:job.owner,account:job.email,provider:job.provider,id,message,proposal,allowedScopes:job.emails,active:()=>this.store.active(job)});
    if(!this.store.active(job))return;this.store.record(job,message.id,'review_inbox',id);
   }
-  if(this.store.active(job))this.store.success(job,this.now());
+  if(this.store.active(job))this.store.success(job,checkedFrom);
  }
 }
