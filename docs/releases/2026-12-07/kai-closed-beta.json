@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "sourceCommit": "58e7309aaa5b1f40d06e3d66fe725a7b0ad0c0f1",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "candidateDeployment": "dpl_HLWiFnrx7oMrmHHbUUfjsJ3RQ2br",
+  "candidateUrl": "https://keepr-akp8klgxq-see-you-then.vercel.app",
+  "candidateStatus": "READY",
+  "productionDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "productionChanged": false,
+  "database": "jjzjuqxysucqutgjnrkk",
+  "tests": {
+    "pass": 79,
+    "fail": 0,
+    "type": "synthetic; no live new-message acceptance"
+  },
+  "browser": {
+    "authScreen": "pass",
+    "missingConfigFailClosed": "pass",
+    "authenticatedMailbox": "unverified"
+  },
+  "limits": {
+    "relationships": 3,
+    "cronMinutes": 15,
+    "readAttemptsPerCheck": 100,
+    "readAttemptsPerUtcDay": 1000
+  },
+  "bundle": "index-907c8b0792f88372815238dc752b1daf.js",
+  "bundleSha256": "a9be21cbd920769732906277495b0df92da83f7449c42a794a337b7c48698287",
+  "existingFunctionsPreserved": 36,
+  "baselineFilesPreserved": 3269,
+  "googleCallbackSaved": false,
+  "productionServerConfigurationSaved": false,
+  "pending": [
+    "Google callback action-time approval",
+    "Vercel production and preview state/secret connection action-time approval",
+    "Rebuild with approved runtime environment",
+    "Stop private runner before primary activation",
+    "Live mail capture/replay/pause/disconnect",
+    "Real second account before expanding cohort"
+  ]
+}

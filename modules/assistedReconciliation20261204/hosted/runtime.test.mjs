@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {randomBytes} from 'node:crypto';import {hostedHandler} from './runtime.mjs';import {Gmail,READ_SCOPE} from '../mailbox/gmail.mjs';
+import {snapshot} from './runtime.mjs';import {MailboxStore} from '../mailbox/store.mjs';import {DurableState} from './durable-state.mjs';
 const origin='https://keepr-kai-private.vercel.app';
 function setup(){let current=null,n=0;const blob={async read(){return current&&structuredClone(current);},async write(path,value,etag){if((etag&&current?.etag!==etag)||(!etag&&current))throw Error('precondition');current={value:structuredClone(value),etag:String(++n)};}};
  const env={KEEPR_MAILBOX_BASE_URL:origin,KEEPR_MAILBOX_ENCRYPTION_KEY:randomBytes(32).toString('base64'),BLOB_READ_WRITE_TOKEN:'fixture',KEEPR_GMAIL_CLIENT_ID:'client',KEEPR_GMAIL_CLIENT_SECRET:'client-secret',KEEPR_MAILBOX_SERVICE_ROLE_KEY:'service-fixture',KEEPR_MAILBOX_ALLOWED_OWNER:'owner-a',CRON_SECRET:'cron-fixture',EXPO_PUBLIC_SUPABASE_URL:'https://jjzjuqxysucqutgjnrkk.supabase.co',EXPO_PUBLIC_SUPABASE_ANON_KEY:'anon-fixture'};
@@ -15,3 +16,14 @@ test('connection success is never released when durable save fails',async()=>{co
 test('Vercel internal rewrite preserves endpoint authorization and route identity',async()=>{const opts=setup(),request={url:'/api/index?_kaiRoute=status',method:'GET',headers:{authorization:'Bearer owner-token'}},result={};const response={setHeader(){},writeHead(code){result.code=code;},end(body){result.body=body;}};await hostedHandler(request,response,opts);assert.equal(result.code,200);assert.equal(JSON.parse(result.body).connection.state,'disconnected');request.url='/api/index?_kaiRoute=unknown';await hostedHandler(request,response,opts);assert.equal(result.code,404);});
 
 test('UI status polls and idle cron perform no storage writes',async()=>{const opts=setup();opts.blob.write=async()=>{throw Error('read-only paths must not write');};assert.equal((await call(opts,'status')).status,200);assert.equal((await call(opts,'cron','GET',{}, {authorization:'Bearer cron-fixture'})).status,200);});
+
+test('cron meters persisted reads and excludes another owner even if its grant exists',async()=>{
+ const opts=setup(),key=Buffer.from(opts.env.KEEPR_MAILBOX_ENCRYPTION_KEY,'base64'),durable=new DurableState({blob:opts.blob,key}),store=new MailboxStore(':memory:',key);
+ for(const owner of ['owner-a','owner-b']){store.connect(owner,owner+'@example.com',{access_token:'fixture',expires_at:Date.now()+3600000});store.grant(owner,'provider',['service@example.com'],Date.now());}
+ await durable.run(async state=>{state.rows=snapshot(store);});store.close();
+ const owners=[];opts.repositoryFactory=()=>({authenticate:async()=> 'owner-a',context:async owner=>{owners.push(owner);return {emails:['service@example.com']};},capture:async()=>{throw Error('unexpected write');}});
+ opts.gmailFactory=()=>({get:async()=>({messages:[]}),access:async tokens=>tokens,list:async function(job,token){return (await this.get('messages',token)).messages;}});
+ for(let i=0;i<2;i++)assert.equal((await call(opts,'cron','GET',{}, {authorization:'Bearer cron-fixture'})).status,200);
+ assert.deepEqual(owners,['owner-a','owner-a']);assert.equal((await durable.inspect()).usage.readAttempts,2);
+ const status=JSON.parse((await call(opts,'status')).body);assert.equal(status.usage.readAttempts,2);assert.equal(status.usage.checkMinutes,15);
+});

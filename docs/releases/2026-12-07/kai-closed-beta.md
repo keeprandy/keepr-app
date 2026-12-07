@@ -14,7 +14,7 @@ Verified live production remains dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m / keepr-app / 
 
 ## Validation
 
-78 automated checks pass. Fresh baseline restore validates 3,294 files and 41 source evidence inputs. Overlay preserves 2,432 unrelated JavaScript modules. Production package preserves 36 prior functions, 3,269 unrelated original files and updates 22 embedded HTML shell references. Bundle index-907c8b0792f88372815238dc752b1daf.js; SHA256 a9be21cbd920769732906277495b0df92da83f7449c42a794a337b7c48698287.
+79 automated checks pass, including persisted runtime metering and exclusion of other-owner cron jobs. Fresh baseline restore validates 3,294 files and 41 source evidence inputs. Overlay preserves 2,432 unrelated JavaScript modules. Production package preserves 36 prior functions, 3,269 unrelated original files and updates 22 embedded HTML shell references. Bundle index-907c8b0792f88372815238dc752b1daf.js; SHA256 a9be21cbd920769732906277495b0df92da83f7449c42a794a337b7c48698287.
 
 These are synthetic/build results, not live Gmail acceptance. Domain controls are implemented but not live certified. Pool/cover interpretation remains a pilot; no general provider comprehension is claimed.
 
@@ -30,3 +30,9 @@ These are synthetic/build results, not live Gmail acceptance. Domain controls ar
 Google project remains External/Testing. Named tester exception is for testing; seven-day token expiry and warning must be disclosed. Wider release requires separate verification/assessment review. Real second-account isolation and tenant architecture remain required before admitting additional testers.
 
 No production deployment, Google callback save, runtime environment transfer, mailbox consent expansion or live Action change has occurred in this checkpoint.
+
+## Hosted checkpoint
+
+Source 58e7309aaa5b1f40d06e3d66fe725a7b0ad0c0f1 is deployed as protected candidate dpl_HLWiFnrx7oMrmHHbUUfjsJ3RQ2br, READY at https://keepr-akp8klgxq-see-you-then.vercel.app. Browser confirms the original sign-in screen renders and mailbox status fails closed with hosted_setup_required. This is not authenticated Gmail acceptance. First attempt dpl_BHLcBfjNK3auUkQ3LJ9MaKieTiVC failed duplicated_cron_job; corrected by defining cron only in Build Output API config, keeping the same application bundle.
+
+Vercel connector denied production server-variable creation (403); no transfer occurred. Browser now has the exact Google callback, Vercel secret-import form and existing Blob connection prepared but unsaved, pending action-time security confirmations. No private runner was stopped and no primary promotion occurred. Once approved, configure server state/secrets, rebuild with those variables, validate, stop private runner and cut over. The existing production deployment remains the rollback.
