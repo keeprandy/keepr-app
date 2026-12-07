@@ -6,6 +6,7 @@ import {KeeprRepository} from '../mailbox/repository.mjs';
 import {MailboxRoutes} from '../mailbox/routes.mjs';
 import {Monitor} from '../mailbox/intelligence.mjs';
 import {DurableState,vercelBlobAdapter} from './durable-state.mjs';
+import {readBudget,usageView} from './usage.mjs';
 const tables={mailbox:['owner','email','tokens','revision','state','last_sync','error'],grants:['owner','provider','emails','started','enabled'],processed:['owner','account','message','outcome','event_id']};
 export function restore(store,rows){for(const [table,columns] of Object.entries(tables)){for(const row of rows[table]||[])store.db.prepare(`INSERT INTO ${table} (${columns.join(',')}) VALUES (${columns.map(()=>'?').join(',')})`).run(...columns.map(k=>row[k]??null));}}
 export function snapshot(store){return Object.fromEntries(Object.keys(tables).map(t=>[t,store.db.prepare('SELECT * FROM '+t).all()]));}
@@ -35,7 +36,7 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
   let view;try{view=await state.inspect();}catch{return fail(503,'mailbox_service_unavailable');}
   const readStore=new MailboxStore(':memory:',key);restore(readStore,view.rows);
   try{if(cron&&!readStore.jobs().length){res.writeHead(200,{'Content-Type':'application/json'});res.end('{"ok":true}');return;}
-   if(!cron){const gmail=gmailFactory({clientId:env.KEEPR_GMAIL_CLIENT_ID,clientSecret:env.KEEPR_GMAIL_CLIENT_SECRET,baseUrl:origin});const routes=new MailboxRoutes({store:readStore,gmail,repository,baseUrl:origin});await routes.handle(req,res,url);return;}
+   if(!cron){const gmail=gmailFactory({clientId:env.KEEPR_GMAIL_CLIENT_ID,clientSecret:env.KEEPR_GMAIL_CLIENT_SECRET,baseUrl:origin});const routes=new MailboxRoutes({store:readStore,gmail,repository,baseUrl:origin});routes.usage=usageView(view.usage);await routes.handle(req,res,url);return;}
   }finally{readStore.close();}
  }
 
@@ -47,10 +48,10 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
   const store=new MailboxStore(':memory:',key);restore(store,saved.rows);
   const gmail=gmailFactory({clientId:env.KEEPR_GMAIL_CLIENT_ID,clientSecret:env.KEEPR_GMAIL_CLIENT_SECRET,baseUrl:origin});gmail.states=new Map(saved.oauth||[]);
   const routes=new MailboxRoutes({store,gmail,repository,baseUrl:origin});routes.sessions=new Map(saved.sessions||[]);
-  const originalGet=gmail.get.bind(gmail),originalCapture=repository.capture.bind(repository);
-  gmail.get=async(...args)=>{await assertLease();return originalGet(...args);};
+  const originalGet=gmail.get.bind(gmail),originalCapture=repository.capture.bind(repository),consume=cron?readBudget(saved):null;
+  gmail.get=async(...args)=>{await assertLease();consume?.();return originalGet(...args);};
   repository.capture=async(args)=>{await assertLease();return originalCapture(args);};
-  try{stage='route_execute';if(cron){const monitor=new Monitor({store,gmail,repository});await monitor.tick();buffered.writeHead(200,{'Content-Type':'application/json'});buffered.end('{"ok":true}');}
+  try{stage='route_execute';if(cron){const monitor=new Monitor({store,gmail,repository,jobFilter:job=>job.owner===env.KEEPR_MAILBOX_ALLOWED_OWNER});await monitor.tick();buffered.writeHead(200,{'Content-Type':'application/json'});buffered.end('{"ok":true}');}
    else await routes.handle(req,buffered,url);
   }finally{const now=Date.now();saved.rows=snapshot(store);saved.sessions=[...routes.sessions].filter(([,v])=>v.expires>now);saved.oauth=[...gmail.states].filter(([,v])=>v.expires>now);store.close();stage='state_persist';}
  });stage='response_write';res.writeHead(status,headers);res.end(body);

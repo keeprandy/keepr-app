@@ -1,6 +1,6 @@
 import {companyDomain,suggestedDomains} from './scope.mjs';
 import {randomBytes} from 'node:crypto';
-const safeErrors=new Set(['gmail_not_configured','sign_in_required','provider_email_required','oauth_state_rejected','oauth_code_rejected','oauth_scope_rejected','refresh_token_required','reconnect_required','context_unavailable','company_domain_required']);
+const safeErrors=new Set(['gmail_not_configured','sign_in_required','provider_email_required','oauth_state_rejected','oauth_code_rejected','oauth_scope_rejected','refresh_token_required','reconnect_required','context_unavailable','company_domain_required','relationship_limit_reached']);
 export class MailboxRoutes {
  constructor({store,gmail,repository,baseUrl}){Object.assign(this,{store,gmail,repository,baseUrl});this.sessions=new Map();}
  async handle(req,res,url){if(!url.pathname.startsWith('/api/kai-mailbox/'))return false;
@@ -25,7 +25,7 @@ export class MailboxRoutes {
    const provider=url.searchParams.get('provider')||body.providerId;
    if(url.pathname.endsWith('/status')&&req.method==='GET'){
     const context=provider?await this.repository.context(owner,provider,this.repository.userClient(token)):null;
-    json(200,{connection:this.store.status(owner),gmailConfigured:this.gmail.ready,backgroundReady:this.repository.ready,
+    json(200,{connection:this.store.status(owner),usage:this.usage||null,gmailConfigured:this.gmail.ready,backgroundReady:this.repository.ready,
      relationship:context?{id:context.provider.id,name:context.provider.name,emails:context.emails,domains:suggestedDomains(context),existingRecords:context.records.length,existingActions:context.actions.map(a=>({id:a.id,title:a.title})),systems:context.systems.filter(s=>context.actions.some(a=>a.asset_id===s.asset_id)&&/^(pool|swimming pool)$/i.test(s.name)).map(s=>({id:s.id,name:s.name,asset:s.asset_id}))}:null});return true;
    }
    if(url.pathname.endsWith('/connect')&&req.method==='POST'){

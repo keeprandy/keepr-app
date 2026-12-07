@@ -36,8 +36,8 @@ export function interpret(message,context,job,attachmentHashes=[]){
 }
 export function eventId(owner,account,id){const hash=digest(owner+'\0'+account+'\0'+id);return hash.slice(0,8)+'-'+hash.slice(8,12)+'-5'+hash.slice(13,16)+'-a'+hash.slice(17,20)+'-'+hash.slice(20,32);}
 export class Monitor {
- constructor({store,gmail,repository,now=Date.now}){Object.assign(this,{store,gmail,repository,now});this.busy=false;this.controllers=new Map();}
- async tick(){if(this.busy)return;this.busy=true;try{for(const job of this.store.jobs()){try{await this.poll(job);}catch(error){this.store.failure(job,error.message);}}}finally{this.busy=false;}}
+ constructor({store,gmail,repository,now=Date.now,jobFilter=()=>true}){Object.assign(this,{store,gmail,repository,now,jobFilter});this.busy=false;this.controllers=new Map();}
+ async tick(){if(this.busy)return;this.busy=true;try{for(const job of this.store.jobs().filter(this.jobFilter)){try{await this.poll(job);}catch(error){this.store.failure(job,error.message);}}}finally{this.busy=false;}}
  async poll(job){if(!this.store.active(job))return;const initialContext=await this.repository.context(job.owner,job.provider);if(!scopeCurrent(initialContext,job.emails)){this.store.pauseForScopeReview(job.owner,job.provider);return;}const credential=this.store.credential(job.owner),tokens=await this.gmail.access(credential.tokens);if(!this.store.tokenUpdate(job.owner,job.revision,tokens)||!this.store.active(job))return;
   const list=await this.gmail.list(job,tokens.access_token);
   for(const item of list){if(!this.store.active(job))return;if(this.store.seen(job,item.id))continue;

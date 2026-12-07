@@ -20,7 +20,10 @@ export class MailboxStore {
  status(owner){const row=this.db.prepare('SELECT email,state,last_sync,error,revision FROM mailbox WHERE owner=?').get(owner);return row?{...row,grants:this.db.prepare('SELECT provider,emails,started,enabled FROM grants WHERE owner=?').all(owner).map(g=>({...g,emails:JSON.parse(g.emails)}))}:{state:'disconnected',grants:[]};}
  credential(owner){const row=this.db.prepare('SELECT * FROM mailbox WHERE owner=?').get(owner);if(!row||row.state!=='connected'||!row.tokens)throw Error('reconnect_required');return {...row,tokens:this.open(owner,row.tokens)};}
  tokenUpdate(owner,revision,tokens){return this.db.prepare(`UPDATE mailbox SET tokens=? WHERE owner=? AND revision=? AND state='connected'`).run(this.seal(owner,tokens),owner,revision).changes===1;}
- grant(owner,provider,emails,now){this.credential(owner);emails=validScopes(emails);this.db.prepare(`INSERT INTO grants(owner,provider,emails,started) VALUES(?,?,?,?) ON CONFLICT(owner,provider) DO UPDATE SET emails=excluded.emails,started=excluded.started,enabled=1`).run(owner,provider,JSON.stringify([...new Set(emails.map(e=>e.toLowerCase()))]),now);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
+ grant(owner,provider,emails,now){this.credential(owner);emails=validScopes(emails);
+  const active=this.status(owner).grants.filter(g=>g.enabled);
+  if(!active.some(g=>g.provider===provider)&&active.length>=3)throw Error('relationship_limit_reached');
+  this.db.prepare(`INSERT INTO grants(owner,provider,emails,started) VALUES(?,?,?,?) ON CONFLICT(owner,provider) DO UPDATE SET emails=excluded.emails,started=excluded.started,enabled=1`).run(owner,provider,JSON.stringify([...new Set(emails.map(e=>e.toLowerCase()))]),now);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
  pause(owner,provider){this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=? AND provider=?').run(owner,provider);this.db.prepare('UPDATE mailbox SET revision=revision+1 WHERE owner=?').run(owner);}
  pauseForScopeReview(owner,provider){this.pause(owner,provider);this.db.prepare('UPDATE mailbox SET error=? WHERE owner=?').run('provider_scope_changed',owner);}
  disconnect(owner){this.db.prepare(`UPDATE mailbox SET tokens=NULL,state='disconnected',revision=revision+1,error=NULL WHERE owner=?`).run(owner);this.db.prepare('UPDATE grants SET enabled=0 WHERE owner=?').run(owner);}
@@ -29,6 +32,6 @@ export class MailboxStore {
  seen(job,id){return !!this.db.prepare('SELECT 1 FROM processed WHERE owner=? AND account=? AND message=?').get(job.owner,job.email,id);}
  record(job,id,outcome,eventId=null){this.db.prepare('INSERT OR IGNORE INTO processed VALUES(?,?,?,?,?)').run(job.owner,job.email,id,outcome,eventId);}
  success(job,now){this.db.prepare(`UPDATE mailbox SET last_sync=?,error=NULL WHERE owner=? AND revision=?`).run(now,job.owner,job.revision);}
- failure(job,code){const safe=['reconnect_required','context_unavailable','gmail_unavailable'].includes(code)?code:'sync_failed';this.db.prepare(`UPDATE mailbox SET error=?,state=CASE WHEN ?='reconnect_required' THEN 'reconnect_required' ELSE state END WHERE owner=? AND revision=?`).run(safe,safe,job.owner,job.revision);}
+ failure(job,code){const safe=['reconnect_required','context_unavailable','gmail_unavailable','daily_read_limit','check_read_limit'].includes(code)?code:'sync_failed';this.db.prepare(`UPDATE mailbox SET error=?,state=CASE WHEN ?='reconnect_required' THEN 'reconnect_required' ELSE state END WHERE owner=? AND revision=?`).run(safe,safe,job.owner,job.revision);}
  close(){this.db.close();}
 }
