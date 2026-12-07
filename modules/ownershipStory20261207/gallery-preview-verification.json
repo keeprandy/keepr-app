@@ -1,0 +1,29 @@
+{
+  "status": "protected preview READY; live gallery acceptance pending",
+  "sourceCommit": "43ef8d13acdd69935f4dcd404134f7e23c005ee4",
+  "preview": "https://keepr-ownership-preview.vercel.app",
+  "deploymentId": "dpl_GVSBgsnMju8YXfisyh57K7T7q3s2",
+  "bundle": "index-0b08cd8118b47054b0f93c180a084826.js",
+  "bundleSha256": "d7576e99c69b3da1712fa9420b73b4141fbb863180de30b5a5f5c1a55430b063",
+  "tests": {
+    "nodePassed": 29,
+    "nodeFailed": 0,
+    "sourceReadbackFiles": 10,
+    "sourceReadbackAllExact": true
+  },
+  "feature": "Make hero in attachment photo viewer and Home/Vehicle/Boat/Other Showcase modals; current displayed photo identity retained, Current hero state, busy/double-save guard, caller capability and read-only exclusions. Existing governed canonical command reused.",
+  "preservation": {
+    "changedModules": 15,
+    "unrelatedModulesPreserved": 2421,
+    "serverFunctions": 36,
+    "unrelatedFiles": 3270,
+    "appShells": 22
+  },
+  "liveBrowserVerified": false,
+  "nonShowcaseCombinedSqlInstalled": false,
+  "databaseChanged": false,
+  "productionChanged": false,
+  "newProductionBaselineEstablished": false,
+  "rollbackDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "remaining": "Restore browser control; install/verify additive combined SQL; verify real modal save/reload and dashboard/story return; production release and final checkpoint."
+}
