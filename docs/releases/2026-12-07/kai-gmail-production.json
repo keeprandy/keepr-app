@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-07",
+  "productionUrl": "https://app.keeprhome.com",
+  "productionDeployment": "dpl_C94wgx1dFwNncctMJupc7yFe7aY2",
+  "sourceCommit": "0fc875ebf2e1b54468328eb4c2a59b331b1f49c7",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "initialGmailDeployment": "dpl_9BMwbWfY57uJ1V5UUiepSu4Lwk5n",
+  "backendSource": "55c66b1f55c2a73557bae06548460dabc5267c53",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "databaseMigrations": [],
+  "privateProjectPaused": true,
+  "googleLoginUnchanged": true,
+  "mailboxScopes": [
+    "gmail.readonly"
+  ],
+  "appAudience": "Authenticated Keepr users may opt in; no permanent single-owner restriction",
+  "googleAudience": "External/Testing; public availability NOT verified",
+  "limits": {
+    "activeRelationshipsPerOwner": 3,
+    "pollMinutes": 15,
+    "gmailReadAttemptsPerOwnerPerCheck": 100,
+    "gmailReadAttemptsPerOwnerPerUtcDay": 1000
+  },
+  "verification": {
+    "automated": {
+      "pass": 84,
+      "fail": 0,
+      "kind": "Synthetic mailbox, runtime, repository and isolation checks"
+    },
+    "productionConnectionRetained": true,
+    "existingGrantsRetained": 2,
+    "firstScheduledSuccess": "2026-12-07T13:30:08-05:00",
+    "readAttemptsDisplayed": 2,
+    "usageLimitDisplayed": 1000,
+    "correctCadenceDisplayed": true,
+    "existingLoginHydration": true,
+    "latestErrorLogScan": "No error/fatal records in last 15 minutes",
+    "liveNewMessageCapture": "unverified",
+    "liveReplay": "unverified",
+    "realSecondGmailAccount": "unverified",
+    "livePauseDisconnect": "unverified"
+  },
+  "artifact": {
+    "initialArchiveCheckpoint": "8adf958ffa9cb4da0d79fded42abbf94f484764b",
+    "allThreeChunksReadBackByteForByte": true,
+    "initialRestoreFiles": 7509,
+    "compiledSettingsPatchSaved": true,
+    "freshSettingsRestorePassed": true,
+    "functionsPreserved": 37,
+    "oldBundleRetained": true,
+    "bundle": "index-ee43e1d64c0469f3666512b035ff026c.js",
+    "bundleSha256": "0bc6f310113bf4a339bff4b262102741cbc2d0a0ab18efbf32872fc48dbc0688",
+    "restore": "node scripts/restore-gmail-settings-release.cjs /fresh/empty/path"
+  },
+  "releaseCoordination": {
+    "ownershipPR": 16,
+    "ownershipPromoted": false,
+    "order": "Gmail first; ownership must rebuild on latest Gmail checkpoint",
+    "preCorrectionLiveRechecked": true
+  },
+  "remaining": [
+    "Real new-message capture/replay and pause/disconnect acceptance",
+    "Real second-account Gmail acceptance",
+    "Reviewed Gmail privacy disclosure publication",
+    "Google restricted-scope verification and applicable security assessment",
+    "Measured operating/load costs before wider scale"
+  ]
+}
