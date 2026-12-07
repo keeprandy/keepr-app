@@ -1,0 +1,13 @@
+{
+  "baseRelease": "gmail-2026-12-07",
+  "baseSource": "55c66b1f55c2a73557bae06548460dabc5267c53",
+  "changedModules": [
+    4904
+  ],
+  "existingFunctionsPreserved": 37,
+  "existingArtifactsBytePreserved": 7485,
+  "htmlShellsUpdated": 22,
+  "oldBundleRetained": true,
+  "bundle": "index-ee43e1d64c0469f3666512b035ff026c.js",
+  "bundleSha256": "0bc6f310113bf4a339bff4b262102741cbc2d0a0ab18efbf32872fc48dbc0688"
+}

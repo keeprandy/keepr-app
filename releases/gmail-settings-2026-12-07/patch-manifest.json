@@ -1,0 +1,101 @@
+{
+  "baseRelease": "gmail-2026-12-07",
+  "baseBundle": "index-907c8b0792f88372815238dc752b1daf.js",
+  "baseBundleSha256": "a9be21cbd920769732906277495b0df92da83f7449c42a794a337b7c48698287",
+  "start": 12600957,
+  "end": 12613118,
+  "patchSha256": "4e840bd6acc68726747fe9effbeecea597bffa585a7fd535348a617b45c695f1",
+  "bundle": "index-ee43e1d64c0469f3666512b035ff026c.js",
+  "bundleSha256": "0bc6f310113bf4a339bff4b262102741cbc2d0a0ab18efbf32872fc48dbc0688",
+  "html": [
+    {
+      "path": ".vercel/output/functions/api/og/h/[slug].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/h/[slug].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/hub-card/[slug].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/hub-card/[slug].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/invite/[slug].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/invite/[slug].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/invite-card/[slug].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/invite-card/[slug].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/k/[kac].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/k/[kac].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/k-card/[kac].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/k-card/[kac].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/member-node-default.func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/message/[token].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/message/[token].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/message-card/[token].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/message-card/[token].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/system/[kac]/[nodeId].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/system/[kac]/[nodeId].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/system-card/[kac]/[nodeId].func/dist/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/functions/api/og/system-card/[kac]/[nodeId].func/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    },
+    {
+      "path": ".vercel/output/static/index.html",
+      "sha256": "17840f414e30b2b387a619fbebd512e0638b5f736c4e31289375cafe154b0ead"
+    }
+  ],
+  "functionsPreserved": 37
+}
