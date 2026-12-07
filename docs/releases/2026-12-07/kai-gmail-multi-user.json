@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "sourceCommit": "f9f0ab96767d903345c887aa6db1e418fa8a20e8",
+  "branch": "feature/kai-assisted-reconciliation-20261204",
+  "intent": "All-user opt-in Gmail integration; Andy first live acceptance user",
+  "sourceReadbackFiles": 9,
+  "automatedTests": {
+    "pass": 83,
+    "fail": 0,
+    "liveGmail": false
+  },
+  "build": {
+    "functionSourceFilesMatched": 13,
+    "totalFunctions": 37,
+    "originalFunctionsPreserved": 36,
+    "bundle": "index-907c8b0792f88372815238dc752b1daf.js",
+    "sha256": "a9be21cbd920769732906277495b0df92da83f7449c42a794a337b7c48698287"
+  },
+  "production": {
+    "deployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+    "database": "jjzjuqxysucqutgjnrkk",
+    "unchanged": true
+  },
+  "previousProtectedCandidate": {
+    "deployment": "dpl_HLWiFnrx7oMrmHHbUUfjsJ3RQ2br",
+    "source": "58e7309aaa5b1f40d06e3d66fe725a7b0ad0c0f1",
+    "containsLatestMultiUserChanges": false
+  },
+  "implemented": [
+    "Opt-in all-user server mode with authenticated owner boundaries",
+    "Per-owner persisted usage and independent budgets",
+    "Incremental checkpoints with overlap, no advance on incomplete checks",
+    "General service relevance and explicit non-pool System matches",
+    "Worker fairness, deadline and network timeout controls"
+  ],
+  "pending": [
+    "Prepared production callback, store and secret import requires browser confirmation",
+    "Hosted candidate rebuild after approved environment configuration",
+    "Real new-message, duplicate, pause/disconnect and second-account acceptance",
+    "Gmail-specific privacy disclosure publication after review",
+    "Google public restricted-scope verification and applicable assessment",
+    "Single-runner cutover and exact recoverable release checkpoint"
+  ]
+}
