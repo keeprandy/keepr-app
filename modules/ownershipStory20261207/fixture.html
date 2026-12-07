@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Keepr ownership hero fixtures</title><style>html,body{margin:0;background:#f2f4f7;font-family:system-ui}#fixture{max-width:1280px;margin:auto}nav{padding:16px;display:flex;flex-wrap:wrap;gap:20px}h1{font-size:20px;margin:16px}#status{padding:12px}</style></head><body><h1>Synthetic hero fixtures · no owner media or data writes</h1><nav><a href="?image=wide">Wide transparent PNG</a><a href="?image=landscape">Landscape JPG</a><a href="?image=portrait">Portrait JPG</a></nav><div id="status">Loading the exact candidate hero component…</div><div id="fixture"></div><script src="/ownership-fixtures/runtime.js"></script><script>
+try {
+ const React=__r(11), render=__r(351).default, Hero=__r(1549).default, Navigation=__r(481);
+ const choice=new URLSearchParams(location.search).get('image')||'wide';
+ const file={wide:'wide-transparent.png',landscape:'landscape.jpg',portrait:'portrait.jpg'}[choice]||'wide-transparent.png';
+ const element=React.createElement(Hero,{assetType:choice==='portrait'?'vehicle':'boat',name:'Synthetic '+choice+' asset',meta:{year:'2026'},image:{uri:'/ownership-fixtures/'+file},onGallery:()=>{document.getElementById('status').textContent='Gallery command invoked for synthetic fixture.';}});
+ render(React.createElement(Navigation.NavigationContainer,{independent:true},element),document.getElementById('fixture'));
+ document.getElementById('status').textContent='Rendering the candidate component with '+file;
+}catch(error){document.getElementById('status').textContent='Fixture error: '+error.message;throw error;}
+</script></body></html>
