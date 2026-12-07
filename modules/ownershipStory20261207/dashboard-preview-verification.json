@@ -1,0 +1,37 @@
+{
+  "status": "protected-preview-ready; visual-acceptance-pending",
+  "sourceCommit": "897cad450b55ad610fdc00b14610b54f11fd31c1",
+  "deploymentId": "dpl_7zwKV5Sa1NgEREif8TdRAjoWNbWa",
+  "preview": "https://keepr-ownership-preview.vercel.app/dashboard",
+  "immutablePreview": "https://keepr-iczyniiu8-see-you-then.vercel.app",
+  "pullRequest": "https://github.com/keeprandy/keepr-app/pull/16",
+  "bundle": "index-dcce2353cace810d2b03697f9d386b49.js",
+  "bundleSha256": "c8774ed8f8dd298e8e681a67026896e5718c2db794d3c888121f53acbab0669c",
+  "nodeTests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "unchangedTransactionFixtureTests": {
+    "passed": 10,
+    "failed": 0,
+    "realCustomerRowsChanged": false
+  },
+  "sourceReadback": {
+    "changedFiles": 5,
+    "allExact": true
+  },
+  "preservation": {
+    "unrelatedModules": 2427,
+    "unchangedFiles": 3270,
+    "serverFunctions": 36,
+    "synchronizedAppShells": 22
+  },
+  "protection": "Project SSO: prod_deployment_urls_and_all_previews enabled",
+  "dashboardChange": "Shared thumbnail renderer now explicitly contains its image, affecting both shortcut circles and portfolio rows. Existing source selection, signing, recovery and permissions unchanged.",
+  "browserAcceptance": "Pending: tab inspection timed out repeatedly. Native Chrome access not approved. No visual acceptance claimed for latest dashboard.",
+  "productionDeploymentUnchanged": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "databaseTarget": "jjzjuqxysucqutgjnrkk",
+  "databaseMigrationInstalled": false,
+  "newProductionBaselineEstablished": false,
+  "rollback": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m"
+}
