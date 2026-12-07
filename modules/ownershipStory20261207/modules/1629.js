@@ -1797,8 +1797,8 @@ __d(function (e, t, a, s, l, o, r) {
           await B.setKacHero({
             assetId: a,
             placementId,
-            addToShowcase: true,
-            showcaseConsent: true,
+            addToShowcase: !e.is_showcase,
+            showcaseConsent: !e.is_showcase,
             actorContext: {
               origin: "asset_media_make_hero",
               ...(Ca ? {
