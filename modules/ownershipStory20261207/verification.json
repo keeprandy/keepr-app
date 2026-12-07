@@ -1,0 +1,84 @@
+{
+  "status": "protected-preview-awaiting-owner-sign-in",
+  "sourceCommit": "62bdd3f23bd0cde47a780927bd142d1c458472af",
+  "pullRequest": "https://github.com/keeprandy/keepr-app/pull/16",
+  "baseCheckpointCommit": "4162e4565375bf062d9b80fedc3fcb8b649431f3",
+  "productionBefore": {
+    "deployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+    "reportedHistoricalSha": "18314cdb39797f77c465681bb4f06e359d580795",
+    "url": "https://app.keeprhome.com",
+    "database": "jjzjuqxysucqutgjnrkk"
+  },
+  "preview": {
+    "deployment": "dpl_6Z3E3V4vqkbECURSTfsNibdmKGFZ",
+    "url": "https://keepr-1ktkl9h0i-see-you-then.vercel.app",
+    "ready": true,
+    "projectProtection": "prod_deployment_urls_and_all_previews SSO enabled",
+    "bundle": "index-791b6f4cde05fe628011cb2173bdaf02.js",
+    "bundleSha256": "d342946c6b191c3b2f0da656362188af63f6c769acf1e288a76646a5183988e8"
+  },
+  "sourceReadback": {
+    "files": 20,
+    "allExact": true
+  },
+  "verification": {
+    "nodeTests": {
+      "passed": 15,
+      "failed": 0
+    },
+    "postgresTemporaryFixtureTests": {
+      "passed": 10,
+      "failed": 0,
+      "rollback": true,
+      "realOwnerRowsChanged": false,
+      "scope": "Mock authority/hero setter on temporary tables; actual production function definitions inspected read-only. Not live two-account certification.",
+      "cases": [
+        "missing consent",
+        "hero failure rolls back Showcase",
+        "combined success",
+        "idempotent replay",
+        "no media duplication",
+        "unauthorized user",
+        "anonymous user",
+        "model template rejected",
+        "foreign asset placement rejected",
+        "non-image rejected"
+      ]
+    },
+    "browser": {
+      "realCandidateComponent": true,
+      "images": [
+        "2172x724 transparent PNG",
+        "1200x800 landscape JPG",
+        "600x900 portrait JPG"
+      ],
+      "desktop": "full image visible; contain",
+      "phone390x844": "full image visible; contain; no horizontal overflow observed",
+      "ownerStoryAccess": "preview origin is unsigned-in; no owner data exposed; sign-in page ready",
+      "pickerBrowserFlow": "pending sign-in",
+      "publicStoryIntegration": "pending",
+      "legacyStoryButton": "pending full integration check"
+    },
+    "preservation": {
+      "unchangedModules": 2428,
+      "unchangedArtifactFiles": 3270,
+      "existingFunctions": 36,
+      "synchronizedAppShells": 22
+    }
+  },
+  "databaseMigrationInstalled": false,
+  "productionChanged": false,
+  "newProductionBaselineEstablished": false,
+  "rollbackDeployment": "dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m",
+  "olderRetainedFallback": "dpl_usfvdXKFEzbCisT16Cn89EQr6vkx",
+  "sourceGap": "Bounded deterministic overlay on exact archived compiled baseline; complete Expo authored-source reconciliation still unresolved.",
+  "next": [
+    "Owner signs in on protected preview",
+    "Verify boat/vehicle/home switching, selected Asset/KAC and return paths",
+    "Verify legacy-story control and public renderer with test media",
+    "Install exact additive migration after acceptance; verify definitions and grants",
+    "Validate exact tested candidate; normal release promotion and domain smoke checks",
+    "Save final release manifest, artifact recovery, identities, rollback and fresh restore to GitHub"
+  ],
+  "excluded": "Gmail and other release work"
+}
