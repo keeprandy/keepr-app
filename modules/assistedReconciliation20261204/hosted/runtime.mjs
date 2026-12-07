@@ -24,7 +24,7 @@ export async function hostedHandler(req,res,{env=process.env,blob,repositoryFact
  const allUsers=env.KEEPR_MAILBOX_AUDIENCE==='all';
  if(key.length!==32||!env.BLOB_READ_WRITE_TOKEN||!env.KEEPR_GMAIL_CLIENT_ID||!env.KEEPR_GMAIL_CLIENT_SECRET||!env.KEEPR_MAILBOX_SERVICE_ROLE_KEY||(!allUsers&&!env.KEEPR_MAILBOX_ALLOWED_OWNER)||!env.CRON_SECRET)return fail(503,'hosted_setup_required');
  let publicConfig={};try{publicConfig=JSON.parse(fs.readFileSync(new URL('./public-config.generated.json',import.meta.url),'utf8'));}catch{}
- const repository=repositoryFactory({url:env.EXPO_PUBLIC_SUPABASE_URL||publicConfig.url,anonKey:env.EXPO_PUBLIC_SUPABASE_ANON_KEY||publicConfig.anonKey,serviceKey:env.KEEPR_MAILBOX_SERVICE_ROLE_KEY});
+ const repository=repositoryFactory({url:publicConfig.url||'https://jjzjuqxysucqutgjnrkk.supabase.co',anonKey:publicConfig.anonKey||env.EXPO_PUBLIC_SUPABASE_ANON_KEY,serviceKey:env.KEEPR_MAILBOX_SERVICE_ROLE_KEY});
  const originalAuthenticate=repository.authenticate.bind(repository);
  repository.authenticate=async(token)=>{const owner=await originalAuthenticate(token);if(!owner||(!allUsers&&owner!==env.KEEPR_MAILBOX_ALLOWED_OWNER))throw Error('sign_in_required');return owner;};
  // Authenticate before a client can acquire the global pilot lease.
