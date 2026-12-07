@@ -80,5 +80,21 @@
     "Validate exact tested candidate; normal release promotion and domain smoke checks",
     "Save final release manifest, artifact recovery, identities, rollback and fresh restore to GitHub"
   ],
-  "excluded": "Gmail and other release work"
+  "excluded": "Gmail and other release work",
+  "dashboardFollowup": {
+    "status": "implemented-and-unit-tested; new-preview-pending",
+    "cause": "Shared dashboard thumbnail renderer omitted resizeMode, inheriting cover behavior. Both circle shortcuts and portfolio row thumbnails use that renderer.",
+    "change": "Explicit resizeMode contain; signing, source selection, cache and recovery unchanged.",
+    "tests": {
+      "nodePassed": 16,
+      "nodeFailed": 0,
+      "databaseFixturesStillPassed": 10
+    },
+    "bundle": "index-dcce2353cace810d2b03697f9d386b49.js",
+    "bundleSha256": "c8774ed8f8dd298e8e681a67026896e5718c2db794d3c888121f53acbab0669c",
+    "changedModules": 9,
+    "unchangedModules": 2427,
+    "visualVerification": "Blocked: browser tab inspection repeatedly timed out; native Chrome access was not approved. No bypass attempted.",
+    "productionChanged": false
+  }
 }

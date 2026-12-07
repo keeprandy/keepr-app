@@ -1,6 +1,6 @@
 # Ownership story restoration — December 7, 2026
 
-Restores full-image hero framing on owner stories and the public story, and reconnects the existing authorized boat/vehicle/home picker to the modern story layout. The hero's heading, media and specifications have distinct areas. The top controls reserve room for the existing KAI control. Existing gallery photo framing stays unchanged.
+Restores full-image hero framing on owner stories and the public story, and reconnects the existing authorized boat/vehicle/home picker to the modern story layout. The hero's heading, media and specifications have distinct areas. Dashboard shortcuts and portfolio rows explicitly contain their images through the existing shared thumbnail renderer. Signing, image recovery, selection and permissions stay unchanged. The top controls reserve room for the existing KAI control. Existing gallery photo framing stays unchanged.
 
 The media command reuses its existing attachment and placement. A non-Showcase image asks for a combined hero + Showcase action that names its shared/public audience. Already-showcased images require no extra confirmation. The new database command performs Showcase and canonical hero selection in one transaction, retains the existing `kac_user_can_manage_hero` check, rejects foreign/model-template/non-image placements, and returns unchanged on replay. There is no client-side multi-write fallback.
 
@@ -13,13 +13,13 @@ The media command reuses its existing attachment and placement. A non-Showcase i
 - Production Supabase target: `jjzjuqxysucqutgjnrkk`.
 - Rollback for this candidate: the accepted deployment above. Older retained fallback: `dpl_usfvdXKFEzbCisT16Cn89EQr6vkx`.
 
-This is a bounded patch to the archived compiled baseline, with eight explicit authored module replacements and per-module hashes/offsets. It is not a reconstruction of the entire Expo source tree. The build restores a fresh archived baseline, checks all inputs, replaces only those modules, and synchronizes all 22 static/embedded app shells. It preserves all 36 existing functions and 3,270 unrelated output files. Gmail work and the development checkout are excluded.
+This is a bounded patch to the archived compiled baseline, with nine explicit authored module replacements and per-module hashes/offsets. It is not a reconstruction of the entire Expo source tree. The build restores a fresh archived baseline, checks all inputs, replaces only those modules, and synchronizes all 22 static/embedded app shells. It preserves all 36 existing functions and 3,270 unrelated output files. Gmail work and the development checkout are excluded.
 
 ## Build and verification
 
 Run `node modules/ownershipStory20261207/build.cjs` from the repository root, or `node build.cjs` from this directory for a Vercel build rooted here. Use `KEEPR_OWNERSHIP_OUTPUT` for a new explicit output directory. Builds reject an existing output directory instead of mixing a cached build.
 
-`node --test test.cjs` requires the repository's Babel parser/traverse/generator test dependencies. Fifteen targeted synthetic tests cover command success/failure/fail-closed behavior, cancellation, consent, existing image reuse, already-showcased selection, double invocation, retry, refresh failure, non-image selection, responsive hero framing and all three picker integrations.
+`node --test test.cjs` requires the repository's Babel parser/traverse/generator test dependencies. Sixteen targeted synthetic tests cover command success/failure/fail-closed behavior, cancellation, consent, existing image reuse, already-showcased selection, double invocation, retry, refresh failure, non-image selection, responsive hero framing and all three picker integrations.
 
 `ownership-hero-fixture.html` exercises the actual candidate hero component through the archived React Native Web runtime with a 2172×724 transparent PNG, landscape JPG and portrait JPG. All media is synthetic. It does not upload or mutate an owner's asset.
 

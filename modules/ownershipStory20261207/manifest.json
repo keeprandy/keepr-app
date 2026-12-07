@@ -68,10 +68,18 @@
       "beforeSha256": "c499b3b3a44e336c4661534be1fd9de6481d1bf2f8ebce190bc2d85f56e369a6",
       "afterSha256": "e7b0230d2281130f28ab7e7eb506ae13003c3e19337af4ca0c0db4043b91badf",
       "file": "modules/1629.js"
+    },
+    {
+      "id": 1471,
+      "start": 6357454,
+      "end": 6431840,
+      "beforeSha256": "8ee109064cfbebf55f9668583e5d78f9220f15dd9cc959e8a1c485f8c9b3c188",
+      "afterSha256": "45dbfbb3f3ee2ed837aa164ebbb810b6de8372384ec612cfec7ada75cf239f1c",
+      "file": "modules/1471.js"
     }
   ],
-  "unchangedModules": 2428,
-  "scope": "Owner and public hero framing; existing owner asset pickers; avoid header/KAI overlap",
+  "unchangedModules": 2427,
+  "scope": "Owner/public hero framing and dashboard thumbnail fit; existing owner asset pickers; avoid header/KAI overlap",
   "databaseChanged": false,
   "oneClickHero": "Atomic RPC with existing hero permissions, explicit Showcase audience confirmation, no client fallback",
   "sourceStatus": "Bounded authored changes to exact archived compiled baseline; not a complete Expo source reconstruction"
