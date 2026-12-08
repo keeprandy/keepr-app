@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "productionUrl": "https://app.keeprhome.com",
+  "deployment": "dpl_BpXL6hkDXbF6C2pFwuKokMfMdH5d",
+  "sourceCommit": "6dd423ae175974fe524883a98f08bb2110756e7c",
+  "branch": "fix/gmail-monitored-capture-20261208",
+  "baselineDeployment": "dpl_C94wgx1dFwNncctMJupc7yFe7aY2",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "databaseMigrations": [],
+  "changes": [
+    "Retain new explicitly monitored correspondence without service keywords as unassigned Inbox review",
+    "Keep original email subject on ambiguous review drafts"
+  ],
+  "tests": {
+    "syntheticPass": 86,
+    "syntheticFail": 0,
+    "liveNewMessage": "Pending a new sender message; previous ignored mail is not retroactively imported",
+    "liveReplay": "Unverified",
+    "freshRestore": true,
+    "hostedBuildHashAssertions": true,
+    "eventCaptureColumnsVerified": true
+  },
+  "artifact": {
+    "restore": "node scripts/restore-gmail-capture-release.cjs /fresh/empty/path",
+    "runtimeFilesChanged": 2,
+    "otherArtifactsBytePreserved": 7506,
+    "functions": 37,
+    "bundleUnchanged": true,
+    "googleLoginUnchanged": true,
+    "keysAndStatePreserved": true
+  },
+  "rollback": "dpl_C94wgx1dFwNncctMJupc7yFe7aY2",
+  "remaining": [
+    "Live new-message/replay/pause-disconnect and real second-account acceptance",
+    "Inbox discovery, notifications and remove-monitoring controls remain separate",
+    "Google verification and reviewed privacy disclosure before external rollout"
+  ],
+  "coordination": "Ownership PR16 must include this backend correction; no ownership migration or promotion performed"
+}

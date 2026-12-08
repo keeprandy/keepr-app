@@ -1,16 +1,17 @@
 # Verified production baseline
 
-Current approved production: Gmail integration, December 7, 2026, deployment `dpl_C94wgx1dFwNncctMJupc7yFe7aY2` at https://app.keeprhome.com.
+Current production: monitored Gmail correspondence correction, December 8, 2026, deployment `dpl_BpXL6hkDXbF6C2pFwuKokMfMdH5d` at https://app.keeprhome.com.
 
-- Exact deployed source: `0fc875ebf2e1b54468328eb4c2a59b331b1f49c7`, branch `feature/kai-assisted-reconciliation-20261204`.
-- Recoverable artifact: `releases/gmail-settings-2026-12-07`, plus `releases/gmail-2026-12-07` and the original `releases/production-2026-12-03`. Initial Gmail archive checkpoint: `8adf958ffa9cb4da0d79fded42abbf94f484764b`.
-- Restore: `node scripts/restore-gmail-settings-release.cjs /fresh/empty/path`. Restore verifies base archives, compiled module patch, application bundle and HTML hashes. Original 36 backend functions plus mailbox function are preserved; Settings correction retains all 37 functions byte-identically.
-- Production database: `jjzjuqxysucqutgjnrkk`. No Gmail schema migration. Google sign-in client/scopes unchanged. Separate optional Gmail client is configured for primary callback.
-- Active app bundle: `index-ee43e1d64c0469f3666512b035ff026c.js`, SHA256 `0bc6f310113bf4a339bff4b262102741cbc2d0a0ab18efbf32872fc48dbc0688`.
-- Immediate rollback: first Gmail production `dpl_9BMwbWfY57uJ1V5UUiepSu4Lwk5n`. Pre-Gmail rollback: `dpl_454gLSgUiq6BkuKrWQ3hrPkH4H6m`; coordinate runner shutdown before restoring private monitoring. Private KAI project remains paused; encrypted state and key are preserved.
+- Deployed source: `6dd423ae175974fe524883a98f08bb2110756e7c`, branch `fix/gmail-monitored-capture-20261208`.
+- Restore: `node scripts/restore-gmail-capture-release.cjs /fresh/empty/path`. Restores December 7 Gmail Settings production and replaces exactly two files in the existing mailbox function. Required archives: `releases/gmail-capture-2026-12-08`, `releases/gmail-settings-2026-12-07`, `releases/gmail-2026-12-07`, `releases/production-2026-12-03`.
+- Preserves all 37 functions, with 7,506 other artifacts unchanged, including the current UI and cron routing. Bundle `index-ee43e1d64c0469f3666512b035ff026c.js`, SHA256 `0bc6f310113bf4a339bff4b262102741cbc2d0a0ab18efbf32872fc48dbc0688`.
+- Production database `jjzjuqxysucqutgjnrkk`; no schema migration. Google sign-in, read-only scope, encryption keys and state remain unchanged. Private project remains paused.
+- Immediate rollback: `dpl_C94wgx1dFwNncctMJupc7yFe7aY2`. Earlier release chain and configuration are preserved.
 
-Ownership PR #16 is separate and was not promoted. Its current December-3-based candidate must not overwrite this release. Before any promotion, recheck live deployment and incorporate all newer tested UI changes, functions, configuration and migrations. Gmail Settings correction was built on the first Gmail artifact, preserving that release rather than replacing it with an older baseline.
+New mail from an explicitly monitored relationship no longer requires service keywords to enter private Inbox review. No-keyword correspondence remains unassigned and does not imply a service commitment. Original subject retained on ambiguous drafts. Previously ignored mail is not automatically imported.
 
-The root dirty checkout is not a complete source-equivalent production baseline. Use the verified archived artifact plus bounded authored inputs; preserve unrelated work. Before closing a release, save source, recoverable artifact, hashes, deployment/database identities, verification and rollback to GitHub and confirm fresh restore.
+86 synthetic checks pass. Fresh local restore and hosted build hash assertions pass. Live Gmail new-message/replay and real second-account acceptance remain unfinished; Google remains External/Testing and external rollout still requires verification/assessment and reviewed disclosure.
 
-Gmail is live on the primary app with per-user limits and opt-in controls. Google remains Testing; public verification/assessment, reviewed Gmail-specific disclosure, live new-message/replay and real second-account acceptance are still outstanding. Do not represent this as unrestricted Google availability.
+Ownership PR #16 remains separate. Any later release must incorporate this correction, all prior tested functions/configuration/migrations, and recheck live deployment before promotion. Never promote an older-baseline candidate over newer production.
+
+Preserve the dirty root checkout; it is not a source-equivalent production baseline. Before closing releases, save authored inputs, recoverable artifacts, hashes, deployment/database identities, verification and rollback to GitHub and verify fresh restore. No credentials, tokens, mailbox contents or customer exports in release records.
