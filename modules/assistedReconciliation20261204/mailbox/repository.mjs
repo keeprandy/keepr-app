@@ -55,7 +55,7 @@ export class KeeprRepository {
   const scoped=!!action&&!!system&&action.asset_id===proposal.assetId&&!proposal.ambiguous;
   const scopes=allowedScopes||context.emails;if(!scopeCurrent(context,scopes)||!scopeMatches(scopes,message.from.concat(message.to)))fail();
   const sourceUrl='https://mail.google.com/mail/u/?authuser='+encodeURIComponent(account)+'#all/'+message.id;
-  const event={id,owner_id:owner,status:'draft',title:proposal.ambiguous?'KAI · Ownership context needs review':'KAI · '+message.subject.slice(0,180),
+  const event={id,owner_id:owner,status:'draft',title:'KAI · '+(message.subject.trim()||'Email without a subject').slice(0,180),
    notes:proposal.summary,asset_id:scoped?action.asset_id:null,system_id:scoped?system.id:null,keepr_pro_id:provider,
    message_id:'gmail:'+digest(owner+'\0'+message.id),
    context:{source:'gmail',ki_summary:proposal.summary,original_message_id:message.rfcId.slice(0,256),original_email:{subject:message.subject.slice(0,180),from:message.from.join(', '),excerpt_only:true,raw_text:'Gmail source: '+sourceUrl+'\nEvidence excerpt (not the full email):\n'+proposal.quote},kai_mailbox_review:{version:1,kind:proposal.kind,requires_approval:true,

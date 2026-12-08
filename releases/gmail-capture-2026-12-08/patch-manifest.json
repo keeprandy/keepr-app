@@ -1,0 +1,25 @@
+{
+  "baselineDeployment": "dpl_C94wgx1dFwNncctMJupc7yFe7aY2",
+  "baselineSource": "0fc875ebf2e1b54468328eb4c2a59b331b1f49c7",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "replacements": [
+    {
+      "file": "intelligence.mjs",
+      "target": "functions/api/kai-mailbox.func/mailbox/intelligence.mjs",
+      "beforeSha256": "d84be5c5382fe41c0c3cf4b594b31319d89c782b8160dcc7fc33d6a50b45988f",
+      "sha256": "7b0eefa27f9f9551fc8b604aac0b98226f622a44b703b504d5f5fdb64502f53f"
+    },
+    {
+      "file": "repository.mjs",
+      "target": "functions/api/kai-mailbox.func/mailbox/repository.mjs",
+      "beforeSha256": "9cdc6ba71a8035d5b315c09fd252f5e7fa8f0927139eff10c988364ca4f11e62",
+      "sha256": "f68a4bf26ef5232733bdcb97e1c0abeccccc0eddd6335f9ecb0f8ee489bbe4c4"
+    }
+  ],
+  "tests": {
+    "syntheticPass": 86,
+    "syntheticFail": 0
+  },
+  "liveCapture": "pending",
+  "previouslyIgnoredMessages": "Not retroactively imported; future arrivals only"
+}

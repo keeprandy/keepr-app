@@ -14,7 +14,13 @@ export function interpret(message,context,job,attachmentHashes=[]){
  const combined=message.subject+'\n'+fresh;
  const lines=fresh.split(/\n+/).map(s=>s.trim()).filter(Boolean);
  const line=lines.find(s=>/cover|pool|clos(?:e|ing)|order|receipt|paid|payment|install|delay|schedule|service|maintenance|repair|invoice|estimate|quote|warranty|appointment|pickup|storage|winteriz|delivery|inspection/i.test(s));
- if(!line&&!/pool|cover|receipt|payment|clos(?:e|ing)|service|maintenance|repair|invoice|estimate|quote|warranty|appointment|pickup|storage|winteriz|delivery|inspection/i.test(message.subject))return {kind:'ignore'};
+ // Receiving authorized correspondence is separate from finding a service assertion.
+ if(!line&&!/pool|cover|receipt|payment|clos(?:e|ing)|service|maintenance|repair|invoice|estimate|quote|warranty|appointment|pickup|storage|winteriz|delivery|inspection/i.test(message.subject))return {
+  kind:'correspondence_received',ambiguous:true,actionId:null,assetId:null,systemId:null,
+  quote:(fresh||message.subject||'Message received without text content.').slice(0,500),
+  direction:incoming?'provider_to_owner':'owner_to_provider',
+  summary:'New correspondence from a monitored relationship. No service change was identified; existing ownership records remain unchanged.',
+  sourceFingerprint:digest(message.rfcId||message.id)};
  const duplicateHash=context.knownHashes?.find(h=>attachmentHashes.includes(h));
  const duplicateMessage=message.rfcId&&context.knownMessageIds?.includes(message.rfcId);
  // A repeated document alone is not a repeated status change. Suppress only pure receipt/document notices.
