@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci --prefix .. --ignore-scripts --no-audit --no-fund",
-  "buildCommand": "node ../hosted/build-capture-release.cjs",
+  "buildCommand": "node ../hosted/build-dashboard-release.cjs",
   "regions": [
     "iad1"
   ]
