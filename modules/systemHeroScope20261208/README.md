@@ -1,0 +1,9 @@
+# System hero scope correction
+
+The released attachment gallery routes Make hero to the parent asset even when entered from a System. This candidate resolves the originating System before saving, writes systems.hero_attachment_id with both System ID and parent asset ID constraints, verifies the returned row, and never invokes asset placement, Showcase consent or asset hero setters on that path. Asset galleries retain their existing consent and atomic setter. System and asset commands are explicitly labeled. Service record galleries cannot change the parent hero. Existing database permissions remain in force; no migration.
+
+Exact base: production deployment dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v, source e7aa6e562f175a862139698ddb74c3c39b6b6fef, database jjzjuqxysucqutgjnrkk. Two bounded compiled module replacements. The archived production restore chain supplies all other runtime and backend files. This is not a complete native-source reconstruction.
+
+Run node patch.cjs to regenerate outputs and node --test test.cjs for eight runtime checks. Run node build.cjs from this directory within the complete checkpoint repository to restore and verify the full artifact, replace the two exact modules, update HTML references and preserve all other files by SHA256. system-hero-build.json records the resulting bundle and preservation counts. Prior bundle remains recoverable. Rollback application deployment: dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v.
+
+Local runtime checks pass. Hosted assembly, browser save/reload, actual second-account authorization, mobile browser and recovery of the owner's previous house photo remain pending. No customer photos or database rows changed during development. Native-source parity is unresolved. The local root checkout was preserved; Git filesystem writes and direct Git networking are unavailable in this session, so checkpointing uses the GitHub connector.
