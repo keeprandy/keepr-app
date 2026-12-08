@@ -1,17 +1,18 @@
 # Verified production baseline
 
-Current production: dashboard loading correction, December 8, 2026, deployment `dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB` at https://app.keeprhome.com.
+Current production: integrated ownership fixes, December 8, 2026, deployment `dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v` at https://app.keeprhome.com.
 
-- Deployed source `1898fcf964cb1f06ce4624576f4ff5d6cfa93392`, branch `fix/dashboard-loading-20261208`.
-- Restore: `node scripts/restore-dashboard-data-sharing-release.cjs /fresh/empty/path`. Includes the first dashboard correction, Gmail capture correction, Gmail Settings, initial Gmail and December 3 archives. No full native-source equivalence claim: exact archived output plus bounded compiled edits.
-- Current bundle `index-6cacfa17658322f8601080408737dd3b.js`, SHA256 `42eed5625ec3942db451af188d35f68b7623c6a24050f4b86c5c2c1830ca7061`.
-- Preserves all 37 backend functions byte-for-byte, including the Gmail correspondence correction; no database, OAuth, sign-in, key, runtime-state or cron change. Production database `jjzjuqxysucqutgjnrkk`; private KAI runner remains paused.
-- Immediate rollback `dpl_3Zmn9RPSGtxZxrNhF3xtKJqkHmNp` (first dashboard correction). Pre-dashboard rollback `dpl_BpXL6hkDXbF6C2pFwuKokMfMdH5d` (Gmail capture correction).
+- Deployed source `e7aa6e562f175a862139698ddb74c3c39b6b6fef`, release branch `release/ownership-integrated-20261208`.
+- Restore: `node scripts/restore-ownership-integration-release.cjs /fresh/empty/path`. Replays the exact dashboard + Gmail release chain, then 15 bounded ownership module patches. Full native-source equivalence remains unresolved; do not build the dirty root as this release.
+- Bundle `index-171c2aa8117250d113f53c40a75fd783.js`, SHA256 `f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01`.
+- Preserves all 37 backend functions, 2,424 other module definitions and 7,488 other artifact files. Gmail configuration, credentials, monitoring grants/state and cron unchanged. Private KAI runner remains paused.
+- Production database `jjzjuqxysucqutgjnrkk`: owner-approved `public.set_asset_showcase_hero(uuid,uuid,jsonb,boolean)` installed. Exact function body verified; authenticated execute allowed, anonymous/public execute denied. Existing hero authority check retained. No existing customer photo changed.
+- Immediate application rollback: `dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB` (latest dashboard/Gmail). Additive RPC may remain during rollback; inspect dependencies before using its separate rollback SQL.
 
-Dashboard: share pending owner-scoped authorized asset reads between list and Owner Hub; keep current-owner assets visible during background refresh; avoid reloads driven solely by callback identity changes; suppress onboarding while initializing. No persistent asset cache or permission expansion. Six runtime tests pass; local/hosted exact restore checks pass. Browser confirms one portfolio RPC (previously two), assets plus Actions visible, and assets retained during Refresh. The reported intermittent 15–30-second startup was not reproduced, so it remains an open performance concern. Other optional startup request bursts remain.
+Ownership: full-image heroes and thumbnails; existing asset switchers; gallery hero controls reflect displayed photo and current hero. Showcase + Hero uses one atomic server command with explicit per-photo Showcase consent. 29 ownership and 6 dashboard tests pass; local fresh restore and hosted build assertions pass. Preview checks cover public/owner heroes, thumbnails, boat/vehicle/home switching and gallery controls. Live boat switching verified. Real photo save/reload, real second-account hero authorization and mobile browser validation remain unverified.
 
-Gmail: new explicitly monitored correspondence may enter private Inbox review without service keywords; original subject retained. No automatic Action/date/Plan/payment writes. Previously ignored messages are not imported retroactively. Andy reported his new reply arrived automatically; independent live replay and real second-account acceptance remain unfinished. Google remains External/Testing; external rollout requires verification/assessment and reviewed disclosure.
+Dashboard loading corrections remain intact; intermittent 15–30-second startup remains an open measurement concern. Gmail monitored correspondence capture remains intact; no automatic Action/date/Plan/payment writes. Independent live replay and real second-account Gmail acceptance remain unfinished. Google External/Testing verification/assessment and reviewed disclosure still gate unrestricted public authorization.
 
-Ownership PR #16 remains separate. Any later release must incorporate this dashboard correction, all Gmail UI/backend/configuration/state, any installed migrations, and recheck live deployment before promotion. Never overwrite newer production with the old December 3 candidate.
+See [production receipt](docs/releases/2026-12-08/ownership-integration-production.json). Prior audit is historical and superseded by this receipt. PR #16's old December 3 preview is not a release baseline. All later releases must incorporate this production state, functions, configuration and migration.
 
-Preserve the dirty root checkout. Save exact authored inputs, recoverable artifacts, hashes, deployment/database identities, validation and rollback to GitHub and verify fresh restore before closing releases. Never commit credentials, runtime tokens, mailbox contents or customer exports.
+Preserve the dirty checkout. Save exact inputs, recovery chain, hashes, deployment/database identifiers, validation and rollback to GitHub, verify readback and fresh restore. Never commit credentials, tokens, mailbox contents or customer exports.

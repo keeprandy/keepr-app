@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "status": "production-ready",
+  "productionUrl": "https://app.keeprhome.com",
+  "deploymentId": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+  "sourceCommit": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "branch": "release/ownership-integrated-20261208",
+  "auditCheckpoint": "71c3f99ee9d37645d7b367e9f0528567dd9b6210",
+  "previewUrl": "https://keepr-ownership-preview.vercel.app",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "bundle": "index-171c2aa8117250d113f53c40a75fd783.js",
+  "bundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+  "restore": "node scripts/restore-ownership-integration-release.cjs /fresh/empty/path",
+  "migration": {
+    "path": "modules/ownershipIntegration20261208/hero-transaction.sql",
+    "sha256": "9e011d3154c7d51adcc160a85e1f24f9be65208d34d0c8b5b4f96200190dd6b6",
+    "approvedByOwner": true,
+    "installed": true,
+    "function": "public.set_asset_showcase_hero(uuid,uuid,jsonb,boolean)",
+    "exactBodyVerified": true,
+    "grants": {
+      "authenticated": true,
+      "anon": false,
+      "public": false
+    },
+    "existingPhotosChanged": false
+  },
+  "validation": {
+    "ownershipTests": 29,
+    "dashboardTests": 6,
+    "unchangedModuleDefinitions": 2424,
+    "unchangedOtherArtifactFiles": 7488,
+    "preservedBackendFunctions": 37,
+    "freshRestore": "PASS",
+    "hostedBuild": "PASS",
+    "previewBrowser": [
+      "boat hero contain",
+      "public boat hero contain",
+      "dashboard thumbnails",
+      "boat/vehicle/home switchers",
+      "gallery displayed-photo hero controls"
+    ],
+    "productionBrowser": [
+      "boat story loads",
+      "boat picker navigates Harris to M.T. Nesters correct URL"
+    ],
+    "recentRuntimeErrors": "none found in 15-minute error/fatal query",
+    "notVerified": [
+      "real customer photo save/reload",
+      "real second-account hero authorization",
+      "mobile browser viewport"
+    ],
+    "priorSqlFixtureTests": "10 cases from PR16 evidence; not rerun live"
+  },
+  "preservation": {
+    "gmail": true,
+    "dashboardLoading": true,
+    "oauthConfigurationUnchanged": true,
+    "serverSecretsUnchanged": true,
+    "cronAndMailboxStateUnchanged": true,
+    "dirtyRootCheckoutPreserved": true
+  },
+  "rollback": {
+    "deploymentId": "dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB",
+    "sourceCommit": "1898fcf964cb1f06ce4624576f4ff5d6cfa93392",
+    "restore": "scripts/restore-dashboard-data-sharing-release.cjs",
+    "database": "Additive RPC can remain for app rollback; removal SQL at modules/ownershipIntegration20261208/hero-transaction-rollback.sql; inspect dependencies before removal."
+  },
+  "limitations": "Exact archived runtime plus bounded compiled patches. Full native-source equivalence remains unresolved. Old PR16 Dec3 candidate must not be promoted."
+}
