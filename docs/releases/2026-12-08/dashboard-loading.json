@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "productionUrl": "https://app.keeprhome.com",
+  "deployment": "dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB",
+  "source": "1898fcf964cb1f06ce4624576f4ff5d6cfa93392",
+  "branch": "fix/dashboard-loading-20261208",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "migrations": [],
+  "previousDeployment": "dpl_3Zmn9RPSGtxZxrNhF3xtKJqkHmNp",
+  "preDashboardDeployment": "dpl_BpXL6hkDXbF6C2pFwuKokMfMdH5d",
+  "changes": [
+    "Retain current owner asset display during background refresh",
+    "Coalesce same-owner/type/deleted portfolio requests across asset hook and Owner Hub",
+    "Avoid initial/dependency-change focus reloads; genuine return uses latest handlers",
+    "Suppress new-owner onboarding during auth/portfolio initialization"
+  ],
+  "verification": {
+    "runtimeTests": {
+      "pass": 6,
+      "fail": 0
+    },
+    "freshRestore": true,
+    "hostedBuildHashes": true,
+    "liveRefreshKeepsAssets": true,
+    "liveOnboardingFlashSuppressed": true,
+    "liveSharedRequestCount": 1,
+    "liveAssetRequest": {
+      "startMs": 2381,
+      "durationMs": 163
+    },
+    "liveAssetsAndActionsVisible": true,
+    "liveFinalRefreshKeepsAssets": true
+  },
+  "artifact": {
+    "restore": "node scripts/restore-dashboard-data-sharing-release.cjs /fresh/empty/path",
+    "intermediateRestore": "node scripts/restore-dashboard-loading-release.cjs /fresh/empty/path",
+    "bundle": "index-6cacfa17658322f8601080408737dd3b.js",
+    "sha256": "42eed5625ec3942db451af188d35f68b7623c6a24050f4b86c5c2c1830ca7061",
+    "backendFunctionsBytePreserved": 37,
+    "gmailCapturePreserved": true
+  },
+  "limits": [
+    "The intermittent user-reported 15–30-second startup was not reproduced; no worst-case performance guarantee",
+    "A burst of optional startup profile/workspace/attention requests remains; separate future measurement",
+    "Ownership PR16 must incorporate this release and all Gmail backend/config/state before promotion"
+  ],
+  "baselineSample": {
+    "htmlTtfbMs": 29,
+    "domContentLoadedMs": 225,
+    "documentLoadMs": 362,
+    "authorizedAssetCalls": 2,
+    "assetCallDurationsMs": [
+      167,
+      172
+    ]
+  },
+  "rollback": "dpl_3Zmn9RPSGtxZxrNhF3xtKJqkHmNp"
+}
