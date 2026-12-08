@@ -1,0 +1,141 @@
+{
+  "baseDeployment": "dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB",
+  "baseSource": "1898fcf964cb1f06ce4624576f4ff5d6cfa93392",
+  "ownershipPR": 16,
+  "ownershipSource": "43ef8d13acdd69935f4dcd404134f7e23c005ee4",
+  "baseBundle": "index-6cacfa17658322f8601080408737dd3b.js",
+  "baseBundleSha256": "42eed5625ec3942db451af188d35f68b7623c6a24050f4b86c5c2c1830ca7061",
+  "bundle": "index-171c2aa8117250d113f53c40a75fd783.js",
+  "bundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+  "patches": [
+    {
+      "id": 1549,
+      "start": 7597703,
+      "end": 7608327,
+      "beforeSha256": "bff626a4cb47053d5284d62edc1be945b8dc33538d700b6193c0aeaf06665001",
+      "sha256": "7fa9da16f147ff6cb9e305b9b885a0b8d993e8fa3b8941fd9f041e35d87ea063",
+      "file": "modules/1549.js"
+    },
+    {
+      "id": 1426,
+      "start": 5874594,
+      "end": 5911296,
+      "beforeSha256": "ebe5948c0d5dd63516657dc8572bc43d4a2a6f50996c32af5e20ca4f97f9ab01",
+      "sha256": "24528cbd289bb1592fc6f3481a64609338847dee7bda7b60ddbde8945fb254cc",
+      "file": "modules/1426.js"
+    },
+    {
+      "id": 1590,
+      "start": 8046945,
+      "end": 8119406,
+      "beforeSha256": "ac032a4f016032abb4f56c8c5e897f68fc5ae62863401e62ddf13ab4a3683ac9",
+      "sha256": "9edf1a9f8ecaab74f8e4ca97ca7c6928add430505122bf50551e3cea48488509",
+      "file": "modules/1590.js"
+    },
+    {
+      "id": 1579,
+      "start": 7823172,
+      "end": 7883595,
+      "beforeSha256": "e06c7ceaba2d21a849bea587bb35a5cb153109cac40e9f0cb6eaa8a90f511072",
+      "sha256": "6f595b1b624bad063795bd088a2fbe851586c1c660bb87c7994a2f8a61902224",
+      "file": "modules/1579.js"
+    },
+    {
+      "id": 1545,
+      "start": 7520590,
+      "end": 7560470,
+      "beforeSha256": "6fb42dbd192997c2c855d221835fdade8227178947dabeeaa3f56a96aa0df700",
+      "sha256": "82b74096eb46db35bfa4550196d226274db7b4e4b23fad36309715ea381de8be",
+      "file": "modules/1545.js"
+    },
+    {
+      "id": 1548,
+      "start": 7564663,
+      "end": 7597702,
+      "beforeSha256": "2cc8ef4a6e7d6431371287c8ac788c0183c96e1a4d03b1541e27c71daea18ac2",
+      "sha256": "088eea1569f3cdf1fd6d61cdc6894e6119fc580e68104cd675e467083734ea88",
+      "file": "modules/1548.js"
+    },
+    {
+      "id": 1484,
+      "start": 6467627,
+      "end": 6480771,
+      "beforeSha256": "d04daa4ade873a2a31e3fc6f44ded051caab8020df90d391d35dbc97e52ee764",
+      "sha256": "335025389215b3cf4041acb8e4225b277c2aba52bb2f9d3d9dc0dd4222d4b5a6",
+      "file": "modules/1484.js"
+    },
+    {
+      "id": 1629,
+      "start": 8657367,
+      "end": 8748921,
+      "beforeSha256": "c499b3b3a44e336c4661534be1fd9de6481d1bf2f8ebce190bc2d85f56e369a6",
+      "sha256": "35164c2f6ba73ac2da58eac5d51e03ac48dde453e353daa9821e073bfeb5dbee",
+      "file": "modules/1629.js"
+    },
+    {
+      "id": 806,
+      "start": 2730404,
+      "end": 2749059,
+      "beforeSha256": "f713e80051740cfd2535f293b73bfb89a95a3ae55011c7433232885332e27105",
+      "sha256": "3a626ef94fa6572f86e74401878f4b3a990e18c2078b721c11df3e2a2f7e34e1",
+      "file": "modules/806.js"
+    },
+    {
+      "id": 1543,
+      "start": 7514597,
+      "end": 7519207,
+      "beforeSha256": "f84d8649fa79916549288247322e2d22ad8e9465fc19c334c75f41afa7381a14",
+      "sha256": "1a698fe25177fbc6d79bc5dc99e98aab5c251067abea6c4c7e2817036844c9bc",
+      "file": "modules/1543.js"
+    },
+    {
+      "id": 1541,
+      "start": 7498655,
+      "end": 7514381,
+      "beforeSha256": "f964983c45434364b50534de97ebc2dcf26705bcb053b6ec6d36c8b0a7fb320b",
+      "sha256": "1030a2bdedb0cfd94d4037faa06e54b606314eb4a6cfc70d220d4686a30ef028",
+      "file": "modules/1541.js"
+    },
+    {
+      "id": 1577,
+      "start": 7806181,
+      "end": 7822881,
+      "beforeSha256": "eaffd7f54e2dcd737c61711d24de09dd60b51d605f7e7b37bc83649b3e97ae2f",
+      "sha256": "d2bbc8d4ca8afb96f9b04b60e58c3ca68b89d4d428c214c0d2b4f305927c0089",
+      "file": "modules/1577.js"
+    },
+    {
+      "id": 1589,
+      "start": 7988012,
+      "end": 8010966,
+      "beforeSha256": "9475afe5b423ba21deff98021edf3bddacfa5b93d0e49e7161775372882907e3",
+      "sha256": "74523d27cb4003ae5cd4edc5515b33dae60242c05b0227ac47dea910cc0ce188",
+      "file": "modules/1589.js"
+    },
+    {
+      "id": 1602,
+      "start": 8294455,
+      "end": 8310319,
+      "beforeSha256": "11e2287bbcb6572bb9d5d0049cb087f41e3807ee36e08c34bdfb31181a32bff8",
+      "sha256": "75e4af9bf116b52423dd77e7d71cf59d324429026aec50a4c743ca1ba40dbea3",
+      "file": "modules/1602.js"
+    },
+    {
+      "id": 1471,
+      "start": 6358860,
+      "end": 6433657,
+      "beforeSha256": "bb32b98847c239c3d82a6f87b64b6ee80a396d17bcc1a92b2bdb27c9c606e42f",
+      "sha256": "369f7c6909f078d57287fffb25ba730b32247cf5f09fc3457d64ebd29fbd17bc",
+      "file": "modules/1471.js"
+    }
+  ],
+  "unrelatedModulesBytePreserved": 2424,
+  "allModuleDefinitions": 2439,
+  "existingDuplicateDefinitionIdsPreserved": [
+    407
+  ],
+  "database": "jjzjuqxysucqutgjnrkk",
+  "migration": "hero-transaction.sql",
+  "migrationSha256": "9e011d3154c7d51adcc160a85e1f24f9be65208d34d0c8b5b4f96200190dd6b6",
+  "overlapResolution": "module1471: replace only thumbnail renderer on latest dashboard; all loading/focus changes retained"
+}

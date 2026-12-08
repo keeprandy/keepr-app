@@ -1,0 +1,11 @@
+# Ownership integration on current production
+
+Audit: PR16/head07cf39aa58031804783ca83ea68382dbbbe6fa57, authored ownership43ef8d13acdd69935f4dcd404134f7e23c005ee4, previewdpl_GVSBgsnMju8YXfisyh57K7T7q3s2 is a December3-based36function artifact and must not be promoted directly. Current production dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB/source1898fcf964cb1f06ce4624576f4ff5d6cfa93392 includes Gmail and dashboard loading with37functions.
+
+Changes carried: owner/public hero contain framing; dashboard shortcut and row thumbnails contain; boat/vehicle/home switchers connected in owner context; gallery and attachment viewer Make hero/Current hero; selected placement identity and busy guards; governed hero RPC. New atomic Showcase+Hero command is prepared in hero-transaction.sql, NOT installed. Production read-only pg_proc inspection confirms existing setter and authority helper only. No owner media mutated.
+
+Conflict resolution: only1471overlaps. Replace its thumbnail function on the latest dashboard, retaining background-loading, focus and startup corrections. Other14ownership modules match their original baseline. Exact combined build changes15definitions, preserves2,424other definitions and7,488other artifacts, including all37backend functions byte-for-byte. Gmail scopes/configuration/state/keys and production database targetjjzjuqxysucqutgjnrkk retained. Existing duplicate407definitions preserved in order; no unrelated auth edits. This is an exact artifact overlay, not full Expo source reconstruction.
+
+29ownership Node tests pass. Prior dashboard6and Gmail86checks stay relevant because their runtime inputs are preserved except the targeted thumbnail function. Restore with `node scripts/restore-ownership-integration-release.cjs /fresh/empty/path`. Requires current dashboard/Gmail archive chain. Rollback dpl_EiGerPprp1Mp3mF1sJEwuCFwm6WB; database rollback drops only new wrapper and does not undo owner-approved Showcase decisions.
+
+Pending: combined protected-preview browser acceptance; exact additive migration approval/install and grant checks; authorized controlled save/reload; fresh live-baseline check before publication; final release checkpoint. Automatic approval review rejected write-capable production RPC probes; no probe ran. Read-only schema inspection replaced them. Do not claim the uninstalled combined operation works.

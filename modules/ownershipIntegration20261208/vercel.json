@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "node build.cjs",
+  "installCommand": "node -e \"console.log('Restoring archived runtime dependencies')\"",
+  "regions": [
+    "iad1"
+  ]
+}
