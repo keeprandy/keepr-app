@@ -1,0 +1,26 @@
+{
+  "baseDeployment": "dpl_3Zmn9RPSGtxZxrNhF3xtKJqkHmNp",
+  "baseSource": "6fb8fc90196371414c426f9d180d5f39a8e95ff1",
+  "baseBundle": "index-d2d938a179abad632621590e4933218b.js",
+  "baseBundleSha256": "be976b581f34fe997c358704af3d8954f71c4767d3a9d03d7d04a6571ae311a7",
+  "bundle": "index-6cacfa17658322f8601080408737dd3b.js",
+  "bundleSha256": "42eed5625ec3942db451af188d35f68b7623c6a24050f4b86c5c2c1830ca7061",
+  "patches": [
+    {
+      "id": 603,
+      "file": "module-603.js",
+      "start": 1604202,
+      "end": 1606895,
+      "beforeSha256": "fc2ba2a532690489215c90c3bfcc366905a7cacda607c7c0d572d62a0b2be5d8",
+      "sha256": "2762ecb693eeb5f23e5adfbf996532835f47bc7625b9c2cd6380ae19d27f6487"
+    },
+    {
+      "id": 1460,
+      "file": "module-1460.js",
+      "start": 6310001,
+      "end": 6314260,
+      "beforeSha256": "ab37ed4d6f8e2d7488c4163ff4b373f2631d066421cd53760d290587584d3e55",
+      "sha256": "dfc0d5d96453bd186ef706592c4d30e2aacab0f4edeba3be9c6df3019052a267"
+    }
+  ]
+}
