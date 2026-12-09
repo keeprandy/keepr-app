@@ -1,1 +1,7 @@
-{"private":true,"scripts":{"build":"node build.cjs","test":"node --test test.mjs"}}
+{
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test.mjs care.test.mjs ui.test.cjs plan-view.test.cjs owner-hub.test.cjs sql.test.mjs kai-routing.test.cjs"
+  }
+}

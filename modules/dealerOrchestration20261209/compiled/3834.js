@@ -500,10 +500,10 @@ __d(function (g, _r, _i, _a, _m, _e, _d) {
             navSection: 'ActivatorTemplates'
           }))
         })]
-      }), 'work' === M && (0, P.jsx)(R, {
+      }), 'work' === M && (0,P.jsx)(_r(7806).default,{organizationId:N,assetId:tt,navigation:e}), 'work' === M && (0, P.jsx)(R, {
         title: "Open Dealer Hub calendar",
         onPress: () => Et('schedule')
-      }), ['work', 'schedule'].includes(M) && Lt?.value?.items.length > 0 && (0, P.jsxs)(c.default, {
+      }), false && Lt?.value?.items.length > 0 && (0, P.jsxs)(c.default, {
         style: z.searchCard,
         children: [(0, P.jsx)(u.default, {
           accessibilityRole: "header",
@@ -538,7 +538,7 @@ __d(function (g, _r, _i, _a, _m, _e, _d) {
           style: z.caption,
           children: ["Showing the first ", Lt.value.items.length, ". Open a boat\u2019s Work Queue to see its Plans."]
         })]
-      }), ['work', 'schedule'].includes(M) && Lt?.error && (0, P.jsx)(u.default, {
+      }), false && Lt?.error && (0, P.jsx)(u.default, {
         style: z.caption,
         children: "Shared Plan next moves are temporarily unavailable."
       }), q && 'work' === M && !A && (0, P.jsx)(o.default, {

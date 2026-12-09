@@ -1,15 +1,20 @@
 {
   "date": "2026-12-09",
-  "sourceCommit": "2c0670ddbfe6634dfdb850d60a34ff7f115d2ef6",
-  "deployment": "dpl_8n7VWZfQbtM8QQ5CarRNtwhDstjg",
-  "url": "https://keepr-dx7xz7m55-see-you-then.vercel.app",
-  "ready": true,
-  "hostedReceiptMatchesLocal": true,
-  "domainChecks": 13,
-  "compiledComponentChecks": 4,
+  "phase": "advisor calendar candidate",
+  "checksPassed": 39,
   "productionPublished": false,
   "databaseChanged": false,
-  "customerWritesPerformed": false,
-  "authenticatedAcceptance": "pending candidate sign-in",
-  "remaining": ["authenticated real fleet read", "browser drag/drop and keyboard", "controlled proposal/save and owner decision", "team assignment save/reload", "mobile", "real second-account denial", "fleet-wide indexed rollup and scale"]
+  "acceptance": "hosted candidate verification pending",
+  "previousPreview": "https://keepr-dx7xz7m55-see-you-then.vercel.app",
+  "limits": [
+    "full-fleet RPC not installed",
+    "cohort batch application and annual cycle generation unfinished",
+    "relative-date rule editor unfinished",
+    "resource/capacity conflicts unfinished",
+    "live proposal and owner-decision acceptance pending",
+    "mobile and second-account acceptance pending"
+  ],
+  "githubCheckpoint": "implementation and private preview approved by owner",
+  "hostedPreview": "not deployed",
+  "localBundleSha256": "5e37aa9f15598db259e33be22457950ad3eff673c74de394b37dfc1f8abde9e8"
 }

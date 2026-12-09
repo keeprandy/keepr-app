@@ -45,7 +45,7 @@ __d(function (g, _r, _i, _a, m, _e, d) {
     year: 'numeric'
   });
   function dealerKaiIntent(message, now = new Date()) {
-    if (/\b(orchestrat\w*|spring|readiness|next moves?|timing gaps?|care plans?)\b/i.test(message)) return {
+    if (!/\b(draft.*follow[ -]?up|follow[ -]?up.*draft)\b/i.test(message) && /\b(plan|plans|wilcare|storage|winter|planning|orchestrat\w*|spring|readiness|next moves?|timing gaps?|care)\b/i.test(message) && !/\b(today|tomorrow|this week|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}|\d{4}-\d{2}-\d{2})\b/i.test(message)) return {
       kind: 'orchestration'
     };
     const text = message.trim().toLowerCase();
@@ -457,7 +457,7 @@ __d(function (g, _r, _i, _a, m, _e, d) {
         }
         return;
       }
-      const wantsDraft = C && /\bdraft\b/i.test(e),
+      const wantsDraft = C && /\bdraft\b/i.test(e) && /\b(message|email|text|follow[ -]?up)\b/i.test(e),
         intent = C && dealerKaiIntent(wantsDraft ? e + ' follow-up' : e),
         makeDraft = row => makeDealerDraft(row, k?.display_name || k?.name);
       if (wantsDraft && intent?.kind === 'date_help' && dealerResult?.organizationId === C && dealerResult?.assetId === M && dealerResult.followUps?.length === 1) {

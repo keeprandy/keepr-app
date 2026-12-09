@@ -7,9 +7,11 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = DealerHubCalendar;
 var _react = _interopRequireWildcard(r(d[0]));
 var _reactNative = r(d[1]);
-var _AssetKaiConversation = _interopRequireDefault(r(d[2]));
-var _supabaseClient = r(d[3]);
-var _orchestration = r(d[4]);
+var _FleetAttention = _interopRequireDefault(r(d[2]));
+var _PlanSequenceNotice = _interopRequireDefault(r(d[3]));
+var _AssetKaiConversation = _interopRequireDefault(r(d[4]));
+var _supabaseClient = r(d[5]);
+var _orchestration = r(d[6]);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
 const today = () => new Intl.DateTimeFormat('en-CA', {
@@ -46,6 +48,7 @@ function Button({
 const empty = {
   rows: [],
   plans: [],
+  prepared: [],
   boats: [],
   gaps: []
 };
@@ -63,8 +66,8 @@ function DealerHubCalendar({
       width
     } = (0, _reactNative.useWindowDimensions)(),
     [kaiContext, setKaiContext] = (0, _react.useState)(null),
-    [view, setView] = (0, _react.useState)('week'),
-    [filter, setFilter] = (0, _react.useState)('all'),
+    [view, setView] = (0, _react.useState)('workWeek'),
+    [filter, setFilter] = (0, _react.useState)('attention'),
     [search, setSearch] = (0, _react.useState)(''),
     [pages, setPages] = (0, _react.useState)([null]),
     [snapshot, setSnapshot] = (0, _react.useState)(null),
@@ -119,8 +122,9 @@ function DealerHubCalendar({
   const data = snapshot?.scope === scope ? snapshot.value : empty,
     summary = (0, _orchestration.briefing)(data, today());
   const term = search.trim().toLowerCase(),
-    matches = data.rows.filter(r => (!term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.responsible_party, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term))) && (filter === 'all' || filter === 'next' && r.is_next || filter === 'owner' && r.is_next && r.actor === 'owner' || filter === 'undated' && !r.day || filter === 'blocked' && r.blocked || filter === 'dates' && r.date_gap));
+    matches = data.rows.filter(r => (!term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.responsible_party, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term))) && (filter === 'all' || filter === 'attention' && r.care?.bucket !== 'upcoming' && r.is_next || filter === 'upcoming' && r.care?.bucket === 'upcoming' || filter === 'planning' && r.care?.bucket === 'planning' || filter === 'next' && r.is_next || filter === 'owner' && r.is_next && r.actor === 'owner' || filter === 'undated' && !r.day || filter === 'blocked' && r.blocked || filter === 'dates' && r.date_gap || filter === 'review' && r.needs_review));
   const appointments = new Map((schedule?.items || []).filter(r => r.category === 'confirmed').map(r => [r.action_id, r]));
+  const calendarRows = data.rows.filter(r => !term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term)));
   const currentDay = (0, _orchestration.calendarDay)(day) || today(),
     dow = new Date(currentDay + 'T12:00:00Z').getUTCDay(),
     weekStart = (0, _orchestration.shiftDay)(currentDay, -((dow + 6) % 7)),
@@ -130,7 +134,140 @@ function DealerHubCalendar({
   const days = Array.from({
     length
   }, (_, i) => view === 'day' ? currentDay : (0, _orchestration.shiftDay)(gridStart, i));
+  const [calendarFeed, setCalendarFeed] = (0, _react.useState)(null),
+    [calendarError, setCalendarError] = (0, _react.useState)('');
+  const feedKey = JSON.stringify([org, assetId, view === 'month' || view === 'lanes' ? [] : days]);
+  (0, _react.useEffect)(() => {
+    let active = true;
+    setCalendarError('');
+    if (view === 'month' || view === 'lanes') {
+      setCalendarFeed(null);
+      return;
+    }
+    const rows = [];
+    let i = 0;
+    Promise.all(Array.from({
+      length: Math.min(3, days.length)
+    }, async () => {
+      while (i < days.length) {
+        const d = days[i++];
+        const result = await _supabaseClient.supabase.rpc('fleet_ops_plan_schedule', {
+          p_org: org,
+          p_day: d,
+          p_asset: assetId || null
+        });
+        if (result.error) throw Error(result.error.message || 'Appointment calendar unavailable.');
+        if (!Array.isArray(result.data?.items)) throw Error('Appointment calendar response is incomplete.');
+        rows.push(...result.data.items.map(r => ({
+          ...r,
+          day: d
+        })));
+      }
+    })).then(() => {
+      if (active) setCalendarFeed({
+        key: feedKey,
+        rows
+      });
+    }).catch(e => {
+      if (active) setCalendarError(e.message);
+    }).finally(() => {});
+    return () => {
+      active = false;
+    };
+  }, [feedKey, version, refreshToken]);
+  const feed = calendarFeed?.key === feedKey ? calendarFeed.rows : [];
+  const timeOf = value => {
+    const match = String(value || '').match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);
+    if (!match) return null;
+    let hour = Number(match[1]);
+    const minute = Number(match[2]);
+    if (match[3]) {
+      if (hour < 1 || hour > 12) return null;
+      hour = hour % 12 + (match[3].toUpperCase() === 'PM' ? 12 : 0);
+    }
+    if (hour > 23 || minute > 59) return null;
+    return hour * 60 + minute;
+  };
+  const clock = minutes => String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+  const confirmed = feed.filter(r => r.category === 'confirmed');
+  const planTimes = calendarRows.filter(r => r.day && days.includes(r.day) && timeOf(r.time) !== null && !confirmed.some(a => a.action_id === r.action_id && a.day === r.day));
+  const allTimes = [...confirmed.map(r => timeOf(r.appointment_time)), ...planTimes.map(r => timeOf(r.time))].filter(n => n !== null);
+  const firstHour = Math.min(7, ...allTimes.map(n => Math.floor(n / 60))),
+    lastHour = Math.max(19, ...allTimes.map(n => Math.min(24, Math.ceil((n + 30) / 60))));
+  const slots = Array.from({
+    length: (lastHour - firstHour) * 2
+  }, (_, i) => firstHour * 60 + i * 30);
+  const hourCalendar = () => _react.default.createElement('div', {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '64px repeat(' + days.length + ',minmax(145px,1fr))',
+      width: '100%',
+      minWidth: days.length * 145 + 64,
+      border: '1px solid #dce6e9',
+      borderRadius: 10,
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    key: "time-head",
+    style: s.timeHead
+  }, "Detroit"), ...days.map(d => /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
+    key: 'head' + d,
+    accessibilityRole: "button",
+    accessibilityLabel: 'View ' + d,
+    onPress: () => onDay?.(d),
+    style: [s.timeHead, d === currentDay && s.currentDay]
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.dayNumber
+  }, format(d, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  })))), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    key: "all-label",
+    style: s.timeHead
+  }, "Plan dates"), ...days.map(d => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    key: 'all' + d,
+    style: [s.allDay, d === currentDay && s.currentDay]
+  }, calendarRows.filter(r => r.day === d && timeOf(r.time) === null).map(r => card(r, true)), confirmed.filter(r => r.day === d && timeOf(r.appointment_time) === null).map(r => /*#__PURE__*/_react.default.createElement(Button, {
+    key: r.action_id,
+    title: 'Confirmed · time unavailable · ' + r.title,
+    onPress: () => onOpen?.(r)
+  })))), ...slots.flatMap(minute => [/*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    key: 'label' + minute,
+    style: s.timeLabel
+  }, minute % 60 === 0 ? clock(minute) : ''), ...days.map(d => {
+    const content = /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+      style: s.timeSlot
+    }, planTimes.filter(r => r.day === d && Math.floor(timeOf(r.time) / 30) === Math.floor(minute / 30)).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+      key: r.id
+    }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+      style: s.small
+    }, "Planned ", r.time), card(r, true))), confirmed.filter(r => r.day === d && timeOf(r.appointment_time) !== null && Math.floor(timeOf(r.appointment_time) / 30) === Math.floor(minute / 30)).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
+      key: r.action_id,
+      accessibilityRole: "button",
+      onPress: () => onOpen?.(r),
+      style: s.appointment
+    }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+      style: s.cardBoat
+    }, r.asset_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+      style: s.cardTitle
+    }, r.title), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+      style: s.small
+    }, "Confirmed start \xB7 ", r.appointment_time, " ", r.appointment_zone || ''))));
+    return _react.default.createElement('div', {
+      key: d + minute,
+      onDragOver: e => e.preventDefault(),
+      onDrop: e => drop(e, d, clock(minute)),
+      style: {
+        minWidth: 0,
+        borderLeft: '1px solid #e1e8eb',
+        borderTop: minute % 60 === 0 ? '1px solid #dce6e9' : '1px dotted #e1e8eb',
+        background: d === currentDay ? '#f4faf8' : 'white'
+      }
+    }, content);
+  })]));
   const visibleRows = matches.filter(r => r.day && days.includes(r.day));
+  const prepared = (data.prepared || []).filter(p => !term || [p.asset_name, p.owner_name, p.plan_name].some(v => String(v || '').toLowerCase().includes(term)));
   const scopeParams = {
     organizationId: org,
     workspaceId: 'org:' + org
@@ -145,7 +282,7 @@ function DealerHubCalendar({
       carePlan: true
     }
   });
-  const review = async (row, targetDay) => {
+  const review = async (row, targetDay, targetTime) => {
     if (lock.current) return;
     const id = ++request.current;
     setSelected({
@@ -154,7 +291,7 @@ function DealerHubCalendar({
     });
     setStart(targetDay || row.day || currentDay);
     setEnd(targetDay || row.day || currentDay);
-    setNotes('');
+    setNotes(targetTime ? 'Preferred start: ' + targetTime + ' America/Detroit. Time to agree with the owner.' : '');
     setApproval(null);
     setReviewError('');
     setNotice('');
@@ -231,11 +368,11 @@ function DealerHubCalendar({
       setSaving(false);
     }
   };
-  const drop = (event, d) => {
+  const drop = (event, d, time) => {
     event.preventDefault();
     const id = event.dataTransfer?.getData('text/keepr-step');
-    const row = matches.find(r => r.id === id);
-    if (row) review(row, d);
+    const row = calendarRows.find(r => r.id === id);
+    if (row) review(row, d, time);
   };
   const card = (row, compact = false) => {
     const content = /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
@@ -257,7 +394,7 @@ function DealerHubCalendar({
       style: s.tags
     }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
       style: [s.tag, row.actor === 'owner' && s.ownerTag]
-    }, row.is_next ? row.actor === 'owner' ? 'Owner next' : 'Team next' : 'Planned step'), row.blocked && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    }, row.needs_review ? 'Needs reconciliation' : row.is_next ? row.actor === 'owner' ? 'Owner next' : 'Team next' : 'Planned step'), row.blocked && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
       style: [s.tag, s.warning]
     }, "Dependency"), row.date_gap && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
       style: [s.tag, s.warning]
@@ -279,13 +416,13 @@ function DealerHubCalendar({
     }, content);
   };
   const cell = d => {
-    const items = matches.filter(r => r.day === d),
+    const items = calendarRows.filter(r => r.day === d),
       contents = /*#__PURE__*/_react.default.createElement(_reactNative.View, {
         style: [s.dayCell, d === currentDay && s.currentDay]
       }, /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
         accessibilityRole: "button",
         accessibilityLabel: `View ${d}`,
-        onPress: () => onDay(d)
+        onPress: () => onDay?.(d)
       }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
         style: s.dayNumber
       }, format(d, {
@@ -304,8 +441,7 @@ function DealerHubCalendar({
       },
       onDrop: e => drop(e, d),
       style: {
-        flex: '1 0 ' + (view === 'month' ? '13.8%' : view === 'day' ? '100%' : width < 900 ? '46%' : 100 / length - .5 + '%'),
-        minWidth: view === 'month' ? 100 : 150
+        minWidth: 0
       }
     }, contents) : /*#__PURE__*/_react.default.createElement(_reactNative.View, {
       key: d,
@@ -333,9 +469,9 @@ function DealerHubCalendar({
   }, "OWNERSHIP \xB7 IN MOTION"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     accessibilityRole: "header",
     style: s.title
-  }, "Lead the next season."), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+  }, "Ownership calendar"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.heroCopy
-  }, "One care plan for each boat. One clear next move across your fleet.")), /*#__PURE__*/_react.default.createElement(Button, {
+  }, "Plan the work. Coordinate the people. Keep every boat connected.")), /*#__PURE__*/_react.default.createElement(Button, {
     title: "Refresh orchestration",
     onPress: () => setVersion(v => v + 1),
     disabled: loading
@@ -351,9 +487,136 @@ function DealerHubCalendar({
   }), !!notice && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     accessibilityLiveRegion: "polite",
     style: s.notice
-  }, notice), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+  }, notice), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
+    accessibilityLabel: "Filter orchestration by boat owner Plan or work",
+    placeholder: "Find a boat, owner, Plan or seasonal care\u2026",
+    value: search,
+    onChangeText: setSearch,
+    style: s.input
+  }), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: [s.workingLayout, width < 1150 && {
+      flexDirection: 'column'
+    }]
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.calendarPane
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, [['day', 'Day'], ['workWeek', 'Work week'], ['week', 'Week'], ['month', 'Month'], ['lanes', 'Plan lanes']].map(([v, label]) => /*#__PURE__*/_react.default.createElement(Button, {
+    key: v,
+    title: label,
+    selected: view === v,
+    onPress: () => setView(v)
+  }))), view !== 'lanes' && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, /*#__PURE__*/_react.default.createElement(Button, {
+    title: "Previous period",
+    onPress: () => onDay(view === 'month' ? (0, _orchestration.shiftDay)(monthStart, -1).slice(0, 7) + '-01' : (0, _orchestration.shiftDay)(currentDay, view === 'day' ? -1 : -7))
+  }), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityRole: "header",
+    style: s.heading
+  }, format(currentDay, {
+    month: 'long',
+    year: 'numeric'
+  })), /*#__PURE__*/_react.default.createElement(Button, {
+    title: "Next period",
+    onPress: () => onDay(view === 'month' ? (0, _orchestration.shiftDay)(monthStart, 32).slice(0, 7) + '-01' : (0, _orchestration.shiftDay)(currentDay, view === 'day' ? 1 : 7))
+  }), /*#__PURE__*/_react.default.createElement(Button, {
+    title: "Today",
+    onPress: () => onDay(today())
+  })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Plan dates \xB7 drag to propose a service window, or open a card to choose dates. Moving a card never silently changes an agreed appointment."), calendarError && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityRole: "alert",
+    style: s.alert
+  }, calendarError, " \xB7 Calendar coverage is incomplete."), view !== 'month' && !calendarError && calendarFeed?.key !== feedKey && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Refreshing appointments\u2026"), /*#__PURE__*/_react.default.createElement(_reactNative.ScrollView, {
+    horizontal: true,
+    style: {
+      flexGrow: 0
+    },
+    contentContainerStyle: {
+      flexGrow: 1
+    }
+  }, _reactNative.Platform.OS === 'web' && view !== 'month' ? hourCalendar() : _reactNative.Platform.OS === 'web' ? _react.default.createElement('div', {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(' + (view === 'day' ? 1 : view === 'workWeek' ? 5 : 7) + ',minmax(0,1fr))',
+      gap: 5,
+      width: '100%',
+      minWidth: width < 740 && view !== 'day' ? 650 : 0
+    }
+  }, days.map(cell)) : /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.grid
+  }, days.map(cell)))), view === 'lanes' && data.plans.map(p => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    key: p.plan_id,
+    style: s.lane
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.heading
+  }, p.asset_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, p.plan_name, " \xB7 ", p.complete, "/", p.total, " complete")), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.laneCards
+  }, matches.filter(r => r.plan_id === p.plan_id).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    key: r.id,
+    style: {
+      width: 260,
+      gap: 5
+    }
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, (0, _orchestration.dayLabel)(r.day)), card(r)))))), view !== 'lanes' && /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.lane
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.heading
+  }, "Selected day \xB7 ", (0, _orchestration.dayLabel)(currentDay)), calendarRows.filter(r => r.day === currentDay).map(r => card(r)), !calendarRows.some(r => r.day === currentDay) && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "No matching Plan steps on this day."), (schedule?.items || []).filter(r => !calendarRows.some(x => x.action_id === r.action_id)).map(r => /*#__PURE__*/_react.default.createElement(Button, {
+    key: r.action_id,
+    title: `${r.category === 'confirmed' ? 'Confirmed appointment' : 'Action calendar'} · ${r.title}`,
+    onPress: () => onOpen(r)
+  })))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: [s.companion, width < 1150 && {
+      width: '100%'
+    }]
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, [['attention', 'Needs attention now'], ['planning', 'Planning windows'], ['upcoming', 'Future care'], ['review', 'Earlier records'], ['all', 'All open work'], ['next', 'Next moves'], ['owner', 'Owner next'], ['undated', 'Dates to agree'], ['blocked', 'Dependencies'], ['dates', 'Timing gaps']].map(([f, label]) => /*#__PURE__*/_react.default.createElement(Button, {
+    key: f,
+    title: label,
+    selected: filter === f,
+    onPress: () => setFilter(f)
+  }))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.lane
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityRole: "header",
+    style: s.heading
+  }, "Prepare for ownership \xB7 ", prepared.length), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Saved care drafts. Review the boat and agree timing before activation."), prepared.slice(0, 12).map(p => /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
+    key: p.plan_id,
+    accessibilityRole: "button",
+    accessibilityLabel: 'Review prepared Plan ' + p.plan_name + ' for ' + p.asset_name,
+    onPress: () => openPlan(p),
+    style: s.card
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.cardBoat
+  }, p.asset_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.cardTitle
+  }, p.plan_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, p.total, " steps \xB7 ", p.dated, " dated \xB7 ", p.owner_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.tag
+  }, "Prepared \xB7 awaiting activation"))), !prepared.length && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "No prepared drafts on this fleet page.")), /*#__PURE__*/_react.default.createElement(_FleetAttention.default, {
+    organizationId: org,
+    navigation: navigation
+  }), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.metrics
-  }, [[data.plans.length, 'Active Plans', 'all'], [summary.next.filter(r => r.actor === 'organization').length, 'Team next moves', 'next'], [summary.waiting.length, 'Owner next moves', 'owner'], [summary.undated.length, 'Dates to agree', 'undated']].map(([n, label, f]) => /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
+  }, [[summary.activePlans.length, 'Active care', 'attention'], [summary.planningPlans.length, 'Planning window open', 'planning'], [summary.upcomingPlans.length, 'Future care', 'upcoming'], [summary.reviewPlans.length, 'Earlier record gaps', 'review']].map(([n, label, f]) => /*#__PURE__*/_react.default.createElement(_reactNative.TouchableOpacity, {
     key: label,
     accessibilityRole: "button",
     onPress: () => setFilter(f),
@@ -409,77 +672,11 @@ function DealerHubCalendar({
   }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, null, data.gaps.length, " context reads could not be refreshed. Review may be incomplete."), data.gaps.slice(0, 3).map((g, i) => /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     key: i,
     style: s.small
-  }, g.asset_name, ": ", g.message))), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
-    accessibilityLabel: "Filter orchestration by boat owner Plan or work",
-    placeholder: "Find a boat, owner, Plan or seasonal care\u2026",
-    value: search,
-    onChangeText: setSearch,
-    style: s.input
-  }), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.toolbar
-  }, [['all', 'All open work'], ['next', 'Next moves'], ['owner', 'Owner next'], ['undated', 'Dates to agree'], ['blocked', 'Dependencies'], ['dates', 'Timing gaps']].map(([f, label]) => /*#__PURE__*/_react.default.createElement(Button, {
-    key: f,
-    title: label,
-    selected: filter === f,
-    onPress: () => setFilter(f)
-  }))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.toolbar
-  }, [['day', 'Day'], ['workWeek', 'Work week'], ['week', 'Week'], ['month', 'Month'], ['lanes', 'Plan lanes']].map(([v, label]) => /*#__PURE__*/_react.default.createElement(Button, {
-    key: v,
-    title: label,
-    selected: view === v,
-    onPress: () => setView(v)
-  }))), view !== 'lanes' && /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.toolbar
-  }, /*#__PURE__*/_react.default.createElement(Button, {
-    title: "Previous period",
-    onPress: () => onDay((0, _orchestration.shiftDay)(currentDay, view === 'month' ? -28 : view === 'day' ? -1 : -7))
-  }), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    accessibilityRole: "header",
-    style: s.heading
-  }, format(currentDay, {
-    month: 'long',
-    year: 'numeric'
-  })), /*#__PURE__*/_react.default.createElement(Button, {
-    title: "Next period",
-    onPress: () => onDay((0, _orchestration.shiftDay)(currentDay, view === 'month' ? 28 : view === 'day' ? 1 : 7))
-  }), /*#__PURE__*/_react.default.createElement(Button, {
-    title: "Today",
-    onPress: () => onDay(today())
-  })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, "Plan dates \xB7 drag to propose a service window, or open a card to choose dates. Moving a card never silently changes an agreed appointment."), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.grid
-  }, days.map(cell))), view === 'lanes' && data.plans.map(p => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    key: p.plan_id,
-    style: s.lane
-  }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.toolbar
-  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.heading
-  }, p.asset_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, p.plan_name, " \xB7 ", p.complete, "/", p.total, " complete")), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.laneCards
-  }, matches.filter(r => r.plan_id === p.plan_id).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    key: r.id,
-    style: {
-      width: 260,
-      gap: 5
-    }
-  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, (0, _orchestration.dayLabel)(r.day)), card(r)))))), view !== 'lanes' && /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.lane
-  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.heading
-  }, "Selected day \xB7 ", (0, _orchestration.dayLabel)(currentDay)), matches.filter(r => r.day === currentDay).map(r => card(r)), !matches.some(r => r.day === currentDay) && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, "No matching Plan steps on this day."), (schedule?.items || []).filter(r => !matches.some(x => x.action_id === r.action_id)).map(r => /*#__PURE__*/_react.default.createElement(Button, {
-    key: r.action_id,
-    title: `${r.category === 'confirmed' ? 'Confirmed appointment' : 'Action calendar'} · ${r.title}`,
-    onPress: () => onOpen(r)
-  }))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+  }, g.asset_name, ": ", g.message))), data.plans.slice(0, 4).map(plan => /*#__PURE__*/_react.default.createElement(_PlanSequenceNotice.default, {
+    key: plan.plan_id,
+    assessment: plan.care,
+    onOpenStep: () => openPlan(plan)
+  })), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.lane
   }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.heading
@@ -492,7 +689,7 @@ function DealerHubCalendar({
     style: {
       width: 260
     }
-  }, card(r))))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+  }, card(r))))))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.toolbar
   }, /*#__PURE__*/_react.default.createElement(Button, {
     title: "Previous boats",
@@ -533,7 +730,9 @@ function DealerHubCalendar({
     style: s.small
   }, selected.plan_name, " \xB7 ", selected.complete, "/", selected.total, " complete"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.small
-  }, [selected.kac_id, selected.hin, selected.location].filter(Boolean).join(' · ')), /*#__PURE__*/_react.default.createElement(_reactNative.Text, null, "Responsible: ", selected.responsible_party, " \xB7 ", selected.is_next ? 'Current next move' : 'Later Plan step'), selected.blocked && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+  }, [selected.kac_id, selected.hin, selected.location].filter(Boolean).join(' · ')), /*#__PURE__*/_react.default.createElement(_reactNative.Text, null, "Responsible: ", selected.responsible_party, " \xB7 ", selected.is_next ? 'Current next move' : 'Later Plan step'), selected.needs_review && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.alert
+  }, selected.review_reason, " Review the existing Action before choosing the next move."), selected.blocked && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.alert
   }, "Readiness depends on: ", selected.blocker), selected.date_gap && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.alert
@@ -644,16 +843,62 @@ function DealerHubCalendar({
   }));
 }
 const s = _reactNative.StyleSheet.create({
+  timeHead: {
+    padding: 10,
+    backgroundColor: '#edf3f6',
+    minHeight: 46
+  },
+  allDay: {
+    padding: 5,
+    gap: 5,
+    minHeight: 72,
+    borderLeftWidth: 1,
+    borderColor: '#dce6e9',
+    backgroundColor: '#f9fbfc'
+  },
+  timeLabel: {
+    padding: 7,
+    fontSize: 11,
+    color: '#526776',
+    borderTopWidth: 1,
+    borderColor: '#e1e8eb'
+  },
+  timeSlot: {
+    minHeight: 34,
+    padding: 3,
+    gap: 3
+  },
+  appointment: {
+    padding: 8,
+    backgroundColor: '#dff3e9',
+    borderRadius: 6,
+    borderLeftWidth: 3,
+    borderColor: '#26735d'
+  },
   root: {
     gap: 16
+  },
+  workingLayout: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 18
+  },
+  calendarPane: {
+    flex: 1,
+    minWidth: 0,
+    gap: 12
+  },
+  companion: {
+    width: 310,
+    gap: 14
   },
   hero: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: 18,
-    padding: 24,
-    borderRadius: 18,
+    padding: 15,
+    borderRadius: 12,
     backgroundColor: '#142e45'
   },
   eyebrow: {
@@ -663,7 +908,7 @@ const s = _reactNative.StyleSheet.create({
     letterSpacing: 2
   },
   title: {
-    fontSize: 32,
+    fontSize: 23,
     fontWeight: '800',
     color: '#fff',
     marginVertical: 7
@@ -708,15 +953,15 @@ const s = _reactNative.StyleSheet.create({
   },
   metric: {
     flex: 1,
-    minWidth: 140,
-    padding: 17,
+    minWidth: 120,
+    padding: 10,
     borderRadius: 13,
     borderWidth: 1,
     borderColor: '#dce6e9',
     backgroundColor: '#fff'
   },
   metricValue: {
-    fontSize: 29,
+    fontSize: 20,
     fontWeight: '800',
     color: '#163f52'
   },
@@ -736,7 +981,7 @@ const s = _reactNative.StyleSheet.create({
     color: '#183d51'
   },
   kai: {
-    padding: 20,
+    padding: 13,
     gap: 12,
     backgroundColor: '#eff8f4',
     borderWidth: 1,
@@ -760,7 +1005,7 @@ const s = _reactNative.StyleSheet.create({
   dayCell: {
     padding: 8,
     gap: 8,
-    minHeight: 190,
+    minHeight: 110,
     borderWidth: 1,
     borderColor: '#e0e8ec',
     borderRadius: 10,
@@ -883,4 +1128,4 @@ const s = _reactNative.StyleSheet.create({
     lineHeight: 22
   }
 });
-},3864,[11,7802,2347,407,7800]);
+},3864,[11,7802,7807,7804,2347,407,7800]);

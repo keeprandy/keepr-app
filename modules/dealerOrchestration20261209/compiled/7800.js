@@ -4,11 +4,13 @@ __d(function(g,r,i,a,module,exports,d){
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
+exports.assessPlanSequence = assessPlanSequence;
 exports.briefing = briefing;
 exports.calendarDay = calendarDay;
 exports.dayLabel = dayLabel;
 exports.projectPlans = projectPlans;
 exports.proposalFor = proposalFor;
+exports.readFleetCareRollup = readFleetCareRollup;
 exports.readOrchestration = readOrchestration;
 exports.readOrchestrationKai = readOrchestrationKai;
 exports.sendProposal = sendProposal;
@@ -48,30 +50,54 @@ async function read(rpc, name, args) {
 }
 function projectPlans(boats, contexts, org, today) {
   const rows = [],
-    plans = [];
+    plans = [],
+    prepared = [];
   for (const boat of boats) {
     const context = contexts.get(boat.id);
     if (!context) continue;
     for (const plan of context.plans) {
-      if (plan.organization_id !== org || plan.asset_id !== boat.id || plan.status !== 'active' || plan.metadata?.is_template === true || plan.metadata?.is_template === 'true' || plan.metadata?.playbook_kind === 'template' || plan.metadata?.owner_plan_deleted_at) continue;
+      if (plan.organization_id !== org || plan.asset_id !== boat.id || !['active', 'draft'].includes(plan.status) || plan.metadata?.is_template === true || plan.metadata?.is_template === 'true' || plan.metadata?.playbook_kind === 'template' || plan.metadata?.owner_plan_deleted_at) continue;
+      if (plan.status === 'draft') {
+        prepared.push({
+          plan_id: plan.id,
+          plan_name: plan.name,
+          asset_id: boat.id,
+          asset_name: boat.name,
+          owner_name: boat.owner_name || 'Owner not recorded',
+          total: (plan.steps || []).length,
+          dated: (plan.steps || []).filter(s => calendarDay(s.due_date)).length,
+          anchor: calendarDay(plan.metadata?.playbook_start_date),
+          steps: (plan.steps || []).map(s => ({
+            id: s.id,
+            title: s.title,
+            responsible_party: s.responsible_party || 'Responsibility to agree',
+            day: calendarDay(s.due_date)
+          }))
+        });
+        continue;
+      }
       const shared = context.shared?.plans?.find(p => p.id === plan.id);
       const steps = (plan.steps || []).map(step => {
         const current = shared?.steps?.find(s => s.id === step.id);
         return {
           ...step,
-          status: current?.status || step.status,
+          status: ['complete', 'completed', 'skipped'].includes(step.status) ? step.status : current?.status || step.status,
           action_day: current ? calendarDay(current.due_date) : null,
           shared: !!current
         };
       });
       const open = steps.filter(s => !terminal(s.status)).sort((a, b) => Number(a.position) - Number(b.position));
       const next = context.moves?.find(m => m.plan_id === plan.id && m.first_shared);
+      const sequence = assessPlanSequence(steps, today, plan);
       const progress = {
         plan_id: plan.id,
         plan_name: plan.name,
         asset_id: boat.id,
         asset_name: boat.name,
         owner_name: boat.owner_name,
+        care: sequence,
+        needs_review: sequence.needsReview,
+        review_reasons: sequence.reviews,
         complete: steps.filter(s => ['complete', 'completed'].includes(s.status)).length,
         total: steps.length
       };
@@ -89,11 +115,14 @@ function projectPlans(boats, contexts, org, today) {
           title: step.title,
           position: step.position,
           day: due,
+          time: step.due_time || step.metadata?.due_time || null,
           action_day: step.action_day,
           status: step.status,
           responsible_party: step.responsible_party || 'Responsibility to agree',
           actor: next?.action_id === step.action_id ? next.actor : owner ? 'owner' : 'organization',
-          is_next: next ? next.action_id === step.action_id : step.id === open[0]?.id,
+          is_next: sequence.next?.id === step.id,
+          needs_review: sequence.reviews.some(r => r.id === step.id),
+          review_reason: sequence.reviews.find(r => r.id === step.id)?.reason || null,
           blocked,
           blocker: blocked ? dependency?.title || 'Dependency unavailable' : null,
           overdue: !!due && due < today,
@@ -110,7 +139,8 @@ function projectPlans(boats, contexts, org, today) {
   }
   return {
     rows,
-    plans
+    plans,
+    prepared
   };
 }
 async function readOrchestration(rpc, org, {
@@ -205,15 +235,25 @@ async function readOrchestration(rpc, org, {
 }
 function briefing(snapshot, today) {
   const rows = snapshot.rows,
-    next = rows.filter(r => r.is_next),
+    next = rows.filter(r => r.is_next && r.care?.bucket !== 'upcoming'),
     waiting = next.filter(r => r.actor === 'owner'),
     blocked = rows.filter(r => r.blocked),
     dates = rows.filter(r => r.date_gap);
-  const lines = [`${snapshot.plans.length} active Plans across ${snapshot.boats.length} reviewed boats.`, `${next.filter(r => r.actor === 'organization').length} Plans have a team next move; ${waiting.length} have an owner next move.`, `${rows.filter(r => !r.day).length} open steps need a date; ${blocked.length} have an unfinished dependency.`];
+  const reviewPlans = snapshot.plans.filter(p => p.needs_review);
+  const lines = [`${(snapshot.prepared || []).length} prepared draft Plans awaiting review or activation.`, `${snapshot.plans.length} active Plans across ${snapshot.boats.length} reviewed boats.`, `${next.filter(r => r.actor === 'organization').length} Plans have a team next move; ${waiting.length} have an owner next move.`, `${rows.filter(r => !r.day).length} open steps need a date; ${blocked.length} have an unfinished dependency.`];
+  if (reviewPlans.length) lines.push(`${reviewPlans.length} Plans have earlier record gaps; these do not replace the next seasonal commitment.`);
+  for (const plan of snapshot.plans.slice(0, 8)) {
+    const c = plan.care;
+    if (c) lines.push(`${plan.asset_name} · ${c.phase} · ${c.nextLabel}: ${c.next?.title || 'Not recorded'} · ${dayLabel(c.nextDay)}${c.planningDay ? ' · ' + c.planningSource + ': ' + dayLabel(c.planningDay) : ''} · ${c.actionNow}.`);
+  }
   if (dates.length) lines.push(`${dates.length} Plan dates differ from the linked Action calendar. Review these before promising timing.`);
   if (snapshot.gaps.length) lines.push(`${snapshot.gaps.length} context reads need a retry. This review is incomplete.`);
   if (snapshot.has_more) lines.push('This is the current fleet page. Review the next boats for the rest of the portfolio.');
   return {
+    reviewPlans,
+    upcomingPlans: snapshot.plans.filter(p => p.care?.bucket === 'upcoming'),
+    planningPlans: snapshot.plans.filter(p => p.care?.bucket === 'planning'),
+    activePlans: snapshot.plans.filter(p => p.care?.bucket === 'active'),
     text: lines.join('\n'),
     next,
     waiting,
@@ -250,6 +290,7 @@ async function readOrchestrationKai(rpc, org, asset, intent) {
   const snapshot = await readOrchestration(rpc, org, {
     asset
   });
+  const fleet = asset ? null : await readFleetCareRollup(rpc, org);
   const scope = {
     organizationId: org,
     workspaceId: 'org:' + org,
@@ -262,12 +303,35 @@ async function readOrchestrationKai(rpc, org, asset, intent) {
     fleetOpsView: view,
     ...extra
   });
-  const lines = ['KAI · Dealer orchestration', briefing(snapshot).text],
+  const lines = ['KAI · Dealer orchestration', ...(fleet ? [`Entire authorized fleet: ${fleet.connected_boats} boats · ${fleet.counts.active} active care · ${fleet.counts.planning} planning windows open · ${fleet.counts.upcoming} future care · ${fleet.counts.review} timing to agree · ${fleet.boats_without_active_plan} without an active Plan.`] : []), briefing(snapshot).text],
     links = [{
       label: 'Open Dealer orchestration',
       href: link('schedule')
     }];
-  let rows = intent.kind === 'schedule' ? snapshot.rows.filter(r => intent.days.includes(r.day)) : snapshot.rows.filter(r => r.is_next || r.date_gap);
+  if (fleet) for (const item of fleet.items.slice(0, 8)) {
+    lines.push(`${item.asset_name} · ${item.plan_name} · ${item.bucket} · Planned ${dayLabel(item.planned_date)} · Coordinate ${dayLabel(item.planning_date)}`);
+    links.push({
+      label: 'Review ' + item.asset_name,
+      href: '/workspace/playbooks?' + new URLSearchParams({
+        ...scope,
+        assetId: item.asset_id,
+        playbookId: item.plan_id
+      })
+    });
+  }
+  for (const plan of (snapshot.prepared || []).slice(0, 8)) {
+    lines.push(`Prepared draft · ${plan.asset_name} · ${plan.plan_name} · ${plan.total} steps · ${plan.dated} dated · ${plan.owner_name}. Not activated; no appointments created.`);
+    for (const step of plan.steps.slice(0, 8)) lines.push(`Proposed: ${step.title} · ${step.responsible_party} · ${dayLabel(step.day)}`);
+    links.push({
+      label: 'Review draft: ' + plan.plan_name,
+      href: '/workspace/playbooks?' + new URLSearchParams({
+        ...scope,
+        assetId: plan.asset_id,
+        playbookId: plan.plan_id
+      })
+    });
+  }
+  let rows = intent.kind === 'schedule' ? snapshot.rows.filter(r => intent.days.includes(r.day)) : snapshot.rows.filter(r => r.is_next || r.date_gap || r.needs_review);
   if (intent.kind === 'schedule') {
     const schedules = await Promise.all(intent.days.map(p_day => read(rpc, 'fleet_ops_plan_schedule', {
       p_org: org,
@@ -285,7 +349,7 @@ async function readOrchestrationKai(rpc, org, asset, intent) {
     });
   }
   for (const row of rows.slice(0, 8)) {
-    lines.push(`${row.asset_name} · ${row.title} · ${dayLabel(row.day)} · ${row.actor === 'owner' ? 'Owner next' : 'Team next'}${row.blocked ? ' · Depends on ' + row.blocker : ''}${row.date_gap ? ' · Plan and Action dates differ' : ''}`);
+    lines.push(`${row.asset_name} · ${row.title} · ${dayLabel(row.day)} · ${row.needs_review ? 'Earlier record gap' : row.is_next ? row.actor === 'owner' ? 'Owner next' : 'Team next' : 'Upcoming planned work'}${row.blocked ? ' · Depends on ' + row.blocker : ''}${row.date_gap ? ' · Plan and Action dates differ' : ''}`);
     links.push({
       label: 'Open Plan: ' + row.plan_name,
       href: '/workspace/playbooks?' + new URLSearchParams({
@@ -298,8 +362,101 @@ async function readOrchestrationKai(rpc, org, asset, intent) {
   if (!rows.length) lines.push('No matching Plan steps in the reviewed fleet page. This is not proof that the entire fleet has no work.');
   return {
     text: lines.join('\n'),
-    links,
+    links: links.map(link => ({
+      ...link,
+      path: link.href
+    })),
     followUps: []
   };
+}
+// One clock-aware care model. Historical record gaps do not become today's work.
+function assessPlanSequence(steps, asOf = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Detroit'
+}).format(new Date()), plan = {}) {
+  const state = s => s.action?.status === 'completed' ? 'complete' : s.progress === 'complete' ? 'complete' : s.metadata?.action_status === 'completed' ? 'complete' : s.progress || s.status || s.action?.status;
+  const complete = s => ['complete', 'completed'].includes(state(s));
+  const done = s => complete(s) || state(s) === 'skipped';
+  const completed = steps.filter(complete),
+    pending = steps.filter(s => !terminal(state(s))).sort((a, b) => Number(a.position) - Number(b.position));
+  const date = s => calendarDay(s?.plan_due_date || s?.due_date || s?.action?.extra_metadata?.playbook_scheduled_date);
+  const lastPosition = Math.max(0, ...completed.map(s => Number(s.position) || 0));
+  const historical = pending.filter(s => date(s) && date(s) < asOf && Number(s.position) < lastPosition && /call|contact|schedule|pickup|takes? boat|transport|deposit|delivery|handoff|stewardship/i.test(s.title || ''));
+  const current = pending.filter(s => !historical.some(h => h.id === s.id));
+  const urgent = current.filter(s => state(s) === 'in_progress' || s.action?.status === 'in_progress' || date(s) && date(s) <= asOf);
+  const upcoming = current.filter(s => date(s) && date(s) > asOf).sort((a, b) => date(a).localeCompare(date(b)) || Number(a.position) - Number(b.position));
+  const next = urgent[0] || upcoming[0] || current[0] || null;
+  const dependency = next?.depends_on_step_id ? steps.find(s => s.id === next.depends_on_step_id) : null;
+  const blocked = !!next?.depends_on_step_id && (!dependency || !done(dependency));
+  const reviews = historical.map(s => ({
+    id: s.id,
+    title: s.title,
+    day: date(s),
+    reason: 'An earlier dated step remains open after later progress. Review its record separately from the current care cycle.'
+  }));
+  const cfg = plan.metadata?.orchestration || {};
+  const leadMonths = Number.isInteger(cfg.planning_lead_months) && cfg.planning_lead_months >= 0 && cfg.planning_lead_months <= 12 ? cfg.planning_lead_months : 2;
+  const nextDay = date(next),
+    future = !!nextDay && nextDay > asOf;
+  let planningDay = null;
+  if (future) {
+    const d = new Date(nextDay + 'T12:00:00Z'),
+      original = d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth() - leadMonths);
+    d.setUTCDate(Math.min(original, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+    planningDay = d.toISOString().slice(0, 10);
+  }
+  const explicitActive = cfg.state === 'active_work';
+  const planningOpen = !!planningDay && planningDay <= asOf;
+  const phaseMilestone = completed.filter(s => /stor(age|ed)|winteriz|transfer of stewardship|boat exchange|handoff/i.test(s.title || '')).sort((a, b) => Number(b.position) - Number(a.position))[0];
+  const storagePhase = cfg.state === 'in_storage' || !!phaseMilestone && /storage|winter/i.test(plan.name || '');
+  const stateReported = cfg.state === 'in_storage' && !!cfg.reported_at;
+  const phase = storagePhase ? stateReported ? 'In storage' : 'Winter storage care' : explicitActive ? 'Active work' : urgent.length ? 'Care needs attention' : future ? 'Future care planned' : 'Care timing to agree';
+  const bucket = explicitActive || urgent.length ? 'active' : planningOpen ? 'planning' : future ? 'upcoming' : 'review';
+  return {
+    asOf,
+    phase,
+    phaseBasis: stateReported ? 'Recorded care status · ' + dayLabel(cfg.reported_at) : phaseMilestone ? 'Recorded milestone: ' + phaseMilestone.title : null,
+    reported: stateReported,
+    next,
+    nextDay,
+    nextLabel: future ? 'Next planned care' : 'Current coordination',
+    upcoming,
+    blocked,
+    reviews,
+    needsReview: reviews.length > 0,
+    historicalIds: historical.map(s => s.id),
+    bucket,
+    planningDay,
+    planningOpen,
+    leadMonths,
+    planningSource: Number.isInteger(cfg.planning_lead_months) ? 'Plan setting' : 'Suggested lead time',
+    ownerPrompt: planningDay ? `Agree a target ready date with the service advisor around ${dayLabel(planningDay)}.` : 'Agree the next care window with the service advisor.',
+    actionNow: bucket === 'active' ? 'Coordinate active work' : bucket === 'planning' ? 'Agree the target ready date' : future ? 'No coordination due yet' : 'Agree care timing'
+  };
+}
+async function readFleetCareRollup(rpc, org, {
+  filter = 'attention',
+  after = null,
+  asOf = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Detroit'
+  }).format(new Date())
+} = {}) {
+  const {
+    data,
+    error
+  } = await rpc('fleet_care_outlook', {
+    p_org: org,
+    p_day: asOf,
+    p_filter: filter,
+    p_after: after,
+    p_limit: 24
+  });
+  if (error) {
+    if (error.code === 'PGRST202' || error.code === '42883') return null;
+    throw Error(error.message || 'Fleet outlook could not be refreshed.');
+  }
+  if (!data || data.organization_id !== org || data.scope !== 'entire_authorized_fleet' || !Array.isArray(data.items)) throw Error('Fleet outlook response is incomplete.');
+  return data;
 }
 },7800,[]);
