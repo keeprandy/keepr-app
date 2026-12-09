@@ -89,7 +89,7 @@ function DealerHubCalendar({
     [coordNote, setCoordNote] = (0, _react.useState)('');
   const lock = (0, _react.useRef)(false),
     request = (0, _react.useRef)(0),
-    scope = JSON.stringify([org, assetId, pages.at(-1)]),
+    scope = JSON.stringify(search.trim() ? [org, assetId, pages.at(-1), search.trim()] : [org, assetId, pages.at(-1)]),
     cursor = pages.at(-1);
   (0, _react.useEffect)(() => {
     request.current++;
@@ -97,14 +97,15 @@ function DealerHubCalendar({
     setSelected(null);
     setSnapshot(null);
     setKaiContext(null);
-  }, [org, assetId]);
+  }, [org, assetId, search.trim()]);
   (0, _react.useEffect)(() => {
     let active = true;
     setLoading(true);
     setError('');
-    (0, _orchestration.readOrchestration)((n, a) => _supabaseClient.supabase.rpc(n, a), org, {
+    const timer = setTimeout(() => (0, _orchestration.readOrchestration)((n, a) => _supabaseClient.supabase.rpc(n, a), org, {
       asset: assetId,
-      cursor
+      cursor,
+      search: search.trim()
     }).then(value => {
       if (active) setSnapshot({
         scope,
@@ -114,17 +115,18 @@ function DealerHubCalendar({
       if (active) setError(e.message);
     }).finally(() => {
       if (active) setLoading(false);
-    });
+    }), search.trim() ? 250 : 0);
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, [scope, version, refreshToken]);
   const data = snapshot?.scope === scope ? snapshot.value : empty,
     summary = (0, _orchestration.briefing)(data, today());
   const term = search.trim().toLowerCase(),
-    matches = data.rows.filter(r => (!term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.responsible_party, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term))) && (filter === 'all' || filter === 'attention' && r.care?.bucket !== 'upcoming' && r.is_next || filter === 'upcoming' && r.care?.bucket === 'upcoming' || filter === 'planning' && r.care?.bucket === 'planning' || filter === 'next' && r.is_next || filter === 'owner' && r.is_next && r.actor === 'owner' || filter === 'undated' && !r.day || filter === 'blocked' && r.blocked || filter === 'dates' && r.date_gap || filter === 'review' && r.needs_review));
+    matches = data.rows.filter(r => (!term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.responsible_party, r.kac_id, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term))) && (filter === 'all' || filter === 'attention' && r.care?.bucket !== 'upcoming' && r.is_next || filter === 'upcoming' && r.care?.bucket === 'upcoming' || filter === 'planning' && r.care?.bucket === 'planning' || filter === 'next' && r.is_next || filter === 'owner' && r.is_next && r.actor === 'owner' || filter === 'undated' && !r.day || filter === 'blocked' && r.blocked || filter === 'dates' && r.date_gap || filter === 'review' && r.needs_review));
   const appointments = new Map((schedule?.items || []).filter(r => r.category === 'confirmed').map(r => [r.action_id, r]));
-  const calendarRows = data.rows.filter(r => !term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term)));
+  const calendarRows = data.rows.filter(r => !term || [r.title, r.asset_name, r.owner_name, r.plan_name, r.kac_id, r.hin, r.location].some(v => String(v || '').toLowerCase().includes(term)));
   const currentDay = (0, _orchestration.calendarDay)(day) || today(),
     dow = new Date(currentDay + 'T12:00:00Z').getUTCDay(),
     weekStart = (0, _orchestration.shiftDay)(currentDay, -((dow + 6) % 7)),
@@ -359,7 +361,12 @@ function DealerHubCalendar({
       });
       if (r.error) throw r.error;
       setNotice('Team responsibility saved.');
-      setSelected(null);
+      const fresh = await _supabaseClient.supabase.rpc('fleet_ops_detail', {
+        p_org: org,
+        p_kind: 'action',
+        p_target: selected.action_id
+      });
+      if (!fresh.error && fresh.data?.item) setCoord(fresh.data.item);
       setVersion(v => v + 1);
     } catch (e) {
       setReviewError(e.message);
@@ -509,10 +516,13 @@ function DealerHubCalendar({
     accessibilityLiveRegion: "polite",
     style: s.notice
   }, notice), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
-    accessibilityLabel: "Filter orchestration by boat owner Plan or work",
-    placeholder: "Find a boat, owner, Plan or seasonal care\u2026",
+    accessibilityLabel: "Find a boat",
+    placeholder: "Find a boat by name, owner, HIN or KeeprCode\u2026",
     value: search,
-    onChangeText: setSearch,
+    onChangeText: value => {
+      setSearch(value);
+      setFilter(value.trim() ? 'all' : 'attention');
+    },
     style: s.input
   }), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: [s.workingLayout, width < 1150 && {
@@ -544,6 +554,21 @@ function DealerHubCalendar({
   }), /*#__PURE__*/_react.default.createElement(Button, {
     title: "Today",
     onPress: () => onDay(today())
+  }), _reactNative.Platform.OS === 'web' && _react.default.createElement('input', {
+    type: 'date',
+    value: currentDay,
+    'aria-label': 'Go to calendar date',
+    onChange: e => {
+      const d = (0, _orchestration.calendarDay)(e.target.value);
+      if (d) onDay(d);
+    },
+    style: {
+      padding: 10,
+      border: '1px solid #cbd9df',
+      borderRadius: 8,
+      color: '#24546a',
+      background: 'white'
+    }
   })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.small
   }, "Plan dates \xB7 drag to propose a service window, or open a card to choose dates. Moving a card never silently changes an agreed appointment."), calendarError && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
@@ -559,7 +584,12 @@ function DealerHubCalendar({
     contentContainerStyle: {
       flexGrow: 1
     }
-  }, _reactNative.Platform.OS === 'web' && view !== 'month' ? hourCalendar() : _reactNative.Platform.OS === 'web' ? _react.default.createElement('div', {
+  }, _reactNative.Platform.OS === 'web' && view !== 'month' ? /*#__PURE__*/_react.default.createElement(_reactNative.ScrollView, {
+    nestedScrollEnabled: true,
+    style: {
+      maxHeight: 560
+    }
+  }, hourCalendar()) : _reactNative.Platform.OS === 'web' ? _react.default.createElement('div', {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(' + (view === 'day' ? 1 : view === 'workWeek' ? 5 : 7) + ',minmax(0,1fr))',
@@ -602,7 +632,66 @@ function DealerHubCalendar({
     style: [s.companion, width < 1150 && {
       width: '100%'
     }]
+  }, !!term && /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.lane
   }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityRole: "header",
+    style: s.heading
+  }, "Matching boats"), /*#__PURE__*/_react.default.createElement(Button, {
+    title: "Clear boat search",
+    onPress: () => {
+      setSearch('');
+      setFilter('attention');
+    }
+  })), loading ? /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityLiveRegion: "polite",
+    style: s.small
+  }, "Searching Wilson\u2019s connected boats\u2026") : error ? /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Boat search could not be completed. Retry above.") : /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityLiveRegion: "polite",
+    style: s.small
+  }, data.fleet_total ?? 0, " matching boats \xB7 ", data.boats.length, " shown", data.has_more ? ' · use Next boats for more' : ''), data.boats.map(boat => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    key: boat.id,
+    style: s.card
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.heading
+  }, boat.name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, boat.owner_name || 'Owner not recorded', " \xB7 ", [boat.kac_id, boat.serial_number].filter(Boolean).join(' · ')), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, /*#__PURE__*/_react.default.createElement(Button, {
+    title: 'Open boat ' + boat.name,
+    onPress: () => navigation?.navigate('KeeprSpaceModule', {
+      screen: 'KeeprSpaceBoat',
+      params: {
+        ...scopeParams,
+        assetId: boat.id,
+        kac: boat.kac_id,
+        stewardshipId: boat.stewardship_id || null,
+        parentRoute: 'KeeprSpaceFleet'
+      }
+    })
+  }), /*#__PURE__*/_react.default.createElement(Button, {
+    title: 'View calendar for ' + boat.name,
+    onPress: () => navigation?.navigate('KeeprSpaceModule', {
+      screen: 'KeeprSpaceFleet',
+      params: {
+        ...scopeParams,
+        assetId: boat.id,
+        fleetOpsView: 'schedule',
+        scheduleDay: currentDay
+      }
+    })
+  })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Actions for this boat"), data.rows.filter(r => r.asset_id === boat.id).slice(0, 8).map(r => card(r, true)), !data.rows.some(r => r.asset_id === boat.id) && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "No active Plan Actions recorded. Open the boat to prepare care."))), !data.boats.length && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "No matching boats. Try the boat name, owner, HIN or KeeprCode."))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.lane
   }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     accessibilityRole: "header",
@@ -708,8 +797,8 @@ function DealerHubCalendar({
     selected: kaiMode === 'spring',
     onPress: () => {
       setKaiMode('spring');
-      setSearch('spring');
-      setFilter('all');
+      setSearch('');
+      setFilter('upcoming');
     }
   })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.small
@@ -753,13 +842,16 @@ function DealerHubCalendar({
   }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     accessibilityRole: "header",
     style: s.heading
-  }, "Coordinate the next move"), /*#__PURE__*/_react.default.createElement(Button, {
+  }, "Schedule Action"), /*#__PURE__*/_react.default.createElement(Button, {
     title: "Close coordination",
     onPress: close,
     disabled: saving
   })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.titleDark
-  }, selected.title), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+  }, selected.title), !!notice && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityLiveRegion: "polite",
+    style: s.notice
+  }, notice), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.body
   }, selected.asset_name, " \xB7 ", selected.owner_name), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.small
@@ -797,42 +889,7 @@ function DealerHubCalendar({
         assetName: row.asset_name
       });
     }
-  }), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.heading
-  }, "Propose a service window"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, "The owner reviews the proposal on this Action. Confirmation remains a separate step."), approval?.appointment && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.alert
-  }, "Existing appointment: ", approval.appointment.date, " \xB7 ", approval.appointment.time, ". A new proposal requires renewed owner approval."), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
-    accessibilityLabel: "Proposed window start YYYY-MM-DD",
-    placeholder: "Window start \xB7 YYYY-MM-DD",
-    value: start,
-    onChangeText: setStart,
-    style: s.input
-  }), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
-    accessibilityLabel: "Proposed window end YYYY-MM-DD",
-    placeholder: "Window end \xB7 YYYY-MM-DD",
-    value: end,
-    onChangeText: setEnd,
-    style: s.input
-  }), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
-    accessibilityLabel: "Proposal readiness and access notes",
-    placeholder: "Readiness, pickup, access, or questions for the owner",
-    value: notes,
-    onChangeText: setNotes,
-    multiline: true,
-    maxLength: 2000,
-    style: s.input
-  }), !!draft && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.draft
-  }, draft), /*#__PURE__*/_react.default.createElement(Button, {
-    title: saving ? 'Saving…' : 'Send proposal for owner review',
-    primary: true,
-    disabled: saving || !draft || approval?.can_propose !== true,
-    onPress: send
-  }), approval?.can_propose !== true && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, !selected.action_id ? 'This Plan step has no linked Action. Open its Plan to activate work.' : 'Proposals require the existing Action permission. Open the Action to review available controls.'), coord?.can_manage && /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+  }), coord?.can_manage && /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.lane
   }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     style: s.heading
@@ -867,7 +924,42 @@ function DealerHubCalendar({
     title: "Save team coordination",
     disabled: saving,
     onPress: saveCoord
-  })), !!reviewError && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+  })), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.heading
+  }, "Propose a service window"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "The owner reviews the proposal on this Action. Confirmation remains a separate step."), approval?.appointment && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.alert
+  }, "Existing appointment: ", approval.appointment.date, " \xB7 ", approval.appointment.time, ". A new proposal requires renewed owner approval."), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
+    accessibilityLabel: "Proposed window start YYYY-MM-DD",
+    placeholder: "Window start \xB7 YYYY-MM-DD",
+    value: start,
+    onChangeText: setStart,
+    style: s.input
+  }), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
+    accessibilityLabel: "Proposed window end YYYY-MM-DD",
+    placeholder: "Window end \xB7 YYYY-MM-DD",
+    value: end,
+    onChangeText: setEnd,
+    style: s.input
+  }), /*#__PURE__*/_react.default.createElement(_reactNative.TextInput, {
+    accessibilityLabel: "Proposal readiness and access notes",
+    placeholder: "Readiness, pickup, access, or questions for the owner",
+    value: notes,
+    onChangeText: setNotes,
+    multiline: true,
+    maxLength: 2000,
+    style: s.input
+  }), !!draft && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.draft
+  }, draft), /*#__PURE__*/_react.default.createElement(Button, {
+    title: saving ? 'Saving…' : 'Send proposal for owner review',
+    primary: true,
+    disabled: saving || !draft || approval?.can_propose !== true,
+    onPress: send
+  }), approval?.can_propose !== true && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, !selected.action_id ? 'This Plan step has no linked Action. Open its Plan to activate work.' : 'Proposals require the existing Action permission. Open the Action to review available controls.'), !!reviewError && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
     accessibilityRole: "alert",
     style: s.error
   }, reviewError)))))), /*#__PURE__*/_react.default.createElement(_AssetKaiConversation.default, {

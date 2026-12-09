@@ -32,9 +32,9 @@ export function projectPlans(boats,contexts,org,today){
  }
  return {rows,plans,prepared};
 }
-export async function readOrchestration(rpc,org,{asset=null,cursor=null,today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())}={}){
+export async function readOrchestration(rpc,org,{asset=null,cursor=null,search='',today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())}={}){
  if(!org)throw Error('Choose an organization workspace.');
- const fleet=await read(rpc,'fleet_ops_read',{p_org:org,p_view:'fleet',p_filter:asset?{asset_id:asset}:{},p_cursor:cursor,p_limit:12});
+ const fleet=await read(rpc,'fleet_ops_read',{p_org:org,p_view:'fleet',p_filter:{...(asset?{asset_id:asset}:{}),...(search.trim()?{search:search.trim().slice(0,120)}:{})},p_cursor:cursor,p_limit:12});
  if(!Array.isArray(fleet.items))throw Error('The fleet response is incomplete.');
  const contexts=new Map(),gaps=[];
  // Bounded workers. Never fetch all 7,000 boats into a browser.

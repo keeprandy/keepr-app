@@ -41,3 +41,7 @@ Validation: 39 checks pass across domain, compiled rendering, Plan/owner project
 ## Drag affordance correction
 
 Authenticated browser inspection found the only draggable source at y=2812, below the calendar and long summaries. Work to place now leads the companion column, with Now/Future care/All work filters and a bounded scrolling tray. Explicit native drag handles sit outside React Native touch responders and support Enter/Space to open the same review. The five-day grid fits the inspected desktop width. Forty automated checks pass; actual native drag acceptance remains pending the updated private preview.
+
+## Fleet search and Action scheduling
+
+Find a boat now uses fleet_ops_read's authorized server search (name, owner, HIN, KeeprCode), resets paging and hidden attention filtering, rejects stale search responses, and presents matching boats with direct workspace/calendar links. Boats without active Plans still appear. The matching boat's existing Actions are draggable scheduling units. An explicit date picker changes the calendar period, and the hourly grid scrolls independently. One Schedule Action dialog keeps Plan provenance, team assignment and owner-review proposal together; saving staff assignment leaves this dialog open. No arbitrary boat-only appointment or new customer record is created. Forty-three checks pass; live owner-name search and native scheduling interaction remain to be verified on this exact revision.

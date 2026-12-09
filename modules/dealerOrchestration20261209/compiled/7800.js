@@ -146,6 +146,7 @@ function projectPlans(boats, contexts, org, today) {
 async function readOrchestration(rpc, org, {
   asset = null,
   cursor = null,
+  search = '',
   today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Detroit'
   }).format(new Date())
@@ -154,9 +155,14 @@ async function readOrchestration(rpc, org, {
   const fleet = await read(rpc, 'fleet_ops_read', {
     p_org: org,
     p_view: 'fleet',
-    p_filter: asset ? {
-      asset_id: asset
-    } : {},
+    p_filter: {
+      ...(asset ? {
+        asset_id: asset
+      } : {}),
+      ...(search.trim() ? {
+        search: search.trim().slice(0, 120)
+      } : {})
+    },
     p_cursor: cursor,
     p_limit: 12
   });

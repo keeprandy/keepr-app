@@ -2,8 +2,8 @@
   "baseDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
   "baseSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
   "baseBundle": "index-171c2aa8117250d113f53c40a75fd783.js",
-  "bundle": "index-e91ea21936a25ecae90a1403d9f84201.js",
-  "bundleSha256": "e91ea21936a25ecae90a1403d9f84201f933da3ff1e7157afa78bbed622d0247",
+  "bundle": "index-5c5372b5c9a7a10ac95055c06f5ab253.js",
+  "bundleSha256": "5c5372b5c9a7a10ac95055c06f5ab253ee541a6207d2e365b71be3aba5dc6791",
   "changedModules": [
     604,
     3864,
