@@ -4,7 +4,7 @@
   "checksPassed": 40,
   "productionPublished": false,
   "databaseChanged": false,
-  "acceptance": "Previous preview authenticated: preparation and seasonal outlook verified; drag source found below fold. Updated drag UI pending browser verification.",
+  "acceptance": "Previous preview authenticated: preparation and April/February care outlook verified. Explicit handles now deployed; native browser drag awaits sign-in on stable preview address.",
   "previousPreview": "https://keepr-is6ojol7r-see-you-then.vercel.app",
   "limits": [
     "full-fleet RPC not installed",
@@ -17,11 +17,13 @@
   "githubCheckpoint": "saved and exact file hashes verified",
   "hostedPreview": "READY",
   "localBundleSha256": "e91ea21936a25ecae90a1403d9f84201f933da3ff1e7157afa78bbed622d0247",
-  "sourceCommit": "ca90a9d0553dc9699c559f2897d91ed27b7edb78",
-  "deployment": "dpl_92xi2EagZA2eyUsaqV9xReWjmy62",
-  "url": "https://keepr-is6ojol7r-see-you-then.vercel.app",
-  "ready": false,
-  "hostedReceiptMatchesLocal": false,
-  "freshRestoreMatches": false,
-  "remoteInputsReadBack": 52
+  "sourceCommit": "6b619722c36f8843005a55d0ad9ec01a7b1d7f0c",
+  "deployment": "dpl_DanuMV88iJr57HnFxHHXRiNZvbKH",
+  "url": "https://keepr-dealer-preview.vercel.app",
+  "ready": true,
+  "hostedReceiptMatchesLocal": true,
+  "freshRestoreMatches": true,
+  "remoteInputsReadBack": 52,
+  "deploymentUrl": "https://keepr-csdipfbkh-see-you-then.vercel.app",
+  "remoteChangedInputsReadBack": 7
 }
