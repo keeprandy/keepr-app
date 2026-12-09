@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "sourceCommit": "2c0670ddbfe6634dfdb850d60a34ff7f115d2ef6",
+  "deployment": "dpl_8n7VWZfQbtM8QQ5CarRNtwhDstjg",
+  "url": "https://keepr-dx7xz7m55-see-you-then.vercel.app",
+  "ready": true,
+  "hostedReceiptMatchesLocal": true,
+  "domainChecks": 13,
+  "compiledComponentChecks": 4,
+  "productionPublished": false,
+  "databaseChanged": false,
+  "customerWritesPerformed": false,
+  "authenticatedAcceptance": "pending candidate sign-in",
+  "remaining": ["authenticated real fleet read", "browser drag/drop and keyboard", "controlled proposal/save and owner decision", "team assignment save/reload", "mobile", "real second-account denial", "fleet-wide indexed rollup and scale"]
+}
