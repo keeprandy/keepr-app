@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
-  "phase": "advisor calendar candidate",
-  "checksPassed": 39,
+  "phase": "visible drag handle correction",
+  "checksPassed": 40,
   "productionPublished": false,
   "databaseChanged": false,
-  "acceptance": "Candidate opened in Codex browser; sign-in required before authenticated workflow acceptance",
-  "previousPreview": "https://keepr-dx7xz7m55-see-you-then.vercel.app",
+  "acceptance": "Previous preview authenticated: preparation and seasonal outlook verified; drag source found below fold. Updated drag UI pending browser verification.",
+  "previousPreview": "https://keepr-is6ojol7r-see-you-then.vercel.app",
   "limits": [
     "full-fleet RPC not installed",
     "cohort batch application and annual cycle generation unfinished",
@@ -16,12 +16,12 @@
   ],
   "githubCheckpoint": "saved and exact file hashes verified",
   "hostedPreview": "READY",
-  "localBundleSha256": "5e37aa9f15598db259e33be22457950ad3eff673c74de394b37dfc1f8abde9e8",
+  "localBundleSha256": "e91ea21936a25ecae90a1403d9f84201f933da3ff1e7157afa78bbed622d0247",
   "sourceCommit": "ca90a9d0553dc9699c559f2897d91ed27b7edb78",
   "deployment": "dpl_92xi2EagZA2eyUsaqV9xReWjmy62",
   "url": "https://keepr-is6ojol7r-see-you-then.vercel.app",
-  "ready": true,
-  "hostedReceiptMatchesLocal": true,
-  "freshRestoreMatches": true,
+  "ready": false,
+  "hostedReceiptMatchesLocal": false,
+  "freshRestoreMatches": false,
   "remoteInputsReadBack": 52
 }

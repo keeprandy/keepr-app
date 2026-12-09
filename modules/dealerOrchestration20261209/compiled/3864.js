@@ -200,9 +200,9 @@ function DealerHubCalendar({
   const hourCalendar = () => _react.default.createElement('div', {
     style: {
       display: 'grid',
-      gridTemplateColumns: '64px repeat(' + days.length + ',minmax(145px,1fr))',
+      gridTemplateColumns: '54px repeat(' + days.length + ',minmax(110px,1fr))',
       width: '100%',
-      minWidth: days.length * 145 + 64,
+      minWidth: days.length * 110 + 54,
       border: '1px solid #dce6e9',
       borderRadius: 10,
       overflow: 'hidden'
@@ -403,15 +403,36 @@ function DealerHubCalendar({
     }, "Confirmed appointment")));
     return _reactNative.Platform.OS === 'web' ? _react.default.createElement('div', {
       key: row.id,
-      draggable: !!row.action_id,
+      style: {
+        minWidth: 0
+      }
+    }, row.action_id ? _react.default.createElement('div', {
+      draggable: true,
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': 'Drag ' + row.title + ' for ' + row.asset_name + ' to calendar, or press Enter to choose dates',
       onDragStart: e => {
         e.dataTransfer.setData('text/keepr-step', row.id);
         e.dataTransfer.effectAllowed = 'move';
       },
+      onKeyDown: e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          review(row);
+        }
+      },
+      onClick: () => review(row),
       style: {
-        minWidth: 0
+        cursor: 'grab',
+        userSelect: 'none',
+        padding: '8px 10px',
+        background: '#e4eff3',
+        color: '#24546a',
+        fontSize: 12,
+        fontWeight: 700,
+        borderRadius: '8px 8px 0 0'
       }
-    }, content) : /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    }, '⠿ Drag to calendar') : null, content) : /*#__PURE__*/_react.default.createElement(_reactNative.View, {
       key: row.id
     }, content);
   };
@@ -582,6 +603,33 @@ function DealerHubCalendar({
       width: '100%'
     }]
   }, /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.lane
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    accessibilityRole: "header",
+    style: s.heading
+  }, "Work to place"), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "Grab the handle and drop onto a day or time. Review the proposed window before sending."), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    style: s.toolbar
+  }, [['attention', 'Now'], ['upcoming', 'Future care'], ['all', 'All work']].map(([key, label]) => /*#__PURE__*/_react.default.createElement(Button, {
+    key: key,
+    title: label,
+    selected: filter === key,
+    onPress: () => setFilter(key)
+  }))), /*#__PURE__*/_react.default.createElement(_reactNative.ScrollView, {
+    style: {
+      maxHeight: 450
+    },
+    contentContainerStyle: {
+      gap: 10
+    }
+  }, matches.slice(0, 24).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+    key: r.id
+  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, r.day ? (0, _orchestration.dayLabel)(r.day) : 'Date to agree'), card(r))), !matches.length && /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
+    style: s.small
+  }, "No work in this view. Choose Future care or All work."))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.toolbar
   }, [['attention', 'Needs attention now'], ['planning', 'Planning windows'], ['upcoming', 'Future care'], ['review', 'Earlier records'], ['all', 'All open work'], ['next', 'Next moves'], ['owner', 'Owner next'], ['undated', 'Dates to agree'], ['blocked', 'Dependencies'], ['dates', 'Timing gaps']].map(([f, label]) => /*#__PURE__*/_react.default.createElement(Button, {
     key: f,
@@ -676,20 +724,7 @@ function DealerHubCalendar({
     key: plan.plan_id,
     assessment: plan.care,
     onOpenStep: () => openPlan(plan)
-  })), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.lane
-  }, /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.heading
-  }, "Dates to agree \xB7 ", matches.filter(r => !r.day).length), /*#__PURE__*/_react.default.createElement(_reactNative.Text, {
-    style: s.small
-  }, "Keep care visible before it has a calendar date."), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    style: s.laneCards
-  }, matches.filter(r => !r.day).slice(0, 20).map(r => /*#__PURE__*/_react.default.createElement(_reactNative.View, {
-    key: r.id,
-    style: {
-      width: 260
-    }
-  }, card(r))))))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
+  })))), /*#__PURE__*/_react.default.createElement(_reactNative.View, {
     style: s.toolbar
   }, /*#__PURE__*/_react.default.createElement(Button, {
     title: "Previous boats",
@@ -844,7 +879,8 @@ function DealerHubCalendar({
 }
 const s = _reactNative.StyleSheet.create({
   timeHead: {
-    padding: 10,
+    padding: 8,
+    fontSize: 11,
     backgroundColor: '#edf3f6',
     minHeight: 46
   },
@@ -889,7 +925,7 @@ const s = _reactNative.StyleSheet.create({
     gap: 12
   },
   companion: {
-    width: 310,
+    width: 280,
     gap: 14
   },
   hero: {
