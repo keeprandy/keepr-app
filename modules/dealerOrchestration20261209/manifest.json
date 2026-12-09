@@ -1,0 +1,52 @@
+{
+  "baseDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+  "baseSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "baseBundle": "index-171c2aa8117250d113f53c40a75fd783.js",
+  "baseBundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+  "database": "jjzjuqxysucqutgjnrkk",
+  "databaseChanged": false,
+  "patches": [
+    {
+      "id": 7800,
+      "file": "compiled/7800.js",
+      "sha256": "b15e5f415a9fdb6ffca194b6ef44189a8c9ae3efce863ecf628ae7c9628a140a",
+      "added": true
+    },
+    {
+      "id": 3864,
+      "file": "compiled/3864.js",
+      "sha256": "23ec2dfd8dafe2f8fcf70d3ec382e8845c1b110233688663c2a954dba69890c2",
+      "beforeSha256": "3d3c81163486ea9caa7595d1f178f3d73eb0a1c22397f24ec10aad9cf3676ab7"
+    },
+    {
+      "id": 7803,
+      "file": "compiled/7803.js",
+      "sha256": "8a43ce81c4e155b1dee44f459575254755c0c0f62f100deff864981740c8f34a",
+      "added": true
+    },
+    {
+      "id": 7802,
+      "file": "compiled/7802.js",
+      "sha256": "b1b800ebd509a9a42639f0c60e600978ad00bad6766450644a36d570d8a49bf0",
+      "added": true
+    },
+    {
+      "id": 3834,
+      "file": "compiled/3834.js",
+      "sha256": "7618252d9818d057522681ed761392a9bf1b4ba71211ff016dbe171b8dffc1e0",
+      "beforeSha256": "ba0c8d20d14b964da9d22629af4c830d4af6bf2771e1bf3fb1fc3fbb47528087"
+    },
+    {
+      "id": 2347,
+      "file": "compiled/2347.js",
+      "sha256": "a27811736fa3895897fd9f6545fec445b8ac54c4110c60677db7d3f85c30b006",
+      "beforeSha256": "daf54b4dc0d235d70dd1676b59140b2412a65a37330aebb4e06b9fcb35da8581"
+    },
+    {
+      "id": 1604,
+      "file": "compiled/1604.js",
+      "sha256": "f9b3c07866bfe3f7ea510a8549efd2459e491aa6097d2a5f019147b62074f1f0",
+      "beforeSha256": "6d5a490bdd9879b473f18543c236d3024f85ca808902b967dba064a1ee425143"
+    }
+  ]
+}
