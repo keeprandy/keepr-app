@@ -4,7 +4,7 @@
   "checksPassed": 39,
   "productionPublished": false,
   "databaseChanged": false,
-  "acceptance": "hosted candidate verification pending",
+  "acceptance": "Candidate opened in Codex browser; sign-in required before authenticated workflow acceptance",
   "previousPreview": "https://keepr-dx7xz7m55-see-you-then.vercel.app",
   "limits": [
     "full-fleet RPC not installed",
@@ -14,7 +14,14 @@
     "live proposal and owner-decision acceptance pending",
     "mobile and second-account acceptance pending"
   ],
-  "githubCheckpoint": "implementation and private preview approved by owner",
-  "hostedPreview": "not deployed",
-  "localBundleSha256": "5e37aa9f15598db259e33be22457950ad3eff673c74de394b37dfc1f8abde9e8"
+  "githubCheckpoint": "saved and exact file hashes verified",
+  "hostedPreview": "READY",
+  "localBundleSha256": "5e37aa9f15598db259e33be22457950ad3eff673c74de394b37dfc1f8abde9e8",
+  "sourceCommit": "ca90a9d0553dc9699c559f2897d91ed27b7edb78",
+  "deployment": "dpl_92xi2EagZA2eyUsaqV9xReWjmy62",
+  "url": "https://keepr-is6ojol7r-see-you-then.vercel.app",
+  "ready": true,
+  "hostedReceiptMatchesLocal": true,
+  "freshRestoreMatches": true,
+  "remoteInputsReadBack": 52
 }
