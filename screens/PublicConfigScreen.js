@@ -707,6 +707,21 @@ React.useEffect(() => {
           </View>
         </View>
 
+        <TouchableOpacity
+          accessibilityRole="link"
+          accessibilityLabel="Preview as visitor"
+          onPress={() => assetKac && Linking.openURL(
+            `${Platform.OS === "web" && typeof window !== "undefined" ? window.location.origin : "https://app.keeprhome.com"}/k/${encodeURIComponent(assetKac)}?view=public&preview=visitor`
+          )}
+          style={styles.pill}
+        >
+          <Text style={styles.pillText}>Preview as visitor</Text>
+        </TouchableOpacity>
+        <Text style={styles.subtitle}>
+          Mode sets the purpose. Actions set what visitors can do. Visibility sets what they can see.
+          Visitor preview uses the public audience; signing in does not grant the public link owner access.
+        </Text>
+
         <View style={styles.statusCard}>
   <View style={{ flex: 1 }}>
     <Text style={styles.statusEyebrow}>Public Story Status</Text>
@@ -1672,3 +1687,4 @@ hubPickerRow: {
     lineHeight: 18,
   },
 });
+
