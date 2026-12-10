@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"node build.cjs","installCommand":"node -e \"console.log('Restoring verified archived runtime')\"","regions":["iad1"]}
