@@ -1,0 +1,63 @@
+{
+  "baselineSha": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "baselineDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+  "baselineDatabase": "jjzjuqxysucqutgjnrkk",
+  "previewDatabase": null,
+  "baselineBundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+  "modifiedExistingFiles": [
+    "config.json",
+    "functions/api/k/[kac]/context.func/.vc-config.json"
+  ],
+  "baselineFilesPreserved": 7509,
+  "backendImplementationsPreserved": 37,
+  "previewExecutableHandler": "fixture only; no database client",
+  "crons": [],
+  "artifactFileCount": 7518,
+  "artifactTreeSha256": "ea4f559bc59de4b3090e7718856c9b7ab69035a851807fe64ead103e41cea985",
+  "authoredInputs": [
+    {
+      "file": "build.cjs",
+      "sha256": "f58c311d93fbc15a9cf5ff503d4101733d9a65f29585ecafeeec9d835cf10085"
+    },
+    {
+      "file": "handler.cjs",
+      "sha256": "d6ee9017e6bb81007e140d81f3b466f32c6aee38247eaa490bc7b4cc696e5ee9"
+    },
+    {
+      "file": "package.json",
+      "sha256": "5a9a84eedee982416325643e5e7377d0dcb21d1c1bdc63e5842a499437c8c044"
+    },
+    {
+      "file": "passport-keeprcode.svg",
+      "sha256": "dee81f55f3f732b20c7323c8883cdb1f645ad076975d4c209c3f4e0b8ff01460"
+    },
+    {
+      "file": "passport-preview.css",
+      "sha256": "7e351d7a25ba43bb88d051178ae6ef1ec5f315bf998302eb57a17c0e145d2c6b"
+    },
+    {
+      "file": "passport-preview.js",
+      "sha256": "57cf251de260f00fce68b409ff3f15470d5a1fc0b25440cf91cb50a5f420bdd5"
+    },
+    {
+      "file": "projection.cjs",
+      "sha256": "595b5f393f1fea55ccb896922061bb21fdc74ee3429d5b97b46be656d91b546f"
+    },
+    {
+      "file": "render.cjs",
+      "sha256": "cce45b01cfec07f5f72d2001e8a1d19d3614ff70e6295bfd09add259ee3b76a5"
+    },
+    {
+      "file": "serve.cjs",
+      "sha256": "2a63fc528590775619740c4da76b68fe97680c4f4aaabe2e79ac3231d0ee9f7f"
+    },
+    {
+      "file": "test.cjs",
+      "sha256": "cd079cba7fdfffc21ca98b97789d05f6bb2263ba9424843617dc35bb075e49a9"
+    },
+    {
+      "file": "vercel.json",
+      "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
+    }
+  ]
+}
