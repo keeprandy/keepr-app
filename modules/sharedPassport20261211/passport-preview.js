@@ -27,3 +27,15 @@ el('close-gallery')?.addEventListener('click',()=>gallery.close());
 el('previous-photo')?.addEventListener('click',()=>showPhoto(photoIndex-1));el('next-photo')?.addEventListener('click',()=>showPhoto(photoIndex+1));
 gallery?.addEventListener('click',event=>{if(event.target===gallery)gallery.close();});
 gallery?.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showPhoto(photoIndex+(event.key==='ArrowLeft'?-1:1));}});
+
+// Pass only the public Passport address; never owner context, tokens or session details.
+if(data.aiPath){
+ const passportUrl=new URL(data.aiPath,location.origin).href;
+ const prompt='Use the shared context in this Keepr Passport: '+passportUrl+'\nFollow its shared AI context link for recorded systems and sources. Tell me what is documented and what is not shared. Distinguish the owner-provided Story from dated evidence. If you cannot open the link, ask me to paste the shared context.\n\nMy question: ';
+ el('copy-ai-prompt')?.addEventListener('click',()=>copy(prompt,'AI prompt and Passport link copied. Paste into your assistant.','ai-handoff-status'));
+ document.querySelectorAll('[data-ai-provider]').forEach(anchor=>{
+  const provider=anchor.dataset.aiProvider;
+  if(provider==='chatgpt')anchor.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
+  anchor.addEventListener('click',()=>{copy(prompt,provider==='chatgpt'?'Passport link prepared for ChatGPT. If the prompt is empty, paste to continue.':'Prompt copied. Paste into '+(provider==='claude'?'Claude':'Gemini')+' to continue.','ai-handoff-status');});
+ });
+}

@@ -18,6 +18,10 @@ function makeHandler(read,qr){return async function handler(req,res){
   res.setHeader('Content-Type','image/svg+xml');return res.status(200).send(qr(p.keeprLink));
  }
  let c;try{c=buildContext(p,req.query?.action||url.searchParams.get('action')||null);}catch{return res.status(400).json({error:'action_unavailable'});}
+ res.setHeader('Link',`</k/${encodeURIComponent(kac)}/ai>; rel="alternate"; type="text/html", </api/k/${encodeURIComponent(kac)}/context?purpose=llm_context>; rel="alternate"; type="application/json"`);
+ if(surface==='story')res.setHeader('Vary','Accept');
+ const acceptsJson=surface==='story'&&String(req.headers?.accept||'').includes('application/json')&&!String(req.headers?.accept||'').includes('text/html');
+ if(acceptsJson){return res.status(200).json(publicKeeprLinkContext(c,'llm_context'));}
  if(surface==='context'){const requested=req.query?.purpose||url.searchParams.get('purpose')||'understand';if(requested==='keepr_enablement')return res.status(401).json({error:'authentication_required'});const purpose=['understand','self_service','llm_context'].includes(requested)?requested:'understand';return res.status(200).json(publicKeeprLinkContext(c,purpose));}
  res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(surface==='ai'?renderAi(p,c):renderStory(p));
 };}

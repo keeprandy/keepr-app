@@ -30,3 +30,9 @@ The year field remains unknown when the database has no structured year. The dis
 ## Routing
 
 Public Open in Keepr now uses the released Story route names/parameters, opens a separate same-origin tab and retains the exact target asset. A missing or unauthorized explicit asset no longer falls back to the first vehicle/home/other asset. This does not grant asset access or alter authentication. Full signed-out sign-in return and all role combinations remain separate acceptance checks.
+
+## Link-first assistant handoff
+
+The Passport and public AI page expose ChatGPT, Claude and Gemini handoffs. Only the public Passport address and a short question starter travel to the assistant, never owner data or credentials. ChatGPT uses its web q parameter with an explicit clipboard fallback; this web parameter is not treated as a guaranteed vendor API. Claude and Gemini use copy-and-open, with an explicit paste instruction. Public context can also be copied for assistants unable to retrieve URLs. No claim is made that every assistant can browse.
+
+The base Passport response advertises its existing AI and JSON representations through HTTP Link alternate headers and visible HTML links. A request for application/json at the same KAC returns the existing keepr.link.context.v2 public projection. Ordinary browser requests retain the Passport. Sharing disabled still returns unavailable; request parameters and Accept cannot increase authority.
