@@ -19,7 +19,7 @@ function PassportHighlights({assetId}){
   return()=>{cancelled=true;};
  },[open,assetId,auth.user?.id]);
  const text=(value,style={})=>(0,T.jsx)(u.default,{style:{fontSize:12,lineHeight:18,color:'#536979',...style},children:value});
- const button=(label,fn,disabled=false)=>(0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:label,onPress:fn,disabled,style:{padding:10,borderWidth:1,borderColor:'#d5c18d',borderRadius:8,backgroundColor:'#fff',opacity:disabled?.5:1},children:text(label,{fontWeight:'600',color:'#183147'})});
+ const button=(label,fn,disabled=false)=>(0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:label,onPress:fn,disabled,style:{padding:10,borderWidth:1,borderColor:'#d5c18d',borderRadius:8,backgroundColor:'#fff',opacity:disabled?0.5:1},children:text(label,{fontWeight:'600',color:'#183147'})});
  function change(id,patch){setChoices(previous=>previous.map(g=>g.recordId===id?{...g,...patch}:g));}
  async function publish(){
   setBusy(true);setMessage('');
@@ -50,7 +50,7 @@ function PassportHighlights({assetId}){
      text('Shared detail (optional)'),(0,T.jsx)(Input,{accessibilityLabel:'Shared detail for '+(row.title||'timeline entry'),value:choice.description||'',onChangeText:value=>change(row.id,{description:value}),multiline:true,maxLength:2000,style:{borderWidth:1,borderColor:'#dce3e8',padding:10,borderRadius:6,minHeight:70}}),
      text('Review what this public title and detail contain. Remove personal names unless their permission is enabled.'),
      button(Array.isArray(choice.sensitivity)&&!choice.sensitivity.length?'Reviewed: no sensitive details':'Contains no sensitive details',()=>change(row.id,{sensitivity:[]})),
-     ...(Array.isArray(choice.sensitivity)?['financials','location','person'].map(kind=>button((choice.sensitivity.includes(kind)?'Included: ':'Include ')+({financials:'financial details',location:'location details',person:'personal names'}[kind]),()=>change(row.id,{sensitivity:choice.sensitivity.includes(kind)?choice.sensitivity.filter(k=>k!==kind):[...choice.sensitivity,kind]}))):[]),
+     ...['financials','location','person'].map(kind=>button(((choice.sensitivity||[]).includes(kind)?'Included: ':'Include ')+({financials:'financial details',location:'location details',person:'personal names'}[kind]),()=>change(row.id,{sensitivity:(choice.sensitivity||[]).includes(kind)?choice.sensitivity.filter(k=>k!==kind):[...(choice.sensitivity||[]),kind]}))),
      button(choice.shareProofCounts?'Evidence counts included':'Include document / photo counts',()=>change(row.id,{shareProofCounts:!choice.shareProofCounts})),
      text('Only counts are shared here. This does not publish attachments or certify the entry.')
     ]})
