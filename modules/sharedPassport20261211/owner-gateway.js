@@ -88,3 +88,10 @@ class PassportQRBoundary extends n.Component {
   componentDidUpdate(previous){if(previous.value!==this.props.value&&this.state.failed)this.setState({failed:false});}
   render(){return this.state.failed?(0,T.jsx)(u.default,{style:{fontSize:12,color:'#647684',padding:20},children:'QR unavailable. Copy the KeeprLink below.'}):this.props.children;}
 }
+function RequestedAssetUnavailable({onBack}){
+ return(0,T.jsxs)(x.default,{style:{flex:1,padding:36,backgroundColor:'#fff',gap:16},children:[
+  (0,T.jsx)(u.default,{style:{fontSize:23,fontWeight:'700',color:'#183147'},children:'This asset is not available in this account.'}),
+  (0,T.jsx)(u.default,{style:{fontSize:14,lineHeight:22,color:'#647684'},children:'Use an account with access to this asset, or return to its public Passport. Keepr has not switched you to a different asset.'}),
+  (0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:'Back from unavailable asset',onPress:onBack,style:{alignSelf:'flex-start',padding:12,borderWidth:1,borderColor:'#b59a60',borderRadius:8},children:(0,T.jsx)(u.default,{children:'Back',style:{color:'#183147',fontWeight:'600'}})})
+ ]});
+}

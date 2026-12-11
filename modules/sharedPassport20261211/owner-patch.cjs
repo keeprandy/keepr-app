@@ -15,11 +15,12 @@ function settingsChanged(ref,assetId,loading,assetRecord,fingerprint){
  if(ref.current.fingerprint===fingerprint)return false;
  ref.current={assetId,fingerprint};return true;
 }
+function exactRequestedAsset(rows,id){const list=Array.isArray(rows)?rows:[];return id?list.find(row=>row?.id===id)||null:list[0]||null;}
 function patchOwner(bundle){
- const modules={};for(const id of [1548,1562,1641,2305])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
+ const modules={};for(const id of [1545,1548,1562,1579,1602,1641,2305])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
  let gateway=once(modules[1562],'get:function(){return I}','get:function(){return PassportGateway}');
  const highlightCode=fs.readFileSync(path.join(__dirname,'publication.cjs'),'utf8').replace('module.exports={passportHighlightSelection};','')+'\n'+fs.readFileSync(path.join(__dirname,'owner-highlights.js'),'utf8');
- gateway=once(gateway,'},1562,[',fs.readFileSync(path.join(__dirname,'owner-gateway.js'),'utf8')+'\n'+highlightCode+'\nObject.defineProperty(_e,"PassportHighlights",{enumerable:true,get:function(){return PassportHighlights}});\n},1562,[');
+ gateway=once(gateway,'},1562,[',fs.readFileSync(path.join(__dirname,'owner-gateway.js'),'utf8')+'\n'+highlightCode+'\nObject.defineProperty(_e,"PassportHighlights",{enumerable:true,get:function(){return PassportHighlights}});\nObject.defineProperty(_e,"RequestedAssetUnavailable",{enumerable:true,get:function(){return RequestedAssetUnavailable}});\n},1562,[');
  let overview=once(modules[1548],'children: [showPublicView && E, y.jsxs','children: [D, y.jsxs');
  overview=once(overview,'children: [!showPublicView && E, y.jsxs','children: [y.jsxs');
  overview=once(overview,`H, (0, y.jsx)(c.default, {
@@ -49,7 +50,15 @@ function patchOwner(bundle){
  config=once(config,'Mode changes the default action set and how this asset behaves publicly.','Mode sets the purpose of the Passport. Choose the visitor Actions below; Visibility controls what visitors can see.');
  config=once(config,'These settings control how your asset appears and behaves publicly.','These settings control your Public Passport and Actions. Changes apply after saving; refresh the visitor preview to see them.');
  config=once(config,'onPress:()=>e.goBack(),style:A.backButton',`accessibilityRole:"button",accessibilityLabel:"Back to asset",onPress:()=>(${settingsBack.toString()})(e,{assetId:c,assetName:M,assetType:U,returnTo:z,returnParams:D}),style:A.backButton`);
- let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
+ let vehicle=once(modules[1579],'te && 0 !== te.length ? Z ? te.find(e => e.id === Z) || te[0] || null : te[0] : null',`(${exactRequestedAsset.toString()})(te,Z)`);
+ vehicle=once(vehicle,'ne = ae || ie','ne = ae?.id === ie?.id ? ae : ie');
+ vehicle=once(vehicle,'if (!ne) return (0, U.jsxs)', 'if (!ne && Z) return (0, U.jsx)(_r(1562).RequestedAssetUnavailable,{onBack:()=>e.canGoBack?.()?e.goBack():e.navigate("Dashboard")});\n    if (!ne) return (0, U.jsxs)');
+ let home=once(modules[1545],'te && 0 !== te.length ? Z ? te.find(e => e.id === Z) || te[0] || null : te[0] : null',`(${exactRequestedAsset.toString()})(te,Z)`);
+ home=once(home,'le = ae || se','le = ae?.id === se?.id ? ae : se');
+ home=once(home,'if (!le) return (0, F.jsxs)', 'if (!le && Z) return (0, F.jsx)(_r(1562).RequestedAssetUnavailable,{onBack:()=>e.canGoBack?.()?e.goBack():e.navigate("Dashboard")});\n    if (!le) return (0, F.jsxs)');
+ let other=once(modules[1602],'L && 0 !== L.length ? v ? L.find(e => e.id === v) || L[0] || null : L[0] : null',`(${exactRequestedAsset.toString()})(L,v)`);
+ other=once(other,'if (!E) return (0, z.jsx)', 'if (!E && v) return (0, z.jsx)(r(1562).RequestedAssetUnavailable,{onBack:()=>e.canGoBack?.()?e.goBack():e.navigate("Dashboard")});\n    if (!E) return (0, z.jsx)');
+ let next=bundle;const changes=[];for(const [id,after]of [[1545,home],[1548,overview],[1562,gateway],[1579,vehicle],[1602,other],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
  return {bundle:next,changes};
 }
-module.exports={patchOwner,settingsBack,settingsChanged};
+module.exports={patchOwner,settingsBack,settingsChanged,exactRequestedAsset};
