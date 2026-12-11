@@ -1,8 +1,8 @@
 const {validKac,projectPassport}=require('./projection.cjs');
-const {buildContext,legacyPublicContext}=require('./context.cjs');
+const {buildContext,publicKeeprLinkContext}=require('./context.cjs');
 const {renderStory,renderAi,renderUnavailable}=require('./render.cjs');
 function makeHandler(read,qr){return async function handler(req,res){
- res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Keepr-Projection','passport-public-v3');
+ res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Keepr-Projection','keepr-link-context-v2');
  res.setHeader('Content-Security-Policy',"default-src 'none'; img-src 'self' https://app.keeprhome.com; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
  if(!['GET','HEAD'].includes(req.method)){res.setHeader('Allow','GET, HEAD');return res.status(405).json({error:'method_not_allowed'});}
  const url=new URL(req.url,'https://preview.invalid'),match=url.pathname.match(/^\/(?:api\/)?k\/([^/]+)(?:\/(ai|context|code\.svg))?\/?$/);
@@ -18,7 +18,7 @@ function makeHandler(read,qr){return async function handler(req,res){
   res.setHeader('Content-Type','image/svg+xml');return res.status(200).send(qr(p.keeprLink));
  }
  let c;try{c=buildContext(p,req.query?.action||url.searchParams.get('action')||null);}catch{return res.status(400).json({error:'action_unavailable'});}
- if(surface==='context')return res.status(200).json((req.query?.purpose||url.searchParams.get('purpose'))==='llm_context'?legacyPublicContext(c):c);
+ if(surface==='context'){const requested=req.query?.purpose||url.searchParams.get('purpose')||'understand';if(requested==='keepr_enablement')return res.status(401).json({error:'authentication_required'});const purpose=['understand','self_service','llm_context'].includes(requested)?requested:'understand';return res.status(200).json(publicKeeprLinkContext(c,purpose));}
  res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(surface==='ai'?renderAi(p,c):renderStory(p));
 };}
 function decodeSafe(v){try{return decodeURIComponent(v)}catch{return '';}}
