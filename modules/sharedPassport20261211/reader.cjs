@@ -8,8 +8,14 @@ function publicClient(){
  if(role!=='anon')throw Error('public_reader_not_configured');
  return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 }
-async function readPublicPassport(kac,client){
+async function readPublicSourceManifest(kac){
+ const response=await fetch('https://app.keeprhome.com/k/'+encodeURIComponent(kac)+'/source.json',{redirect:'error',signal:AbortSignal.timeout(6000),headers:{Accept:'application/json'}});
+ if(!response.ok)throw Error('public_sources_unavailable');
+ return response.json();
+}
+async function readPublicPassport(kac,client,options={}){
  if(!validKac(kac))return null;
+ const live=!client;
  client=client||publicClient();
  const {data,error}=await client.from('public_asset_story_summary')
  .select('asset_id,kac_id,name,type,year,make,model,length_feet,hero_placement_id,public_config,legacy_config:extra_metadata->publicConfig,narrative:extra_metadata->>publicStoryNarrative')
@@ -17,8 +23,22 @@ async function readPublicPassport(kac,client){
  if(error)throw Error('public_reader_unavailable');
  if(!data||data.kac_id!==kac)return null;
  const settings=data.public_config||data.legacy_config||{},story=settings.story||{};
- const result={identity:data,settings,narrative:data.narrative||'',timeline:[],resources:[],gallery:[],availability:{gallery:'hidden',timeline:'hidden'}};
+ const result={identity:data,settings,narrative:data.narrative||'',timeline:[],resources:[],systems:[],gallery:[],availability:{gallery:'hidden',timeline:'hidden',systems:'not_shared',resources:'not_shared'}};
  if(story.enabled!==true)return result;
+ // Reuse the existing anonymous source manifest. Never forward a session or its nested metadata.
+ const sourceJob=(async()=>{if(story.showSystems!==false||story.showProof===true){
+  const fetchSources=options.readSourceManifest||(live?readPublicSourceManifest:null);
+  if(fetchSources){try{const manifest=await fetchSources(kac);
+   if(manifest?.asset?.id!==data.asset_id||manifest.asset.kac!==kac||manifest.access?.authenticated!==false||manifest.access?.source_urls_include_private!==false)throw Error('wrong_source_projection');
+   if(story.showSystems!==false){
+    result.systems=(Array.isArray(manifest.systems)?manifest.systems:[]).slice(0,100).map(s=>({asset_id:data.asset_id,id:s.id,name:s.name,system_type:s.type,status:s.status}));
+    result.availability.systems='available';
+   }
+   // A source's presence in legacy context is not proof of permission to publish it.
+   // Keep resources empty until their explicit publication/sensitivity grant is available.
+   if(story.showProof===true)result.availability.resources='not_shared';
+  }catch{if(story.showSystems!==false)result.availability.systems='unavailable';}}
+ }})();
  if(story.showGallery!==false){
   result.availability.gallery='unavailable';
   try{const {data:media,error:mediaError}=await client.functions.invoke('public-story-media',{body:{kac}});
@@ -42,6 +62,7 @@ async function readPublicPassport(kac,client){
    }catch{result.availability.timeline='unavailable';}
   }
  }
+ await sourceJob;
  return result;
 }
-module.exports={DATABASE,publicClient,readPublicPassport};
+module.exports={DATABASE,publicClient,readPublicPassport,readPublicSourceManifest};

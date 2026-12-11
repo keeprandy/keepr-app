@@ -25,7 +25,7 @@ function configuredActions(settings,backend,mode){
 }
 function projectPassport(input,kac){
  if(!validKac(kac)||!input||input.identity?.kac_id!==kac||!validId(input.identity?.asset_id))return null;
- const {identity:i,settings={},timeline=[],resources=[],gallery=[]}=input,story=settings.story||{},sharing=settings.sharing||{};
+ const {identity:i,settings={},timeline=[],resources=[],gallery=[],systems=[]}=input,story=settings.story||{},sharing=settings.sharing||{};
  if(story.enabled!==true)return null;
  const mode=Object.hasOwn(MODES,settings.actions?.mode)?settings.actions.mode:Object.hasOwn(MODES,settings.mode)?settings.mode:'inquiry';
  const id=i.asset_id,link=`${ORIGIN}/k/${encodeURIComponent(kac)}`;
@@ -36,6 +36,7 @@ function projectPassport(input,kac){
  identity:{asset_id:id,kac_id:kac,name:clean(i.name)||'Keepr asset',kind:clean(i.type)||'asset',year:typeof i.year==='number'?i.year:null,make:clean(i.make),model:clean(i.model),length_feet:typeof i.length_feet==='number'?i.length_feet:null},
  keeprLink:link,hero:story.showHero!==false&&validId(i.hero_placement_id)?`${ORIGIN}/api/public-media/${i.hero_placement_id}`:null,
  narrative:story.showNarrative!==false?clean(input.narrative):'',records,resources:sharedResources,
+ systems:visibility.systems?systems.filter(s=>s.asset_id===id&&validId(s.id)&&clean(s.name)).map(s=>({id:s.id,name:clean(s.name).slice(0,200),type:clean(s.system_type).slice(0,100),status:['ok','unknown','attention','active','inactive','needs_service'].includes(s.status)?s.status:null,source:'Existing Keepr system record'})):[],
  gallery:visibility.gallery?[...new Map(gallery.filter(m=>m.asset_id===id&&m.kac_id===kac&&m.is_showcase===true&&validId(m.public_media_id)).map(m=>[m.public_media_id,{id:m.public_media_id,url:`${ORIGIN}/api/public-media/${m.public_media_id}`}])).values()]:[],availability:input.availability||{},
  sharing:{copy:sharing.enabled===true&&sharing.allowCopyLink!==false,qr:sharing.enabled===true&&story.showQrShare!==false,share:sharing.enabled===true&&sharing.allowShareLink!==false},
  actions:configuredActions(settings.actions,i.allowed_actions,mode).map(key=>({key,...ACTIONS[key],destination:key==='pay_rent'?null:`${link}/actions?actionType=${key}&view=public`})),

@@ -17,7 +17,7 @@ const ownerSha=hash(owner.bundle),ownerBundle='index-'+ownerSha.slice(0,32)+'.js
 fs.writeFileSync(path.join(dest,'static/_expo/static/js/web',ownerBundle),owner.bundle);
 for(const file of walk(dest).filter(f=>f.endsWith('.html'))){const original=fs.readFileSync(file,'utf8'),next=original.replaceAll(path.basename(bundle),ownerBundle);if(next!==original){fs.chmodSync(file,0o600);fs.writeFileSync(file,next);ownerHtml.push(path.relative(dest,file));}}
 const func='functions/api/k/[kac]/context.func',runtime=path.join(dest,func,'passport');fs.mkdirSync(runtime,{recursive:true});
-for(const file of ['handler.cjs','projection.cjs','render.cjs','reader.cjs','context.cjs','qr.cjs','qr-LICENSE.txt'])fs.copyFileSync(path.join(__dirname,file),path.join(runtime,file));
+for(const file of ['handler.cjs','projection.cjs','render.cjs','reader.cjs','context.cjs','workspace.cjs','qr.cjs','qr-LICENSE.txt'])fs.copyFileSync(path.join(__dirname,file),path.join(runtime,file));
 fs.writeFileSync(path.join(dest,func,'passport-binding.mjs'),"import './keepr-production-binding.mjs'; import handler from './passport/handler.cjs'; export default handler;\n");
 const vc=path.join(dest,func,'.vc-config.json'),config=JSON.parse(fs.readFileSync(vc));config.handler='passport-binding.mjs';fs.chmodSync(vc,0o600);fs.writeFileSync(vc,JSON.stringify(config,null,2)+'\n');
 for(const file of ['passport-preview.css','passport-preview.js'])fs.copyFileSync(path.join(__dirname,file),path.join(dest,'static',file));

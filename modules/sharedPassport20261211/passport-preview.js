@@ -4,7 +4,8 @@ const data=JSON.parse(el('passport-data').content.textContent);
 async function copy(text,message,status='tool-status'){try{await navigator.clipboard.writeText(text);el(status).textContent=message;}catch{el(status).textContent='Copy was unavailable. Select and copy the link or brief below.';const box=document.createElement('textarea');box.readOnly=true;box.value=text;box.setAttribute('aria-label','Text to copy');el(status).after(box);box.focus();box.select();}}
 el('copy-link')?.addEventListener('click',()=>copy(data.keeprLink,'KeeprLink copied.'));
 el('share-link')?.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:data.keeprLink});el('tool-status').textContent='Sharing opened.';}else{el('tool-status').textContent='Share this KeeprLink: '+data.keeprLink;}}catch(error){if(error.name!=='AbortError')el('tool-status').textContent='Sharing is unavailable. KeeprLink: '+data.keeprLink;}});
-el('copy-assistant')?.addEventListener('click',()=>copy(el('assistant-brief').innerText,'Context copied.'));
+el('copy-assistant')?.addEventListener('click',()=>copy(data.assistantText.replace('{{CONTEXT_URL}}',new URL(data.contextPath,location.origin).href),'Context and source links copied.'));
+el('copy-context')?.addEventListener('click',()=>copy(JSON.stringify({...data.context,contextUrl:new URL(data.contextPath,location.origin).href},null,2),'Machine-readable context copied.'));
 const code=el('keepr-code');
 el('show-code')?.addEventListener('click',()=>{code.showModal();el('show-code').setAttribute('aria-expanded','true');});
 el('close-code')?.addEventListener('click',()=>code.close());
