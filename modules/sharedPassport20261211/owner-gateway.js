@@ -48,7 +48,16 @@ function PassportGateway(props) {
 function PassportCodeModal({visible,onClose,asset,config,kac,canonical,onCopy,onSave}){
   const Modal=r(761).default,Image=r(272).default,Scroll=r(170).default,Code=r(1349).default;
   const [status,setStatus]=(0,n.useState)('');
+  const [heroAspect,setHeroAspect]=(0,n.useState)(1.5);
   const hero=config.story?.showHero!==false&&/^[0-9a-f-]{36}$/i.test(asset.hero_placement_id||'')?'https://app.keeprhome.com/api/public-media/'+asset.hero_placement_id:null;
+  (0,n.useEffect)(()=>{
+    let cancelled=false;
+    if(visible&&hero){
+      setHeroAspect(1.5);
+      Image.getSize(hero,(width,height)=>{const ratio=width/height;if(!cancelled&&Number.isFinite(ratio)&&ratio>=0.3&&ratio<=6)setHeroAspect(ratio);},()=>{});
+    }
+    return()=>{cancelled=true;};
+  },[visible,hero]);
   const text=(value,style)=>(0,T.jsx)(u.default,{style,children:value});
   const control=(label,onPress,primary=false)=>(0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:label,onPress,style:{padding:13,borderRadius:8,borderWidth:1,borderColor:primary?'#183147':'#d7c698',backgroundColor:primary?'#183147':'#fff',alignItems:'center',flex:1},children:text(label,{fontSize:12,fontWeight:'600',color:primary?'white':'#183147'})});
   return(0,T.jsx)(Modal,{visible,transparent:true,animationType:'fade',onRequestClose:onClose,children:(0,T.jsx)(x.default,{style:{flex:1,backgroundColor:'rgba(15,33,49,0.7)',alignItems:'center',justifyContent:'center',padding:20},children:(0,T.jsx)(Scroll,{style:{width:'100%',maxWidth:430,maxHeight:'92%',backgroundColor:'#fff',borderRadius:18,borderWidth:1,borderColor:'#b59a60',flexGrow:0},contentContainerStyle:{paddingBottom:22},children:(0,T.jsxs)(x.default,{children:[
@@ -56,7 +65,7 @@ function PassportCodeModal({visible,onClose,asset,config,kac,canonical,onCopy,on
       (0,T.jsx)(Image,{source:r(752),resizeMode:'contain',style:{width:35,height:40}}),
       (0,T.jsxs)(x.default,{style:{flex:1},children:[text('KEEPR DIGITAL PASSPORT',{color:'#d5c18c',fontSize:9,fontWeight:'700',letterSpacing:1.4}),text('KeeprCode',{color:'white',fontSize:22,fontWeight:'700',marginTop:4})]}),
       (0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:'Close KeeprCode',onPress:onClose,style:{padding:10},children:text('×',{fontSize:27,color:'#fff'})})]}),
-    hero&&(0,T.jsx)(Image,{source:{uri:hero},resizeMode:'contain',style:{width:'100%',height:115,backgroundColor:'#edf1f3'}}),
+    hero&&(0,T.jsx)(Image,{source:{uri:hero},resizeMode:'contain',style:{width:'100%',aspectRatio:heroAspect,backgroundColor:'#edf1f3'}}),
     (0,T.jsxs)(x.default,{style:{paddingHorizontal:22,paddingTop:18},children:[
       text(asset.name||'Keepr asset',{fontSize:22,lineHeight:28,fontWeight:'700',color:'#183147'}),
       text([asset.year,asset.make,asset.model].filter(Boolean).join(' · '),{fontSize:11,color:'#647684',marginTop:6}),

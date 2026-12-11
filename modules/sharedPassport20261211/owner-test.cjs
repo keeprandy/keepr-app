@@ -6,7 +6,7 @@ function render(asset,user='owner',web=false){
  const fixture=patchOwner(fs.readFileSync(path.join(__dirname,'released/1548.js'),'utf8')+original).bundle;
  let gatewayFactory;const webCalls=[];vm.runInNewContext(fixture,{__d:(f,id)=>{if(id===1562)gatewayFactory=f},...(web?{window:{location:{origin:'https://preview.example'},open:(...args)=>webCalls.push(args)}}:{})});
  const noop=()=>{},jsx=(type,props,key)=>({type,props,key}),linkCalls=[],states=[];
- const hook={useState:v=>[v,x=>states.push(x)],useCallback:fn=>fn,Component:class {}};
+ const hook={useState:v=>[v,x=>states.push(x)],useCallback:fn=>fn,useEffect:()=>{},Component:class {}};
  const values={811:{Ionicons:'Icon'},481:{useFocusEffect:noop},11:hook,405:'Spinner',801:{openURL:v=>linkCalls.push(v)},17:{},86:'StyleSheet',281:'Text',480:'Button',79:'View',1563:{},1502:{assetKacId:a=>a.kac_id},602:{useAuth:()=>({user:{id:user}})},609:{},601:{},783:{colors:{},spacing:{},radius:{},shadows:{subtle:{}}},202:{jsx,jsxs:jsx}};
  values[761]={default:'Modal'};values[272]={default:'Image'};values[170]={default:'Scroll'};values[1349]={default:'QRCode'};values[752]={uri:'/official-logo.png'};values[86]={create:v=>v};const exports={};gatewayFactory({},id=>values[id],null,null,{},exports,[811,481,11,405,801,17,86,281,480,79,1563,1502,602,609,601,783,202]);
  const node=exports.default({asset,onAskKai:noop});return {node,linkCalls,states,webCalls};
