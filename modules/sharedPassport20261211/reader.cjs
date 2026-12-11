@@ -12,7 +12,7 @@ async function readPublicPassport(kac,client){
  if(!validKac(kac))return null;
  client=client||publicClient();
  const {data,error}=await client.from('public_asset_story_summary')
- .select('asset_id,kac_id,name,type,year,make,model,length_feet,hero_placement_id,allowed_actions,public_config,legacy_config:extra_metadata->publicConfig,narrative:extra_metadata->>publicStoryNarrative')
+ .select('asset_id,kac_id,name,type,year,make,model,length_feet,hero_placement_id,public_config,legacy_config:extra_metadata->publicConfig,narrative:extra_metadata->>publicStoryNarrative')
  .eq('kac_id',kac).maybeSingle();
  if(error)throw Error('public_reader_unavailable');
  if(!data||data.kac_id!==kac)return null;
