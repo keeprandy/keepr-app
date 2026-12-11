@@ -1,7 +1,7 @@
-const {createClient}=require('@supabase/supabase-js');
 const {validKac}=require('./projection.cjs');
 const DATABASE='jjzjuqxysucqutgjnrkk';
 function publicClient(){
+ const {createClient}=require('@supabase/supabase-js');
  const url=process.env.EXPO_PUBLIC_SUPABASE_URL||process.env.SUPABASE_URL,key=process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY||process.env.SUPABASE_ANON_KEY;
  if(url!==`https://${DATABASE}.supabase.co`||!key)throw Error('public_reader_not_configured');
  let role;try{role=JSON.parse(Buffer.from(key.split('.')[1],'base64url')).role}catch{}
