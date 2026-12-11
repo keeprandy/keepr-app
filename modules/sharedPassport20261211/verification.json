@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-11",
+  "status": "preview candidate; production release blocked pending owner authentication, relationship projection and publication acceptance",
+  "branch": "feature/shared-passport-20261211",
+  "sourceCommit": "21d1852679ce482fc832d4400e1a2262055cfd1c",
+  "pullRequest": "https://github.com/keeprandy/keepr-app/pull/21",
+  "baseline": {
+    "source": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+    "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "database": "jjzjuqxysucqutgjnrkk"
+  },
+  "preview": {
+    "url": "https://keepr-1hi27x30c-see-you-then.vercel.app",
+    "deployment": "dpl_Ctg8Azh8BP184W9Vj9wAE3Vz4YUS",
+    "target": "preview",
+    "publicAccess": "Anonymous public summary only; explicit columns; no history, plans, private relationships or attachments queried",
+    "authenticatedAccess": "Existing app/client and authorization preserved; production-pinned backend; no engineering settings writes or request submissions",
+    "mailboxRoutesEnabled": false,
+    "crons": []
+  },
+  "validation": {
+    "syntheticChecks": 30,
+    "failures": 0,
+    "sourceFilesReadBackExactly": 20,
+    "freshGitHubRestoreExact": true,
+    "artifactFiles": 7522,
+    "artifactTreeSha256": "3180e355db28b836da09164f0bb90606b11044761fc38b60b0582d30ad471f3e",
+    "ownerBundleSha256": "710994b711b78d32d595d36356c5d8bdcf3e98dcc6796722cfbacd5787940e8b",
+    "liveAssets": [
+      "Harris boat and Alfa vehicle render their own saved public projection",
+      "Two private fleet assets remain unavailable",
+      "Story, assistant and context API use the same public projection",
+      "Forged owner/mode/other-KAC parameters produce unchanged public context",
+      "Request-service scope narrows actions to one existing enabled action",
+      "Canonical QR SVG endpoint returns the existing production link payload",
+      "Mailbox routes return404; production alias unchanged"
+    ],
+    "browser": [
+      "Final Harris cover, exact identity and actual hero rendered",
+      "Record and Actions tabs work; arrow-key selection updates active tab and fragment",
+      "Configured Action links point to existing exact-asset canonical destinations",
+      "QR disclosure works in preceding equivalent shared-reader deployment",
+      "Alfa identity and distinct configured sharing/mode verified on preceding equivalent renderer deployment",
+      "Readable assistant handoff and copy feedback verified on preceding equivalent renderer deployment",
+      "Owner deep link loads existing app and reaches sign-in; authenticated controls not verified"
+    ],
+    "notCertified": [
+      "Clipboard payload independently read back",
+      "Physical phone scan",
+      "Mobile viewport/screenshots",
+      "Authenticated owner/provider/revoked/unrelated-account acceptance",
+      "Child-System KAC destination acceptance"
+    ]
+  },
+  "viewerVisibility": [
+    {
+      "viewer": "Public visitor",
+      "visibility": "Existing enabled Story identity, full shared hero, saved narrative, configured Actions and permitted copy/QR; no live history, plans, provider relationship or attachments"
+    },
+    {
+      "viewer": "Assistant/API consumer",
+      "visibility": "Same public projection and approved Action scope; no private access or work authorization"
+    },
+    {
+      "viewer": "Forwarded link or forged owner/mode parameter",
+      "visibility": "Same public projection; no expanded access"
+    },
+    {
+      "viewer": "Visitor opening private fleet KAC",
+      "visibility": "Unavailable; no identity or records returned"
+    },
+    {
+      "viewer": "Authenticated owner in app",
+      "visibility": "Existing authorized workspace plus implemented common Passport entry panel; browser acceptance pending sign-in permission"
+    },
+    {
+      "viewer": "Authorized provider",
+      "visibility": "Existing workspace rules unchanged; automatic relationship-specific Passport assembly unfinished and not certified"
+    }
+  ],
+  "limitations": [
+    "Live reader has no governed item-level publication adapter; no real history is shown",
+    "Legacy production public timeline/context/media permission alignment remains a release gate",
+    "Provider plans and relationships are not assembled into this public Passport",
+    "Common entry panel placement is modern owner Overview; fleet/child-System projection acceptance remains unfinished",
+    "Current Harris hero is the existing illustration, not a new approved boat photograph",
+    "No ForSale/IDS/CRM/robot routes, imports, new Passport database or autonomous execution",
+    "Compiled-artifact overlay, not full Expo/native source equivalence"
+  ],
+  "blocked": {
+    "ownerSignIn": "Automatic approval review rejected starting Continue with Google on the preview because authentication was not explicitly authorized. No retry or bypass. Owner permission requested.",
+    "mobile": "Prior automatic approval review rejected phone emulation; no workaround or renewed emulation attempted."
+  },
+  "screenshots": {
+    "beforeDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/before-desktop.jpg",
+    "afterRecordDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/harris-record-desktop.jpg",
+    "afterActionsDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/harris-actions-desktop.jpg",
+    "secondAssetDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/alfa-record-desktop.jpg",
+    "mobile": null
+  },
+  "production": {
+    "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "changed": false,
+    "databaseWrites": false,
+    "settingsWrites": false,
+    "requestsSubmitted": false,
+    "migration": false
+  },
+  "rollback": "Discard preview or reopen prior immutable deployment; production retains independent verified recovery chain."
+}
