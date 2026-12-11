@@ -1,0 +1,35 @@
+const ORIGIN='https://app.keeprhome.com';
+const clean=v=>typeof v==='string'?v.trim():'';
+const validKac=v=>typeof v==='string'&&/^[A-Z][A-Z0-9]{1,15}-[A-Z0-9]{4}-[A-Z0-9]{4,8}$/.test(v);
+const validId=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const MODES={inquiry:'Information',for_sale:'For Sale',for_rent:'For Rent',current_story:'Current Story',system_story:'System Story',builder:'Builder'};
+const ACTIONS={request_info:{label:'Ask a question',description:'Ask about this asset with its KeeprLink attached.'},request_service:{label:'Request service',description:'Describe what you need with this exact asset identified.'},submit_quote:{label:'Submit a quote',description:'Send a quote for review.'},submit_proposal:{label:'Submit a proposal',description:'Propose work or a next step for review.'},pay_rent:{label:'Pay rent',description:'Payments are not available here.'}};
+const ALIASES={answer_question:'request_info',capture_event_inbox:'request_service'};
+const DEFAULTS={for_sale:['request_info','submit_quote'],for_rent:['request_info','request_service','pay_rent'],builder:['request_service','submit_proposal'],system_story:['request_service','submit_quote'],current_story:['request_info','request_service','submit_quote'],inquiry:['request_info','request_service','submit_quote']};
+const normalize=list=>[...new Set((Array.isArray(list)?list:[]).map(k=>ALIASES[k]||k).filter(k=>Object.hasOwn(ACTIONS,k)))];
+// Match the existing PublicActionScreen precedence and defaults; this is presentation,
+// never an access grant. The existing request endpoint must validate every submission.
+function configuredActions(settings,backend,mode){
+ if(settings?.enabled===false)return [];
+ const configured=normalize(settings?.actionsEnabled),allowed=normalize(backend);
+ return configured.length?configured:allowed.length?allowed:DEFAULTS[mode]||DEFAULTS.inquiry;
+}
+function projectPassport(input,kac){
+ if(!validKac(kac)||!input||input.identity?.kac_id!==kac||!validId(input.identity?.asset_id))return null;
+ const {identity:i,settings={},timeline=[],resources=[]}=input,story=settings.story||{},sharing=settings.sharing||{};
+ if(story.enabled!==true)return null;
+ const mode=Object.hasOwn(MODES,settings.actions?.mode)?settings.actions.mode:Object.hasOwn(MODES,settings.mode)?settings.mode:'inquiry';
+ const id=i.asset_id,link=`${ORIGIN}/k/${encodeURIComponent(kac)}`;
+ const records=story.showTimeline==='highlights_only'?timeline.filter(r=>r.asset_id===id&&r.public_share?.asset_id===id&&r.public_share?.allowed===true&&r.public_share.scope==='highlight'&&clean(r.public_share.title)&&/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(r.performed_at||'')&&Array.isArray(r.public_share.sensitivity)&&r.public_share.sensitivity.every(k=>({financials:story.showFinancials,location:story.showLocation,person:story.showOwnerName,attachment:story.showProof}[k]===true))).map(r=>({id:clean(r.id),title:clean(r.public_share.title),date:r.performed_at,source:clean(r.public_share.source_label)||'Shared record'})):[];
+ const sharedResources=story.showProof===true?resources.filter(r=>r.asset_id===id&&r.public_share?.asset_id===id&&r.public_share?.allowed===true&&r.public_share.scope==='resource'&&Array.isArray(r.public_share.sensitivity)&&r.public_share.sensitivity.length===0&&clean(r.public_share.title)).map(r=>({title:clean(r.public_share.title),source:clean(r.public_share.source_label)||'Shared resource'})):[];
+ return {schema:'keepr.passport.public.v3',viewer:'public visitor',purpose:mode,modeLabel:MODES[mode],
+ identity:{asset_id:id,kac_id:kac,name:clean(i.name)||'Keepr asset',kind:clean(i.type)||'asset',year:typeof i.year==='number'?i.year:null,make:clean(i.make),model:clean(i.model),length_feet:typeof i.length_feet==='number'?i.length_feet:null},
+ keeprLink:link,hero:story.showHero!==false&&validId(i.hero_placement_id)?`${ORIGIN}/api/public-media/${i.hero_placement_id}`:null,
+ narrative:story.showNarrative!==false?clean(input.narrative):'',records,resources:sharedResources,
+ sharing:{copy:sharing.enabled===true&&sharing.allowCopyLink!==false,qr:sharing.enabled===true&&story.showQrShare!==false},
+ actions:configuredActions(settings.actions,i.allowed_actions,mode).map(key=>({key,...ACTIONS[key],destination:key==='pay_rent'?null:`${link}/actions?actionType=${key}&view=public`})),
+ sources:[{label:'Existing Keepr asset record',scope:'Identity',authority:'Recorded; not independently verified'},{label:'Saved Public Settings',scope:'Purpose, visibility and Actions',authority:'Configuration; not a private access grant'}],
+ gaps:['No published history is available from this reader.','No published provider relationship or plan is available from this reader.'],
+ contextRules:['Use only this public projection.','Do not infer a connected provider from a manufacturer name.','Intent and URL parameters select relevance, never permission.','Confirm missing facts and authority before proposing or performing work.']};
+}
+module.exports={ORIGIN,validKac,validId,MODES,ACTIONS,configuredActions,projectPassport};
