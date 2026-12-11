@@ -34,6 +34,9 @@ function patchOwner(bundle){
  ai=once(ai,'onPress: () => _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."))','onPress: () => {if (typeof window !== "undefined") window.open(publicLink.preview,"_blank","noopener,noreferrer"); else _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."));}');
  let config=once(modules[2305],'window.open(ut,"_blank","noopener,noreferrer")','window.open(new URL(`/k/${encodeURIComponent($e)}?view=public`,window.location.origin).href,"_blank","noopener,noreferrer")');
  config=once(config,'children:"Open"','children:"Preview as visitor"');
+ config=once(config,'children:"Public View & Actions"','children:"Public Passport & Actions"');
+ config=once(config,'Mode changes the default action set and how this asset behaves publicly.','Mode sets the purpose of the Passport. Choose the visitor Actions below; Visibility controls what visitors can see.');
+ config=once(config,'These settings control how your asset appears and behaves publicly.','These settings control your Public Passport and Actions. Changes apply after saving; refresh the visitor preview to see them.');
  config=once(config,'onPress:()=>e.goBack(),style:A.backButton',`accessibilityRole:"button",accessibilityLabel:"Back to asset",onPress:()=>(${settingsBack.toString()})(e,{assetId:c,assetName:M,assetType:U,returnTo:z,returnParams:D}),style:A.backButton`);
  let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
  return {bundle:next,changes};
