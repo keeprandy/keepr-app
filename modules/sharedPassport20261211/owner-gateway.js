@@ -2,6 +2,7 @@
 // Existing React Native imports, hooks, KAC resolver and URL opener are reused.
 function PassportGateway(props) {
   const asset=props.asset||{},kac=(0,p.assetKacId)(asset),auth=(0,h.useAuth)();
+  const navigation=(0,o.useNavigation)();
   const [expanded,setExpanded]=(0,n.useState)(false),[message,setMessage]=(0,n.useState)('');
   const [codeOpen,setCodeOpen]=(0,n.useState)(false);
   const isOwner=!!auth.user?.id&&asset.owner_id===auth.user.id;
@@ -31,7 +32,7 @@ function PassportGateway(props) {
       button('Open Passport',()=>open('/k/'+encodeURIComponent(kac)+'?view=public'),true,!kac),
       button('Copy KeeprLink',copyLink,false,!kac),
       button('Show KeeprCode',()=>setCodeOpen(true),false,!kac||!publicOn||config.sharing?.enabled!==true||config.story?.showQrShare===false),
-      button('Open AI Context',()=>open('/asset/'+encodeURIComponent(asset.id)+'/ai-context?assetKind='+encodeURIComponent(kind)+'&assetName='+encodeURIComponent(name)),false,!asset.id),
+      button('Open AI Context',()=>navigation.navigate('AssetAIContext',{assetId:asset.id,assetKind:kind,assetName:name}),false,!asset.id),
       isOwner&&button('Public Settings',()=>open('/PublicConfig?assetId='+encodeURIComponent(asset.id)+'&assetName='+encodeURIComponent(name)),false,!asset.id)
     ]}),
     !publicOn&&(0,T.jsx)(u.default,{style:{fontSize:11,color:'#647684'},children:'Visitors cannot open private information from this link. Public visibility is controlled separately.'}),
