@@ -13,7 +13,8 @@
   "previewExecutableHandler": "anonymous public summary reader; no private history query, no writes",
   "crons": [],
   "artifactFileCount": 7521,
-  "artifactTreeSha256": "a137be9082200071886b8cf2d4023ed6a285a51c2f6c9c7e1b683edd3436ae70",
+  "artifactTreeSha256": "e78605d0ceccf6dfdae7dbd5510ff0833c379bf9ca019618fd2974bcfe15f129",
+  "freshRemoteSourceRestoreExact": true,
   "authoredInputs": [
     {
       "path": "README.md",
@@ -41,7 +42,7 @@
     },
     {
       "path": "passport-preview.css",
-      "sha256": "bb1636b829d703c3f290ec071ced13a212f722f90222906c7926cc4c8c0618cf"
+      "sha256": "42133249b7cb3c389464f76c96af3e0b1a35cf6d04e78e1290d3eb0397ed64c3"
     },
     {
       "path": "passport-preview.js",
@@ -57,7 +58,7 @@
     },
     {
       "path": "render.cjs",
-      "sha256": "ef47c5ca4325445b85cb6069528fc9c7a85c0923a5bd3f815f2d1dae09987e68"
+      "sha256": "c72e21e7730a87b1193fea91846518b9c7c78ef48ba63a6e79f18f1a0ec2929f"
     },
     {
       "path": "test.cjs",
@@ -67,6 +68,5 @@
       "path": "vercel.json",
       "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
     }
-  ],
-  "freshRemoteSourceRestoreExact": true
+  ]
 }
