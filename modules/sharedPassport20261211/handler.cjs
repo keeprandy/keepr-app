@@ -14,6 +14,7 @@ function makeHandler(read,qr){return async function handler(req,res){
  if(!p){res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(404).send(renderUnavailable('It may be private or no longer shared. Its visibility settings have not been changed.'));}
  if(surface==='code.svg'||surface==='code'){
   if(!p.sharing.qr)return res.status(404).json({error:'not_found'});
+  if(url.searchParams.get('download')==='1'||req.query?.download==='1')res.setHeader('Content-Disposition',`attachment; filename="KeeprCode-${kac}.svg"`);
   res.setHeader('Content-Type','image/svg+xml');return res.status(200).send(qr(p.keeprLink));
  }
  let c;try{c=buildContext(p,req.query?.action||url.searchParams.get('action')||null);}catch{return res.status(400).json({error:'action_unavailable'});}
