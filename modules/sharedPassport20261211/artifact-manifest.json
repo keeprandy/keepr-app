@@ -1,39 +1,39 @@
 {
-  "sourceCommit": "21d1852679ce482fc832d4400e1a2262055cfd1c",
+  "sourceCommit": "d4067a4f8cf0c0c3a2830a7ad3320e1b5267da8d",
   "baselineSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
   "baselineDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
   "database": "jjzjuqxysucqutgjnrkk",
-  "artifactFiles": 7522,
-  "artifactTreeSha256": "3180e355db28b836da09164f0bb90606b11044761fc38b60b0582d30ad471f3e",
+  "artifactFiles": 7523,
+  "artifactTreeSha256": "9272bd1dd78f2cd5bafcdd670a94bd5ea8b6323fa583ee127af382faa5933e5a",
   "freshGitHubInputRestoreExact": true,
   "authoredInputs": [
     {
       "path": "README.md",
-      "sha256": "b469552df071b77f019f645983d65810f33fa1e6ae7724b44ae056bf3f94d948"
+      "sha256": "170903a5e6aad338b4b37a59dd8fc7e0cb185f20609ef84933a515fe933123ef"
     },
     {
       "path": "build.cjs",
-      "sha256": "636df314c95779ca33a0d3815261b6301b5108d86204936ef548c39ef593734a"
+      "sha256": "9d03b875d94f7fed61e4241474ef8d6a488723ad78de6952275035960103b627"
     },
     {
       "path": "context.cjs",
-      "sha256": "2d0d1369f2e1d8d758690a776de7b803993716c9cb41845005d08d521c402784"
+      "sha256": "031dd376503cc81909ea05244ebefa557ae5be7ce0babe8b52d123ffce1e6f92"
     },
     {
       "path": "handler.cjs",
-      "sha256": "23219dde4a65027a8955bf3beb86613cd2bb70366a9cfa7620184b63bbf68e4d"
+      "sha256": "20a42944f52f4c966723558e08823533409eb609fccc13ae15044d4084fc6171"
     },
     {
       "path": "owner-gateway.js",
-      "sha256": "6a99bc6bdd5f638a8c6a35c9073dceed4347444980b6e9747a50138a5eb1186b"
+      "sha256": "b60b11965c585bb5dec2ff0e0af23748269765c511958ea48abf7b4dc6966d45"
     },
     {
       "path": "owner-patch.cjs",
-      "sha256": "020c289dc067e0b4fd784e194e8ee981b951fa061a42d194d5fd6ef30d74fc82"
+      "sha256": "0e45fa74143062ff9c36081acc1a4d568084a835743e9dda58b26801ff5e0bed"
     },
     {
       "path": "owner-test.cjs",
-      "sha256": "c8c9f9ccbfe813417c883459dab2d3c33b9192d9227f456646306a1eb7b07354"
+      "sha256": "2479fabe593c7e18bcde710748512ccd0f274071ac17375b6cfe4f971a984491"
     },
     {
       "path": "package.json",
@@ -41,11 +41,11 @@
     },
     {
       "path": "passport-preview.css",
-      "sha256": "a4979df845335aacfb6ae88a68ca8283c79225d6a6e4676870b4c2ea508a1b43"
+      "sha256": "ba549a0c501eeb388925c8ce84a57b7fd6e6e27ac0eeb2e16313055f2ed9f79e"
     },
     {
       "path": "passport-preview.js",
-      "sha256": "84f19f406353b209c03b7a960948dcbf265d4ace97a285b5e618494195eecb43"
+      "sha256": "74925315bf62f4a9502a82cf683d7ee7358cd954a7597b8927b302347cb29ed8"
     },
     {
       "path": "projection.cjs",
@@ -73,11 +73,11 @@
     },
     {
       "path": "render.cjs",
-      "sha256": "eae5e4ad8c52bda6228c8a2bebe6935ee47b344d831e99834c1ee6a3193056c6"
+      "sha256": "ba4fc793fa1a962acd7aa8757701ea0179645571c00b545c4501308c0d96729b"
     },
     {
       "path": "test.cjs",
-      "sha256": "1849444d5c91a4f1b63fae7ba69fd39875e1fc6d158260f1d6855de35d529e51"
+      "sha256": "c51fa931bc78aa5f89098ea4e1e02b20838ef6184388d9cdb37d9eb077f38909"
     },
     {
       "path": "vendor-qr.cjs",
@@ -86,51 +86,281 @@
     {
       "path": "vercel.json",
       "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
-    }
-  ],
-  "ownerModules": [
-    {
-      "id": 1548,
-      "beforeSha256": "088eea1569f3cdf1fd6d61cdc6894e6119fc580e68104cd675e467083734ea88",
-      "afterSha256": "1d840edccc16b9701c63fdb81c92aea71dc85879decd188f0c71cae47627d639"
     },
     {
-      "id": 1562,
-      "beforeSha256": "b4e577c724b8e0e1e78d063178d23648fb19f313c932c8fde96b959fc47766cb",
-      "afterSha256": "a636018a602325a65269140afd212d54b695285bc21b6f9a2868f12e20cf54f4"
+      "path": "released/1641.js",
+      "sha256": "f1afab6a018cdfded6280898d534f241ab000d6baf9cbb7c60b80e3e6ed5df44"
+    },
+    {
+      "path": "released/2305.js",
+      "sha256": "3238fb074efb7fb2a2ecc4abd88c2e5256e2505ac9c02aed67142191dcae1316"
     }
   ],
-  "ownerBundle": "index-710994b711b78d32d595d36356c5d8bd.js",
-  "ownerBundleSha256": "710994b711b78d32d595d36356c5d8bdcf3e98dcc6796722cfbacd5787940e8b",
-  "originalBundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
-  "baselineFilesPreserved": 7487,
-  "backendImplementationsPreserved": 37,
-  "modifiedExistingFiles": [
-    "config.json",
-    "functions/api/k/[kac]/context.func/.vc-config.json",
-    "functions/api/og/h/[slug].func/dist/index.html",
-    "functions/api/og/h/[slug].func/index.html",
-    "functions/api/og/hub-card/[slug].func/dist/index.html",
-    "functions/api/og/hub-card/[slug].func/index.html",
-    "functions/api/og/invite-card/[slug].func/dist/index.html",
-    "functions/api/og/invite-card/[slug].func/index.html",
-    "functions/api/og/invite/[slug].func/dist/index.html",
-    "functions/api/og/invite/[slug].func/index.html",
-    "functions/api/og/k-card/[kac].func/dist/index.html",
-    "functions/api/og/k-card/[kac].func/index.html",
-    "functions/api/og/k/[kac].func/dist/index.html",
-    "functions/api/og/k/[kac].func/index.html",
-    "functions/api/og/member-node-default.func/index.html",
-    "functions/api/og/message-card/[token].func/dist/index.html",
-    "functions/api/og/message-card/[token].func/index.html",
-    "functions/api/og/message/[token].func/dist/index.html",
-    "functions/api/og/message/[token].func/index.html",
-    "functions/api/og/system-card/[kac]/[nodeId].func/dist/index.html",
-    "functions/api/og/system-card/[kac]/[nodeId].func/index.html",
-    "functions/api/og/system/[kac]/[nodeId].func/dist/index.html",
-    "functions/api/og/system/[kac]/[nodeId].func/index.html",
-    "static/index.html"
-  ],
-  "productionChanged": false,
-  "crons": []
+  "buildManifest": {
+    "baselineSha": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+    "baselineDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "baselineDatabase": "jjzjuqxysucqutgjnrkk",
+    "previewDatabase": "jjzjuqxysucqutgjnrkk (anonymous public view; reads only)",
+    "baselineBundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+    "modifiedExistingFiles": [
+      "config.json",
+      "functions/api/k/[kac]/context.func/.vc-config.json",
+      "functions/api/og/h/[slug].func/dist/index.html",
+      "functions/api/og/h/[slug].func/index.html",
+      "functions/api/og/hub-card/[slug].func/dist/index.html",
+      "functions/api/og/hub-card/[slug].func/index.html",
+      "functions/api/og/invite-card/[slug].func/dist/index.html",
+      "functions/api/og/invite-card/[slug].func/index.html",
+      "functions/api/og/invite/[slug].func/dist/index.html",
+      "functions/api/og/invite/[slug].func/index.html",
+      "functions/api/og/k-card/[kac].func/dist/index.html",
+      "functions/api/og/k-card/[kac].func/index.html",
+      "functions/api/og/k/[kac].func/dist/index.html",
+      "functions/api/og/k/[kac].func/index.html",
+      "functions/api/og/member-node-default.func/index.html",
+      "functions/api/og/message-card/[token].func/dist/index.html",
+      "functions/api/og/message-card/[token].func/index.html",
+      "functions/api/og/message/[token].func/dist/index.html",
+      "functions/api/og/message/[token].func/index.html",
+      "functions/api/og/system-card/[kac]/[nodeId].func/dist/index.html",
+      "functions/api/og/system-card/[kac]/[nodeId].func/index.html",
+      "functions/api/og/system/[kac]/[nodeId].func/dist/index.html",
+      "functions/api/og/system/[kac]/[nodeId].func/index.html",
+      "static/index.html"
+    ],
+    "ownerModules": [
+      {
+        "id": 1548,
+        "beforeSha256": "088eea1569f3cdf1fd6d61cdc6894e6119fc580e68104cd675e467083734ea88",
+        "afterSha256": "1d840edccc16b9701c63fdb81c92aea71dc85879decd188f0c71cae47627d639"
+      },
+      {
+        "id": 1562,
+        "beforeSha256": "b4e577c724b8e0e1e78d063178d23648fb19f313c932c8fde96b959fc47766cb",
+        "afterSha256": "bbc454ef3b554b235e8d251259671253762416da2e37be6b9d4b8b4a2d413f8a"
+      },
+      {
+        "id": 1641,
+        "beforeSha256": "f1afab6a018cdfded6280898d534f241ab000d6baf9cbb7c60b80e3e6ed5df44",
+        "afterSha256": "60369f1a49992136729d7b26011264e48daddcc7ade1fb5aff01cd18acefa20e"
+      },
+      {
+        "id": 2305,
+        "beforeSha256": "3238fb074efb7fb2a2ecc4abd88c2e5256e2505ac9c02aed67142191dcae1316",
+        "afterSha256": "dcd2605f7f7a1cceb53443cd8c6ba9e7b1f48fa96af89a199bf63f837d6ff3a7"
+      }
+    ],
+    "ownerBundle": "index-2e10de561f46356bfcb3e843b6567d7c.js",
+    "ownerBundleSha256": "2e10de561f46356bfcb3e843b6567d7cc2fa088a92286520b10381ae3d53d03f",
+    "ownerHtmlShells": 22,
+    "baselineFilesPreserved": 7487,
+    "backendImplementationsPreserved": 37,
+    "previewExecutableHandler": "anonymous public summary reader; no private history query, no writes",
+    "crons": [],
+    "files": [
+      {
+        "path": "config.json",
+        "sha256": "ee00b404c0236197de5da6c99eda2e71e2cdf5a57024bf7a48b050b0efc233e6"
+      },
+      {
+        "path": "functions/api/analytics/signup.func/.vc-config.json",
+        "sha256": "b374a95fb8dedda50b4640c9d609ec686f77aab3bfadee335482b43f7a6971ed"
+      },
+      {
+        "path": "functions/api/continuity/deliver-notifications.func/.vc-config.json",
+        "sha256": "b374a95fb8dedda50b4640c9d609ec686f77aab3bfadee335482b43f7a6971ed"
+      },
+      {
+        "path": "functions/api/desktop-nudge-pilot.func/.vc-config.json",
+        "sha256": "5c81209b4996d40f9dbea8d7bae4ea776c83d76d0331c4b8e5ed927c0ec6eafe"
+      },
+      {
+        "path": "functions/api/environment/location.func/.vc-config.json",
+        "sha256": "b374a95fb8dedda50b4640c9d609ec686f77aab3bfadee335482b43f7a6971ed"
+      },
+      {
+        "path": "functions/api/environment/weather.func/.vc-config.json",
+        "sha256": "7b7ecd32b63a0499097f81eb4f06821dd9069772f9d27b385ad486188bc44977"
+      },
+      {
+        "path": "functions/api/k/[kac]/ai.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/.vc-config.json",
+        "sha256": "deb50361da0dfb431a420c589b193718675ea7cd75576e2c296c0f14775fa803"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/context.cjs",
+        "sha256": "031dd376503cc81909ea05244ebefa557ae5be7ce0babe8b52d123ffce1e6f92"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/handler.cjs",
+        "sha256": "20a42944f52f4c966723558e08823533409eb609fccc13ae15044d4084fc6171"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/projection.cjs",
+        "sha256": "a0218bc6a8987e542a0722823036fea9b4335ad9c7ce990fccc1b0c1d30eda57"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/qr-LICENSE.txt",
+        "sha256": "ce8a7590db451d4b4fe1d4febefe17470a29dae0518b15b0c3fd9c9cb016ce10"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/qr.cjs",
+        "sha256": "e0bb689e9067dc526cde547b0fe928eff87404cd8a5b3067badd2895e896b290"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/reader.cjs",
+        "sha256": "e1999becafea0a0edc6828aaf24a5327e6a3cddfcd205e564cd511ec04192937"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport/render.cjs",
+        "sha256": "ba4fc793fa1a962acd7aa8757701ea0179645571c00b545c4501308c0d96729b"
+      },
+      {
+        "path": "functions/api/k/[kac]/context.func/passport-binding.mjs",
+        "sha256": "f0dd9b25128e7369871277aaca2f3f4ef67b4bc86ce804da4765c1a15c4e211d"
+      },
+      {
+        "path": "functions/api/k/[kac]/source-file/[attachmentId].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/k/[kac]/source.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/kai/conversation.func/.vc-config.json",
+        "sha256": "97069c627615d63fe72fcaed5f3b823307582bbea233ddfbd8220adda5549ffc"
+      },
+      {
+        "path": "functions/api/kai/suggest-context.func/.vc-config.json",
+        "sha256": "97069c627615d63fe72fcaed5f3b823307582bbea233ddfbd8220adda5549ffc"
+      },
+      {
+        "path": "functions/api/kai-mailbox.func/.vc-config.json",
+        "sha256": "717d67d98b5b3934fe78d15f78961f063735b114ad1c8305dfc512a95b5dec26"
+      },
+      {
+        "path": "functions/api/keepr-admin/create-organization.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/link-cover.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/marine-runtime.func/.vc-config.json",
+        "sha256": "dec620d027d5702fe78e98dd54d6e7b36b9730d04ca2c0f763273d6a6f74bd4a"
+      },
+      {
+        "path": "functions/api/message-link/[token].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/message-link-create.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/message-link-thread/[threadId].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/h/[slug].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/hub-card/[slug].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/invite/[slug].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/invite-card/[slug].func/.vc-config.json",
+        "sha256": "cdd1d107df6fe2aa1a3dc1a3b313d7256f377a7557109dd3aeb5351b28f7c807"
+      },
+      {
+        "path": "functions/api/og/k/[kac].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/k-card/[kac].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/member-node-default.func/.vc-config.json",
+        "sha256": "cdd1d107df6fe2aa1a3dc1a3b313d7256f377a7557109dd3aeb5351b28f7c807"
+      },
+      {
+        "path": "functions/api/og/message/[token].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/message-card/[token].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/system/[kac]/[nodeId].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/og/system-card/[kac]/[nodeId].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/public-asset-request.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/public-media/[mediaId].func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/public-node/[kac]/[nodeId].func/.vc-config.json",
+        "sha256": "b374a95fb8dedda50b4640c9d609ec686f77aab3bfadee335482b43f7a6971ed"
+      },
+      {
+        "path": "functions/api/public-node-action.func/.vc-config.json",
+        "sha256": "e53565bba40a39e49cb5aa4d8e9c10188399071fbf47ffe56c3952229ef049a4"
+      },
+      {
+        "path": "functions/api/realtor/inventory-photo-upload.func/.vc-config.json",
+        "sha256": "8aa218547e1a99acd42184c185f61efecd3bd330a8808aebdcd5af1056105f4d"
+      },
+      {
+        "path": "functions/api/realtor/inventory-photos.func/.vc-config.json",
+        "sha256": "8aa218547e1a99acd42184c185f61efecd3bd330a8808aebdcd5af1056105f4d"
+      },
+      {
+        "path": "functions/api/realtor/photo-originals.func/.vc-config.json",
+        "sha256": "8aa218547e1a99acd42184c185f61efecd3bd330a8808aebdcd5af1056105f4d"
+      },
+      {
+        "path": "functions/api/realtor/workspace.func/.vc-config.json",
+        "sha256": "8aa218547e1a99acd42184c185f61efecd3bd330a8808aebdcd5af1056105f4d"
+      },
+      {
+        "path": "static/passport-preview.css",
+        "sha256": "ba549a0c501eeb388925c8ce84a57b7fd6e6e27ac0eeb2e16313055f2ed9f79e"
+      },
+      {
+        "path": "static/passport-preview.js",
+        "sha256": "74925315bf62f4a9502a82cf683d7ee7358cd954a7597b8927b302347cb29ed8"
+      }
+    ]
+  },
+  "preview": {
+    "url": "https://keepr-qbkknshc6-see-you-then.vercel.app",
+    "deployment": "dpl_AmTdpn6nXH692gHzxbKrPPcJnR4m",
+    "target": "preview",
+    "publicAccess": "Anonymous public summary only; explicit columns; no history, plans, private relationships or attachments queried",
+    "authenticatedAccess": "Existing app/client and authorization preserved; production-pinned backend; no engineering settings writes or request submissions",
+    "mailboxRoutesEnabled": false,
+    "crons": [],
+    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app"
+  },
+  "rollback": "Discard preview or reopen prior immutable deployment; production retains independent verified recovery chain."
 }
