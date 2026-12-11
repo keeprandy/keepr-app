@@ -9,10 +9,17 @@ function settingsBack(navigation,{assetId,assetName,assetType,returnTo,returnPar
  if(assetId)navigation.navigate(screen,{[idKey]:assetId,[nameKey]:assetName||''});
  else navigation.navigate('Dashboard');
 }
+function settingsChanged(ref,assetId,loading,assetRecord,fingerprint){
+ if(!assetId||loading||!assetRecord?.id)return false;
+ if(!ref.current||ref.current.assetId!==assetId){ref.current={assetId,fingerprint};return false;}
+ if(ref.current.fingerprint===fingerprint)return false;
+ ref.current={assetId,fingerprint};return true;
+}
 function patchOwner(bundle){
  const modules={};for(const id of [1548,1562,1641,2305])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
  let gateway=once(modules[1562],'get:function(){return I}','get:function(){return PassportGateway}');
- gateway=once(gateway,'},1562,[',fs.readFileSync(path.join(__dirname,'owner-gateway.js'),'utf8')+'\n},1562,[');
+ const highlightCode=fs.readFileSync(path.join(__dirname,'publication.cjs'),'utf8').replace('module.exports={passportHighlightSelection};','')+'\n'+fs.readFileSync(path.join(__dirname,'owner-highlights.js'),'utf8');
+ gateway=once(gateway,'},1562,[',fs.readFileSync(path.join(__dirname,'owner-gateway.js'),'utf8')+'\n'+highlightCode+'\nObject.defineProperty(_e,"PassportHighlights",{enumerable:true,get:function(){return PassportHighlights}});\n},1562,[');
  let overview=once(modules[1548],'children: [showPublicView && E, y.jsxs','children: [D, y.jsxs');
  overview=once(overview,'children: [!showPublicView && E, y.jsxs','children: [y.jsxs');
  overview=once(overview,`H, (0, y.jsx)(c.default, {
@@ -34,6 +41,10 @@ function patchOwner(bundle){
  ai=once(ai,'onPress: () => _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."))','onPress: () => {if (typeof window !== "undefined") window.open(publicLink.preview,"_blank","noopener,noreferrer"); else _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."));}');
  let config=once(modules[2305],'window.open(ut,"_blank","noopener,noreferrer")','window.open(new URL(`/k/${encodeURIComponent($e)}?view=public`,window.location.origin).href,"_blank","noopener,noreferrer")');
  config=once(config,'children:"Open"','children:"Preview as visitor"');
+ config=once(config,'(0,T.jsxs)(o.default,{style:A.section,children:[(0,T.jsx)(l.default,{style:A.sectionLabel,children:"Save"})','(0,T.jsx)(r(1562).PassportHighlights,{assetId:c}),(0,T.jsxs)(o.default,{style:A.section,children:[(0,T.jsx)(l.default,{style:A.sectionLabel,children:"Save"})');
+ // Loading a saved configuration is a read, not an edit. Do not autosave hydration/defaults.
+ config=once(config,'if(!c)return;if(!pt.current)return void(pt.current=!0);const e=setTimeout',`if(!(${settingsChanged.toString()})(pt,c,_,Y,JSON.stringify([oe,se,ie,je,Ce,He,Ee,Pe,Re,Fe,ze,We,Ve,qe,Ne,Ke,Qe,Z,te])))return;const e=setTimeout`);
+ config=once(config,'[oe,se,ie,je,Ce,He,Ee,Pe,Re,Fe,ze,We,Ve,qe,Ne,Ke,Qe,gt,c]),_?','[oe,se,ie,je,Ce,He,Ee,Pe,Re,Fe,ze,We,Ve,qe,Ne,Ke,Qe,gt,c,_,Y,Z,te]),_?');
  config=once(config,'children:"Public View & Actions"','children:"Public Passport & Actions"');
  config=once(config,'Mode changes the default action set and how this asset behaves publicly.','Mode sets the purpose of the Passport. Choose the visitor Actions below; Visibility controls what visitors can see.');
  config=once(config,'These settings control how your asset appears and behaves publicly.','These settings control your Public Passport and Actions. Changes apply after saving; refresh the visitor preview to see them.');
@@ -41,4 +52,4 @@ function patchOwner(bundle){
  let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
  return {bundle:next,changes};
 }
-module.exports={patchOwner,settingsBack};
+module.exports={patchOwner,settingsBack,settingsChanged};

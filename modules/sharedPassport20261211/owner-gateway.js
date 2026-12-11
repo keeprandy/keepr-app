@@ -71,6 +71,7 @@ function PassportCodeModal({visible,onClose,asset,config,kac,canonical,onCopy,on
       text(asset.name||'Keepr asset',{fontSize:22,lineHeight:28,fontWeight:'700',color:'#183147'}),
       text([asset.year,asset.make,asset.model].filter(Boolean).join(' · '),{fontSize:11,color:'#647684',marginTop:6}),
       text('KAC: '+kac,{fontSize:11,fontWeight:'600',color:'#8d753d',marginTop:10}),
+      (0,T.jsx)(Image,{accessibilityLabel:'Keepr Enabled',source:{uri:'https://app.keeprhome.com/assets/assets/public/keepr-enabled-mark-180.4c7b3fe90ab245f6e0291966628bba16.png'},resizeMode:'contain',style:{width:112,height:30,marginTop:12}}),
     (0,T.jsx)(x.default,{style:{backgroundColor:'white',alignSelf:'center',padding:16,marginTop:20,marginBottom:8},children:(0,T.jsx)(PassportQRBoundary,{value:canonical,children:(0,T.jsx)(Code,{value:canonical,size:200,quietZone:28,ecl:'M',backgroundColor:'white',color:'black'})})}),
     text('Scan to open this Passport',{fontSize:11,color:'#647684',textAlign:'center',marginBottom:18}),
       (0,T.jsx)(u.default,{selectable:true,style:{fontSize:10,lineHeight:16,color:'#647684',marginTop:14},children:canonical}),
