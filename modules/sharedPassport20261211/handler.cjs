@@ -1,5 +1,5 @@
 const {validKac,projectPassport}=require('./projection.cjs');
-const {buildContext}=require('./context.cjs');
+const {buildContext,legacyPublicContext}=require('./context.cjs');
 const {renderStory,renderAi,renderUnavailable}=require('./render.cjs');
 function makeHandler(read,qr){return async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Keepr-Projection','passport-public-v3');
@@ -18,7 +18,7 @@ function makeHandler(read,qr){return async function handler(req,res){
   res.setHeader('Content-Type','image/svg+xml');return res.status(200).send(qr(p.keeprLink));
  }
  let c;try{c=buildContext(p,req.query?.action||url.searchParams.get('action')||null);}catch{return res.status(400).json({error:'action_unavailable'});}
- if(surface==='context')return res.status(200).json(c);
+ if(surface==='context')return res.status(200).json((req.query?.purpose||url.searchParams.get('purpose'))==='llm_context'?legacyPublicContext(c):c);
  res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(surface==='ai'?renderAi(p,c):renderStory(p));
 };}
 function decodeSafe(v){try{return decodeURIComponent(v)}catch{return '';}}

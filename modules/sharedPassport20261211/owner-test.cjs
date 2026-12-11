@@ -1,9 +1,10 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {patchOwner}=require('./owner-patch.cjs');
 const original=fs.readFileSync(path.join(__dirname,'released/1562.js'),'utf8');
+const base=()=>[1548,1562,1641,2305].map(id=>fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8')).join('');
 function render(asset,user='owner',web=false){
  let factory;vm.runInNewContext(original,{__d:f=>factory=f});
- const fixture=patchOwner(fs.readFileSync(path.join(__dirname,'released/1548.js'),'utf8')+original).bundle;
+ const fixture=patchOwner(base()).bundle;
  let gatewayFactory;const webCalls=[];vm.runInNewContext(fixture,{__d:(f,id)=>{if(id===1562)gatewayFactory=f},...(web?{window:{location:{origin:'https://preview.example'},open:(...args)=>webCalls.push(args)}}:{})});
  const noop=()=>{},jsx=(type,props,key)=>({type,props,key}),linkCalls=[],states=[],navigationCalls=[];
  const hook={useState:v=>[v,x=>states.push(x)],useCallback:fn=>fn,useEffect:()=>{},Component:class {}};
@@ -17,7 +18,7 @@ test('shared owner gateway gives exact asset five direct entry points',()=>{cons
 test('provider identity cannot acquire owner settings from gateway props',()=>{const nodes=flatten(render(asset,'unrelated').node);assert(!nodes.some(n=>n.props?.accessibilityLabel==='Public Settings'));assert(nodes.some(n=>n.props?.accessibilityLabel==='Open Passport'));});
 test('private assets keep entry point but do not auto-enable visitor access or QR',()=>{const a={...asset,extra_metadata:{publicConfig:{story:{enabled:false}}}},nodes=flatten(render(a).node);assert(nodes.some(n=>n.props?.children==='Visitor view off'));assert(nodes.find(n=>n.props?.accessibilityLabel==='Show KeeprCode').props.disabled);assert.equal(a.extra_metadata.publicConfig.story.enabled,false);});
 test('larger diagnostic component is not mounted until explicitly expanded',()=>{const nodes=flatten(render(asset).node);assert(nodes.some(n=>n.props?.accessibilityLabel==='What Keepr knows'));assert(!nodes.some(n=>typeof n.type==='function'&&n.type.name==='I'));});
-test('shared overview lifts gateway before owner content and removes buried duplicate',()=>{const r=patchOwner(fs.readFileSync(path.join(__dirname,'released/1548.js'),'utf8')+original);assert.equal(r.changes.length,2);assert.match(r.bundle,/children: \[D, y\.jsxs/);assert(!r.bundle.includes('Keepr Context & enrichment'));assert(!r.bundle.includes('children: [!showPublicView && E'));});
+test('shared overview lifts gateway before owner content and removes buried duplicate',()=>{const r=patchOwner(base());assert.equal(r.changes.length,4);assert.match(r.bundle,/children: \[D, y\.jsxs/);assert(!r.bundle.includes('Keepr Context & enrichment'));assert(!r.bundle.includes('children: [!showPublicView && E'));});
 
 test('web owner controls open the exact intended route in a new tab',()=>{const r=render(asset,'owner',true),nodes=flatten(r.node);nodes.find(n=>n.props?.accessibilityLabel==='Public Settings').props.onPress();assert.equal(r.webCalls[0][0],'https://preview.example/PublicConfig?assetId='+asset.id+'&assetName=Synthetic%20asset');assert.equal(r.webCalls[0][1],'_blank');assert.equal(r.webCalls[0][2],'noopener,noreferrer');});
 test('KeeprCode opens a branded modal with canonical payload, not a bare SVG page',()=>{const r=render(asset,'owner',true),nodes=flatten(r.node);nodes.find(n=>n.props?.accessibilityLabel==='Show KeeprCode').props.onPress();assert.equal(r.webCalls.length,0);assert(r.states.includes(true));const modal=nodes.find(n=>typeof n.type==='function'&&n.type.name==='PassportCodeModal');const tree=flatten(modal.type({...modal.props,visible:true}));assert.equal(tree.find(n=>n.type==='QRCode').props.value,'https://app.keeprhome.com/k/KPR-TEST-0001');assert(tree.some(n=>n.props?.children==='KEEPR DIGITAL PASSPORT'));assert(tree.some(n=>n.props?.accessibilityLabel==='Close KeeprCode'));assert(tree.some(n=>n.props?.accessibilityLabel==='Save QR'));});

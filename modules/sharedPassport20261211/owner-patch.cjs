@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function once(source,before,after){assert.equal(source.split(before).length-1,1,'Expected released pattern exactly once');return source.replace(before,after);}
 function patchOwner(bundle){
- const modules={};for(const id of [1548,1562])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
+ const modules={};for(const id of [1548,1562,1641,2305])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
  let gateway=once(modules[1562],'get:function(){return I}','get:function(){return PassportGateway}');
  gateway=once(gateway,'},1562,[',fs.readFileSync(path.join(__dirname,'owner-gateway.js'),'utf8')+'\n},1562,[');
  let overview=once(modules[1548],'children: [showPublicView && E, y.jsxs','children: [D, y.jsxs');
@@ -19,7 +19,14 @@ function patchOwner(bundle){
             style: v.diagnostics,
             children: D
           }), `,'');
- let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
+ let ai=once(modules[1641],'Platform:n(810),Alert:n(17)','Platform:n(17),Alert:n(810)');
+ ai=once(ai,'preview: new URL(`/k/${address}/ai`, origin).href,','canonical: `https://app.keeprhome.com/k/${address}`,\n            preview: new URL(`/k/${address}?view=public`, origin).href,');
+ ai=once(ai,'let text = publicLink.preview;','let text = publicLink.canonical;');
+ ai=once(ai,'!payload.projection) throw Error("Public context unavailable")','!payload.projection || payload.projection.identity?.asset_id !== assetId || payload.keeprLink !== publicLink.canonical) throw Error("Public context unavailable")');
+ ai=once(ai,'onPress: () => _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."))','onPress: () => {if (typeof window !== "undefined") window.open(publicLink.preview,"_blank","noopener,noreferrer"); else _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."));}');
+ let config=once(modules[2305],'window.open(ut,"_blank","noopener,noreferrer")','window.open(new URL(`/k/${encodeURIComponent($e)}?view=public`,window.location.origin).href,"_blank","noopener,noreferrer")');
+ config=once(config,'children:"Open"','children:"Preview as visitor"');
+ let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
  return {bundle:next,changes};
 }
 module.exports={patchOwner};
