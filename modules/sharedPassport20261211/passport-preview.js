@@ -7,6 +7,6 @@ el('copy-assistant')?.addEventListener('click',()=>copy(el('assistant-brief').in
 el('show-code')?.addEventListener('click',()=>{el('keepr-code').hidden=!el('keepr-code').hidden;el('show-code').setAttribute('aria-expanded',String(!el('keepr-code').hidden));});
 const tabs=[el('record-tab'),el('actions-tab')].filter(Boolean);
 function select(tab,focus=false){for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;el(t.getAttribute('aria-controls')).hidden=!active;}if(focus)tab.focus();}
-for(const [i,tab]of tabs.entries()){tab.addEventListener('click',()=>{select(tab);history.replaceState(null,'',tab===tabs[1]?'#actions':'#record');});tab.addEventListener('keydown',e=>{let next;if(['ArrowLeft','ArrowRight'].includes(e.key))next=tabs[(i+1)%tabs.length];if(e.key==='Home')next=tabs[0];if(e.key==='End')next=tabs[tabs.length-1];if(next){e.preventDefault();select(next,true);}});}
+for(const [i,tab]of tabs.entries()){tab.addEventListener('click',()=>{select(tab);history.replaceState(null,'',tab===tabs[1]?'#actions':'#record');});tab.addEventListener('keydown',e=>{let next;if(['ArrowLeft','ArrowRight'].includes(e.key))next=tabs[(i+1)%tabs.length];if(e.key==='Home')next=tabs[0];if(e.key==='End')next=tabs[tabs.length-1];if(next){e.preventDefault();select(next,true);history.replaceState(null,'',next===tabs[1]?'#actions':'#record');}});}
 function fromHash(){if(tabs.length)select(location.hash==='#actions'?tabs[1]:tabs[0]);}
 window.addEventListener('hashchange',fromHash);fromHash();

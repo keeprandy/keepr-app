@@ -1,5 +1,6 @@
 const ORIGIN='https://app.keeprhome.com';
 const clean=v=>typeof v==='string'?v.trim():'';
+const validDate=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(v)||!Number.isFinite(Date.parse(v)))return false;const day=v.slice(0,10);return new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;};
 const validKac=v=>typeof v==='string'&&/^[A-Z][A-Z0-9]{1,15}-[A-Z0-9]{4}-[A-Z0-9]{4,8}$/.test(v);
 const validId=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const MODES={inquiry:'Information',for_sale:'For Sale',for_rent:'For Rent',current_story:'Current Story',system_story:'System Story',builder:'Builder'};
@@ -20,7 +21,7 @@ function projectPassport(input,kac){
  if(story.enabled!==true)return null;
  const mode=Object.hasOwn(MODES,settings.actions?.mode)?settings.actions.mode:Object.hasOwn(MODES,settings.mode)?settings.mode:'inquiry';
  const id=i.asset_id,link=`${ORIGIN}/k/${encodeURIComponent(kac)}`;
- const records=story.showTimeline==='highlights_only'?timeline.filter(r=>r.asset_id===id&&r.public_share?.asset_id===id&&r.public_share?.allowed===true&&r.public_share.scope==='highlight'&&clean(r.public_share.title)&&/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(r.performed_at||'')&&Array.isArray(r.public_share.sensitivity)&&r.public_share.sensitivity.every(k=>({financials:story.showFinancials,location:story.showLocation,person:story.showOwnerName,attachment:story.showProof}[k]===true))).map(r=>({id:clean(r.id),title:clean(r.public_share.title),date:r.performed_at,source:clean(r.public_share.source_label)||'Shared record'})):[];
+ const records=story.showTimeline==='highlights_only'?timeline.filter(r=>r.asset_id===id&&r.public_share?.asset_id===id&&r.public_share?.allowed===true&&r.public_share.scope==='highlight'&&clean(r.public_share.title)&&validDate(r.performed_at)&&Array.isArray(r.public_share.sensitivity)&&r.public_share.sensitivity.every(k=>({financials:story.showFinancials,location:story.showLocation,person:story.showOwnerName,attachment:story.showProof}[k]===true))).map(r=>({id:clean(r.id),title:clean(r.public_share.title),date:r.performed_at,source:clean(r.public_share.source_label)||'Shared record'})):[];
  const sharedResources=story.showProof===true?resources.filter(r=>r.asset_id===id&&r.public_share?.asset_id===id&&r.public_share?.allowed===true&&r.public_share.scope==='resource'&&Array.isArray(r.public_share.sensitivity)&&r.public_share.sensitivity.length===0&&clean(r.public_share.title)).map(r=>({title:clean(r.public_share.title),source:clean(r.public_share.source_label)||'Shared resource'})):[];
  return {schema:'keepr.passport.public.v3',viewer:'public visitor',purpose:mode,modeLabel:MODES[mode],
  identity:{asset_id:id,kac_id:kac,name:clean(i.name)||'Keepr asset',kind:clean(i.type)||'asset',year:typeof i.year==='number'?i.year:null,make:clean(i.make),model:clean(i.model),length_feet:typeof i.length_feet==='number'?i.length_feet:null},
