@@ -56,7 +56,7 @@ function PassportCodeModal({visible,onClose,asset,config,kac,canonical,onCopy,on
       (0,T.jsx)(Image,{source:r(752),resizeMode:'contain',style:{width:35,height:40}}),
       (0,T.jsxs)(x.default,{style:{flex:1},children:[text('KEEPR DIGITAL PASSPORT',{color:'#d5c18c',fontSize:9,fontWeight:'700',letterSpacing:1.4}),text('KeeprCode',{color:'white',fontSize:22,fontWeight:'700',marginTop:4})]}),
       (0,T.jsx)(f.default,{accessibilityRole:'button',accessibilityLabel:'Close KeeprCode',onPress:onClose,style:{padding:10},children:text('×',{fontSize:27,color:'#fff'})})]}),
-    (0,T.jsx)(x.default,{style:{backgroundColor:'white',alignSelf:'center',padding:16,marginTop:20,marginBottom:8},children:(0,T.jsx)(PassportQRBoundary,{value:canonical,children:(0,T.jsx)(Code,{value:canonical,size:220,backgroundColor:'white',color:'black'})})}),
+    (0,T.jsx)(x.default,{style:{backgroundColor:'white',alignSelf:'center',padding:16,marginTop:20,marginBottom:8},children:(0,T.jsx)(PassportQRBoundary,{value:canonical,children:(0,T.jsx)(Code,{value:canonical,size:200,quietZone:28,ecl:'M',backgroundColor:'white',color:'black'})})}),
     text('Scan to open this Passport',{fontSize:11,color:'#647684',textAlign:'center',marginBottom:18}),
     hero&&(0,T.jsx)(Image,{source:{uri:hero},resizeMode:'contain',style:{width:'100%',height:115,backgroundColor:'#edf1f3'}}),
     (0,T.jsxs)(x.default,{style:{paddingHorizontal:22,paddingTop:18},children:[
