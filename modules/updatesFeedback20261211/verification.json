@@ -1,0 +1,82 @@
+{
+  "feature": "whats-new-and-feedback",
+  "checkedAt": "2026-12-11T17:55:41.832Z",
+  "status": "source-implemented-not-released",
+  "tests": {
+    "command": "node --test modules/updatesFeedback20261211/product.test.mjs modules/updatesFeedback20261211/api.test.mjs",
+    "passed": 16,
+    "failed": 0,
+    "database": "PostgreSQL 18.7 / PGlite 0.5.17 with synthetic auth/admin fixtures"
+  },
+  "ui": {
+    "sharedComponentsCompiled": true,
+    "browserAcceptance": false,
+    "nativeAcceptance": false,
+    "offlineReview": "output/updates-feedback20261211/review.html",
+    "offlineReviewSha256": "7370dcdd6411acb04a4412e5337f5b8c994b3fbdf140cd34d842af08663b41e6",
+    "blockers": [
+      "Local TCP listen denied EPERM",
+      "Browser policy disallows file URLs"
+    ]
+  },
+  "production": {
+    "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "source": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+    "database": "jjzjuqxysucqutgjnrkk",
+    "identityRecheckedViaVercel": true,
+    "changed": false
+  },
+  "hostedMigrationApplied": false,
+  "emailsSent": 0,
+  "configurationChanged": false,
+  "sourceIntegration": [
+    {
+      "file": "App.js",
+      "beforeSha256": "5b3f56742393c6d001a5ad651cf54afe356e05b4529a2dc904b27660b58c7283",
+      "afterSha256": "4a1e4cd406431374fc84642dd92cfa2f7a16d8527270952a5e34979618a94415"
+    },
+    {
+      "file": "components/SidebarNav.js",
+      "beforeSha256": "39cbd9fb94b623929088ef373f9e4aef62fc2cfa79d070261014752a6ef71d69",
+      "afterSha256": "ccd1e31704be7174cd95e2221cc06f2dc11e3db6805b562a618c874f2570fd9e"
+    },
+    {
+      "file": "components/navigation/MobileNavDrawer.js",
+      "beforeSha256": "af4569db52b2eabd6b251cf32ff29d2a0fa2bd02696486c16567aa143101106a",
+      "afterSha256": "387860e0c0eb3efb2c82b346e8a55892e5bd73764d48d5ae7137f22cd661408d"
+    },
+    {
+      "file": "screens/SettingsScreen.js",
+      "beforeSha256": "1e1c24c389dd326eedbf2e620ecd19ab7fa46998842d9634b7906e26551dfbf0",
+      "afterSha256": "9134ab981e555e622a5bac3baef03a73eac4dc263d26d52716b6b2e0346ca2f3"
+    },
+    {
+      "file": "screens/KeeprAdminHomeScreen.js",
+      "beforeSha256": "45d83812b81be6187566a4f7a330e67409f0c7a37d8638ce7794e78901c4c328",
+      "afterSha256": "3cc4bf398d18ce4cc001f36d11ff3a7d4c6266ffaba17b6606d06e98e1291ea8"
+    },
+    {
+      "file": "vercel.json",
+      "beforeSha256": "2080ccdfa2abad0d9b5efcb342ace00859d0240051774459a60e5320c7d514ff",
+      "afterSha256": "cb59213be18a7d8c227e9e15c731eabf688ec811908c1f1f045f48cb9cf43e74"
+    },
+    {
+      "file": "api/product-updates/deliver.js",
+      "beforeSha256": null,
+      "afterSha256": "e9bdf5e682b2a2c9c72d4acd0455e7f2d2500382ab2880601ad7112ffe7e7c0c"
+    },
+    {
+      "file": "api/product-updates/unsubscribe.js",
+      "beforeSha256": null,
+      "afterSha256": "27828a94503063914fbfc09692f4e8716bd0aab530158428a5adbd1ce8f3028e"
+    }
+  ],
+  "remaining": [
+    "Isolated release assembly on latest verified baseline",
+    "Hosted migration and real account isolation",
+    "Configured/admin test email delivery",
+    "Controlled opted-in user email/unsubscribe acceptance",
+    "Browser/mobile and native entry-point acceptance",
+    "Production publication separately authorized"
+  ]
+}

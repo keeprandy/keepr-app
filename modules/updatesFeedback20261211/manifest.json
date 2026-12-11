@@ -1,0 +1,107 @@
+{
+  "kind": "feature-source-checkpoint",
+  "baseSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "productionEquivalent": false,
+  "files": [
+    {
+      "file": "modules/updatesFeedback20261211/README.md",
+      "bytes": 7625,
+      "sha256": "9a6d865f261c7b49960adcfbcb8ce5a12b35670c81aa0dad340266efedf4be09"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/UpdatesViews.js",
+      "bytes": 18893,
+      "sha256": "28dfd2536426dcd8b52cd3a411bf2782d9a8d2ac8a9d6f42cc5340cb9f89d165"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/api.test.mjs",
+      "bytes": 2702,
+      "sha256": "ff34930b72a623fca86c0329acc4aa2aa2ac114a811c5877f41fc6ee502fd2ae"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/candidate.sql",
+      "bytes": 19145,
+      "sha256": "bb837561d9294d4efff88cdecec4294db4e4a4610736e310d43ed6abed97d62b"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/email.env.example",
+      "bytes": 598,
+      "sha256": "0bf8583bc7869ec6b2f24a7862ae3b6b6cc1146a2b083939dbd91f392d5d5f17"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/email.mjs",
+      "bytes": 3635,
+      "sha256": "3f0424748f7a6b3d6d42991e81238dd32770716d5c501782b0e82d84dcb3c213"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/integrate.mjs",
+      "bytes": 7651,
+      "sha256": "03041854a287c2d20604e611622a1f4e300542c460161c033dbda09836d49630"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/package.json",
+      "bytes": 388,
+      "sha256": "fb4762cd5d2120cbd831a2c22302ce5000d9270e9c9f4754038300e32864b2f3"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/pglite-worker.mjs",
+      "bytes": 1109,
+      "sha256": "4575e03312fa451108fb000a4513a7ad97b2a1334f8655de9094269aee732b43"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/preview-entry.jsx",
+      "bytes": 3178,
+      "sha256": "f6b47dd8966a28f4e986b3d000977564c62a9b0f77406eeff62bedd0696036cf"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/preview-offline.js",
+      "bytes": 3685,
+      "sha256": "bfa65b7e9f94e8ac116c6bb4560b87ae77c581cf7a5335ae6aa2edc3f5b523f0"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/preview.mjs",
+      "bytes": 3952,
+      "sha256": "b458b00e67f61f0af029422e105dca5b1c228f436fb70fadea3c2bc969cdfba5"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/product.test.mjs",
+      "bytes": 9555,
+      "sha256": "59ef70665d2bccfd89e68862fab466ddea194461f5244d15a6c396ca57fa97c7"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/screens.js",
+      "bytes": 1114,
+      "sha256": "1c935c1933913987f48fe013aa4da5ea58f4eeba56098168fe0656c993041886"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/server.mjs",
+      "bytes": 3803,
+      "sha256": "8a24095ebf0623ebed3c0edee172f538928b23dbf148130eaad4d669cd7fc4d7"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/service.js",
+      "bytes": 1225,
+      "sha256": "c1e82020ecf293d903dbfafc312b8b63ace6053ccc00a697b81d60ce6b12d5dd"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/source-integration.patch",
+      "bytes": 9313,
+      "sha256": "ae70bc2be27eebd41771c36420699745506c51ebc8f7848c553b9267ad1e50e4"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/test-database.mjs",
+      "bytes": 3870,
+      "sha256": "564b6832f5c78768032c836fbae6f087ae17ae5a6ef7460f9bee81e4d7834a03"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/unread.js",
+      "bytes": 1666,
+      "sha256": "00f76dc1c5672efa76f2a5d7407e04dfb285332061d7eb54f21f83d148bc85e9"
+    },
+    {
+      "file": "modules/updatesFeedback20261211/verification.json",
+      "bytes": 3226,
+      "sha256": "73174d7d93f4fba6ab8e8561bfbc599e6cc53a2121b28a322d1bda31a3c6a23e"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "keepr-updates-feedback-candidate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test product.test.mjs api.test.mjs",
+    "build:review": "node preview.mjs --offline",
+    "review:sql": "node preview.mjs",
+    "integrate:check": "node integrate.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "esbuild": "0.14.47"
+  }
+}

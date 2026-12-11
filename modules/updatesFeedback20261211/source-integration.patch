@@ -1,0 +1,177 @@
+--- a/App.js
++++ b/App.js
+@@ -244,6 +244,7 @@
+ 
+ // Other
+ import SettingsScreen from "./screens/SettingsScreen";
++import { ProductUpdatesScreen } from "./modules/updatesFeedback20261211/screens";
+ import OAuthConsentScreen from "./screens/OAuthConsentScreen";
+ import PublicConfigScreen from "./screens/PublicConfigScreen";
+ import PublicConfigAssetPickerScreen from "./screens/PublicConfigAssetPickerScreen";
+@@ -424,6 +425,7 @@
+     if (path === "/home" || path.startsWith("/home/")) return "PersonalModule";
+     if (path === "/garage" || path.startsWith("/garage/")) return "PersonalModule";
+     if (path === "/boats" || path.startsWith("/boats/")) return "PersonalModule";
++    if (path === "/whats-new") return "ProductUpdates";
+     if (path === "/settings" || path.startsWith("/settings/")) return "PersonalModule";
+     if (path === "/oauth/consent") return "OAuthConsent";
+     if (path === "/messages" || path.startsWith("/messages/")) return "PersonalModule";
+@@ -698,6 +700,7 @@
+     WilsonAdmin: "wilson-legacy/admin",
+     WilsonSettings: "wilson-legacy/settings",
+     WilsonBoat: "wilson-legacy/boats/:assetId",
++    ProductUpdates: "whats-new",
+     KeeprAdminHome: "keepr-admin",
+     KeeprAdminOrgDetail: "keepr-admin/org/:organizationId",
+     ActivatorHome: "activator",
+@@ -3074,6 +3077,7 @@
+             }
+           />
+ 
++          <RootStack.Screen name="ProductUpdates" component={ProductUpdatesScreen} />
+           <RootStack.Screen name="Environment" component={EnvironmentScreen} />
+           {Platform.OS === "web" && <RootStack.Screen name="GlobalSearch" component={GlobalSearchScreen} />}
+           {Platform.OS === "web" && <RootStack.Screen name="OwnerHub" component={OwnerHubScreen} />}
+--- a/components/SidebarNav.js
++++ b/components/SidebarNav.js
+@@ -1,4 +1,5 @@
+ import {useEngagement} from "../realtor/useEngagement";
++import { ProductUpdatesBadge } from "../modules/updatesFeedback20261211/unread";
+ import React, { useMemo, useEffect, useState, useCallback } from "react";
+ import { View, Text, TouchableOpacity, StyleSheet, Image, Platform } from "react-native";
+ import { Ionicons } from "@expo/vector-icons";
+@@ -932,7 +933,7 @@
+ const navItems = useMemo(() => {
+   const withEngagementLinks = (baseItems) => {
+     const extra=[...(realtorEnabled?[{key:"MyListings",label:"My Listings",icon:"people-outline"}]:[]),...(realtorEntries.some(e=>e.role==="homeowner")?[{key:"CollaborationPortal",label:"Collaboration Portal",icon:"people-outline"}]:[])];
+-    return [...baseItems.slice(0,1),...extra,...baseItems.slice(1)];
++    return [...baseItems.slice(0,1),...extra,...baseItems.slice(1),{key:"ProductUpdates",label:"What’s new & feedback",icon:"megaphone-outline"}];
+   };
+ 
+   const workspaceItems = navItemsForWorkspace(sidebarWorkspace);
+@@ -1031,6 +1032,7 @@
+    * SAFE navigation wrapper
+    */
+   const go = (key) => {
++    if(key==="ProductUpdates"){navigationRef.navigate("ProductUpdates");return;}
+     if(key==="Environment"){navigationRef.navigate("Environment");return;}
+     if(key==="MyListings"||key==="CollaborationPortal"){navigationRef.navigate(key);return;}
+   if (key === "__sign_out__") {
+@@ -1451,6 +1453,7 @@
+           </Text>
+         ) : null}
+ 
++        {item.key === "ProductUpdates" ? <ProductUpdatesBadge /> : null}
+         {item.key === "Notifications" && badgeText ? (
+           isCollapsed ? (
+             <View style={styles.badgeDot}>
+--- a/components/navigation/MobileNavDrawer.js
++++ b/components/navigation/MobileNavDrawer.js
+@@ -19,7 +19,10 @@
+ import { colors, radius, spacing } from "../../styles/theme";
+ import appLogo from "../../assets/app_logo_icon.png";
+ 
++import { ProductUpdatesBadge } from "../../modules/updatesFeedback20261211/unread";
++
+ const DRAWER_ITEMS = [
++  { key: "ProductUpdates", label: "What’s new & feedback", icon: "megaphone-outline" },
+   { key: "Dashboard", label: "Dashboard", icon: "grid-outline" },
+   { key: "Environment", label: "Environment", icon: "earth-outline" },
+   { key: "MyHome", label: "Homes", icon: "home-outline" },
+@@ -123,6 +126,7 @@
+       parent.navigate("MyHubs");
+       return;
+     }
++    if (item.key === "ProductUpdates") { parent.navigate("ProductUpdates"); return; }
+     if (item.key === "PlanUpgrade") {
+       parent.navigate("PlanUpgrade");
+       return;
+@@ -194,6 +198,7 @@
+                   <Ionicons name={item.icon} size={20} color="#CBD5E1" />
+                 </View>
+                 <Text style={styles.navLabel}>{item.label}</Text>
++                {item.key === "ProductUpdates" ? <ProductUpdatesBadge /> : null}
+                 {badges[item.key] ? (
+                   <View style={styles.badge}>
+                     <Text style={styles.badgeText}>{badges[item.key]}</Text>
+--- a/screens/SettingsScreen.js
++++ b/screens/SettingsScreen.js
+@@ -626,6 +626,9 @@
+           <NotificationSettingsCard />
+         </View>
+ 
++        <View style={styles.section}><Text style={styles.sectionLabel}>Updates & feedback</Text><View style={styles.card}>
++          <Row icon="megaphone-outline" iconBg={colors.surfaceSubtle} title="What's new & feedback" subtitle="See improvements, send an idea, and choose product update emails" onPress={() => navigationRef.navigate("ProductUpdates")} />
++        </View></View>
+         {/* PUBLIC VIEW */}
+         <View style={styles.section}>
+           <View style={styles.card}>
+--- a/screens/KeeprAdminHomeScreen.js
++++ b/screens/KeeprAdminHomeScreen.js
+@@ -1,4 +1,5 @@
+ import KeeprAdminOwnerDirectory from "./KeeprAdminOwnerDirectory";
++import { AdminProductUpdatesPanel } from "../modules/updatesFeedback20261211/screens";
+ import KeeprAdminUsageScreen from "./KeeprAdminUsageScreen";
+ import AdminActivators from "../realtor/AdminActivators";
+ import { Ionicons } from "@expo/vector-icons";
+@@ -190,7 +191,7 @@
+ 
+ export default function KeeprAdminHomeScreen({ navigation }) {
+   const [section, setSection] = useState(() => Platform.OS === "web" && typeof window !== "undefined" &&
+-    ["realtors", "usage"].includes(new URLSearchParams(window.location.search).get("section")) ? new URLSearchParams(window.location.search).get("section") : "organizations");
++    ["realtors", "usage", "feedback"].includes(new URLSearchParams(window.location.search).get("section")) ? new URLSearchParams(window.location.search).get("section") : "organizations");
+   const [query, setQuery] = useState("");
+   const [orgTypeFilter, setOrgTypeFilter] = useState("");
+   const [results, setResults] = useState([]);
+@@ -267,7 +268,7 @@
+       <View style={styles.header}>
+         <View>
+           <Text style={styles.eyebrow}>Keepr Admin</Text>
+-          <Text style={styles.title}>{section === "usage" ? "Usage & costs" : section === "owners" ? "Owner Accounts" : section === "realtors" ? "Realtors" : "Organizations"}</Text>
++          <Text style={styles.title}>{section === "feedback" ? "Updates & feedback" : section === "usage" ? "Usage & costs" : section === "owners" ? "Owner Accounts" : section === "realtors" ? "Realtors" : "Organizations"}</Text>
+         </View>
+         <View style={styles.badge}>
+           <Ionicons name="shield-checkmark-outline" size={16} color={colors.primary} />
+@@ -276,7 +277,7 @@
+       </View>
+ 
+       <View style={styles.filterRow}>
+-        {[["organizations", "Organizations"], ["owners", "Owner Accounts"], ["realtors", "Realtors"], ...(Platform.OS === "web" ? [["usage", "Usage & costs"]] : [])].map(([key, label]) => (
++        {[["organizations", "Organizations"], ["owners", "Owner Accounts"], ["realtors", "Realtors"], ["feedback", "Updates & feedback"], ...(Platform.OS === "web" ? [["usage", "Usage & costs"]] : [])].map(([key, label]) => (
+           <TouchableOpacity
+             key={key}
+             accessibilityRole="tab"
+@@ -289,7 +290,7 @@
+         ))}
+       </View>
+ 
+-      {section === "usage" && Platform.OS === "web" ? <KeeprAdminUsageScreen /> : section === "owners" ? (Platform.OS === "web" ? <KeeprAdminOwnerDirectory /> : <OwnerAccountsPanel />) : section === "realtors" ? <AdminActivators /> : <>
++      {section === "feedback" ? <AdminProductUpdatesPanel /> : section === "usage" && Platform.OS === "web" ? <KeeprAdminUsageScreen /> : section === "owners" ? (Platform.OS === "web" ? <KeeprAdminOwnerDirectory /> : <OwnerAccountsPanel />) : section === "realtors" ? <AdminActivators /> : <>
+       <View style={styles.createPanel}>
+         <View style={styles.sectionHeader}>
+           <View>
+--- a/vercel.json
++++ b/vercel.json
+@@ -1,5 +1,6 @@
+ {
+   "functions": {
++    "api/product-updates/deliver.js": { "maxDuration": 60 },
+     "api/og/member-node-default.js": {
+       "includeFiles": "assets/kog/member-node-default.png"
+     },
+@@ -44,6 +45,7 @@
+     { "source": "/((?!api/|_expo/|assets/).*)", "destination": "/" }
+   ],
+   "crons": [
++    { "path": "/api/product-updates/deliver", "schedule": "*/5 * * * *" },
+     { "path": "/api/continuity/deliver-notifications", "schedule": "*/5 * * * *" }
+   ]
+ }
+--- /dev/null
++++ b/api/product-updates/deliver.js
+@@ -0,0 +1 @@
++export { deliveryHandler as default } from '../../modules/updatesFeedback20261211/server.mjs';
+--- /dev/null
++++ b/api/product-updates/unsubscribe.js
+@@ -0,0 +1 @@
++export { unsubscribeHandler as default } from '../../modules/updatesFeedback20261211/server.mjs';
