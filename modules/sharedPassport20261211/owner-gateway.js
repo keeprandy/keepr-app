@@ -33,7 +33,7 @@ function PassportGateway(props) {
       button('Copy KeeprLink',copyLink,false,!kac),
       button('Show KeeprCode',()=>setCodeOpen(true),false,!kac||!publicOn||config.sharing?.enabled!==true||config.story?.showQrShare===false),
       button('Open AI Context',()=>navigation.navigate('AssetAIContext',{assetId:asset.id,assetKind:kind,assetName:name}),false,!asset.id),
-      isOwner&&button('Public Settings',()=>open('/PublicConfig?assetId='+encodeURIComponent(asset.id)+'&assetName='+encodeURIComponent(name)),false,!asset.id)
+      isOwner&&button('Public Settings',()=>navigation.navigate('PublicConfig',{assetId:asset.id,assetName:name}),false,!asset.id)
     ]}),
     !publicOn&&(0,T.jsx)(u.default,{style:{fontSize:11,color:'#647684'},children:'Visitors cannot open private information from this link. Public visibility is controlled separately.'}),
     !!message&&(0,T.jsx)(u.default,{accessibilityLiveRegion:'polite',style:{fontSize:11,color:'#3b6851'},children:message}),

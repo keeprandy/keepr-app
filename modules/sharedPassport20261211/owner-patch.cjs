@@ -1,6 +1,14 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function once(source,before,after){assert.equal(source.split(before).length-1,1,'Expected released pattern exactly once');return source.replace(before,after);}
+function settingsBack(navigation,{assetId,assetName,assetType,returnTo,returnParams}){
+ if(navigation.canGoBack?.()){navigation.goBack();return;}
+ if(returnTo&&returnTo!=='PublicConfig'){navigation.navigate(returnTo,returnParams||{});return;}
+ const destinations={boat:['BoatStory','boatId','boatName'],vehicle:['VehicleStory','vehicleId','vehicleName'],home:['HomeStory','homeId','homeName']};
+ const [screen,idKey,nameKey]=destinations[assetType]||['OtherAssetStory','assetId','assetName'];
+ if(assetId)navigation.navigate(screen,{[idKey]:assetId,[nameKey]:assetName||''});
+ else navigation.navigate('Dashboard');
+}
 function patchOwner(bundle){
  const modules={};for(const id of [1548,1562,1641,2305])modules[id]=fs.readFileSync(path.join(__dirname,'released',id+'.js'),'utf8');
  let gateway=once(modules[1562],'get:function(){return I}','get:function(){return PassportGateway}');
@@ -26,7 +34,8 @@ function patchOwner(bundle){
  ai=once(ai,'onPress: () => _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."))','onPress: () => {if (typeof window !== "undefined") window.open(publicLink.preview,"_blank","noopener,noreferrer"); else _reactNative.Linking.openURL(publicLink.preview).catch(() => setShareStatus("Couldn’t open the public preview."));}');
  let config=once(modules[2305],'window.open(ut,"_blank","noopener,noreferrer")','window.open(new URL(`/k/${encodeURIComponent($e)}?view=public`,window.location.origin).href,"_blank","noopener,noreferrer")');
  config=once(config,'children:"Open"','children:"Preview as visitor"');
+ config=once(config,'onPress:()=>e.goBack(),style:A.backButton',`accessibilityRole:"button",accessibilityLabel:"Back to asset",onPress:()=>(${settingsBack.toString()})(e,{assetId:c,assetName:M,assetType:U,returnTo:z,returnParams:D}),style:A.backButton`);
  let next=bundle;const changes=[];for(const [id,after]of [[1548,overview],[1562,gateway],[1641,ai],[2305,config]]){next=once(next,modules[id],after);changes.push({id,beforeSha256:hash(modules[id]),afterSha256:hash(after)});}
  return {bundle:next,changes};
 }
-module.exports={patchOwner};
+module.exports={patchOwner,settingsBack};
