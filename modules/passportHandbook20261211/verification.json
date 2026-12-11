@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-11",
+  "status": "working public-context handbook preview; not production ready",
+  "sourceCommit": "92000e0339bc8a8f2ae5df143bd8a52e8100c083",
+  "branch": "feature/passport-handbook-20261211",
+  "baseline": {
+    "source": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+    "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "database": "jjzjuqxysucqutgjnrkk"
+  },
+  "preview": {
+    "deployment": "dpl_3JMVrDncDQDrtCabZo5bgu7veMMh",
+    "url": "https://keepr-n8olj889f-see-you-then.vercel.app/k/BOAT-2008-3BOZ95?view=public",
+    "target": "preview",
+    "databaseAccess": "Anonymous read of existing public_asset_story_summary only. No owner/service tokens forwarded.",
+    "publicConfiguration": "Live saved PublicConfig, not a fixture snapshot",
+    "readColumns": "Explicit identity, hero placement and public configuration/narrative only",
+    "liveDataExportCommitted": false
+  },
+  "implemented": [
+    "Prominent existing Passport/Link/QR/AI/Public Settings entry points",
+    "Four ownership jobs with defined subtasks",
+    "One shared browser/server scoped-context contract",
+    "Readable job brief and structured context copy controls",
+    "Live public configuration drives mode and Action choices",
+    "Existing public service request handoff retains exact Harris and Request service selection",
+    "Existing public Story enablement gate remains in force",
+    "Missing inputs, source authority and expected evidence remain explicit"
+  ],
+  "validation": {
+    "syntheticTests": 25,
+    "failures": 0,
+    "remoteAuthoredInputReadback": 12,
+    "freshRemoteSourceRestoreExact": true,
+    "recoveredArtifactFiles": 7521,
+    "artifactTreeSha256": "e78605d0ceccf6dfdae7dbd5510ff0833c379bf9ca019618fd2974bcfe15f129",
+    "hostedChecks": {
+      "forwardedModeDoesNotWiden": true,
+      "wholeJobHasIdentity": true,
+      "subtaskNarrows": true,
+      "unknownJobRejected": true,
+      "otherAssetDenied": true,
+      "cronUnavailable": true,
+      "productionUnchanged": true
+    },
+    "browser": [
+      "Approved hero, actual identity, saved Current Story mode and five saved action types displayed",
+      "Oil-service job updates known data, five missing inputs and existing service request link",
+      "Prepare subtask narrows to procedure, prior-service evidence and approval gaps",
+      "Inspect context shows same scoped JSON contract as endpoint",
+      "Copy structured context displays success feedback; independent clipboard bridge read returned empty, so payload not certified",
+      "Request link opened existing live public form with 2009 Harris Kayot and Request service selected",
+      "No request submitted; no fields changed in live request form"
+    ],
+    "screenshots": [
+      "output/playwright/passport-handbook-20261211/cover-desktop.jpg",
+      "output/playwright/passport-handbook-20261211/oil-service-desktop.jpg"
+    ],
+    "finalUiReloadVerified": true,
+    "finalScopedContextMatchesTestedContract": true
+  },
+  "boundaries": {
+    "noProductionDeployment": true,
+    "noProductionMigration": true,
+    "noLiveSettingsChange": true,
+    "noAutomaticRequestOrMessage": true,
+    "noNewAssetOrPassportDatabase": true,
+    "noMailboxOrCronInvocation": true,
+    "backendImplementationsBytePreserved": 37
+  },
+  "remaining": [
+    "Public reading only; authenticated owner/dealer/OEM job context not integrated or certified.",
+    "No real history/resources are fetched because applicable item-level public grants were not established. Empty chapters are deliberate, not a complete record.",
+    "The original production public AI/context metadata privacy mismatch remains unresolved; this separate preview does not repair it live.",
+    "No installed-engine facts, service procedure, oil specification or completion is inferred from model/identity or narrative.",
+    "No direct owner asset-section replacement is deployed. This preview is the handbook destination.",
+    "Public Settings opens original authenticated production screen; authorization remains that screen's responsibility.",
+    "Request flow handoff verified read-only; actual submission/replay/approval/evidence-return not certified.",
+    "Copy feedback verified; independent clipboard payload verification failed because the bridge returned empty.",
+    "Mobile browser validation remains unverified after prior phone-emulation approval rejection. No retry or workaround.",
+    "Not a robot, IDS, CRM, autonomous execution or physical-work integration. Context can be consumed externally but no new external write connector is certified.",
+    "Lifelong build/configuration/handoff continuity is the domain direction; no factory/delivery/storage events were fabricated."
+  ],
+  "rollback": {
+    "preview": "Use prior immutable preview https://keepr-b97w8tbw3-see-you-then.vercel.app or discard this candidate.",
+    "production": "Unchanged at dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "database": "No writes/migrations performed; no database rollback needed."
+  }
+}
