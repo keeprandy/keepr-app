@@ -1,131 +1,246 @@
 {
   "date": "2026-12-11",
-  "status": "Preview candidate; production gates remain for governed history, relationship projection and cross-account acceptance",
-  "branch": "feature/shared-passport-20261211",
-  "sourceCommit": "a9851addef3a30f942d78835dd9de03bfe20ee32",
+  "status": "Preview implementation; gallery restoration live-checked, highlight publishing acceptance and full release gates remain",
+  "sourceCommit": "b5783ef11c615f0ca4c55326b1e6de13c8028a81",
   "pullRequest": "https://github.com/keeprandy/keepr-app/pull/21",
   "baseline": {
     "source": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
     "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
-    "database": "jjzjuqxysucqutgjnrkk"
+    "database": "jjzjuqxysucqutgjnrkk",
+    "bundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01"
   },
   "preview": {
-    "url": "https://keepr-r8dvqba8p-see-you-then.vercel.app",
-    "deployment": "dpl_HarDTrTgCd21K8n4o72UE7Cs259Q",
+    "url": "https://keepr-op7pykt95-see-you-then.vercel.app",
+    "deployment": "dpl_5jhLPR34qP4pBVcHzwURgE8BUDEz",
+    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app",
+    "independentRestore": {
+      "deployment": "dpl_Es36HfuBcWtrGs9iEoetkthRTHTc",
+      "url": "https://keepr-6j1u6y1ug-see-you-then.vercel.app"
+    },
     "target": "preview",
-    "publicAccess": "Anonymous public summary only; explicit columns; no history, plans, private relationships or attachments queried",
-    "authenticatedAccess": "Existing app/client and authorization preserved; production-pinned backend; no engineering settings writes or request submissions",
+    "ownerBundle": "index-14d562a066ea0a7ed2d286bea5a809bb.js",
     "mailboxRoutesEnabled": false,
     "crons": [],
-    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app",
-    "branchAutomaticRootBuilds": false,
-    "branchDeploymentRule": "git.deploymentEnabled[feature/shared-passport-20261211]=false; explicit verified module preview only"
+    "automaticBranchRootDeployments": false
+  },
+  "implementation": {
+    "gallery": "Existing public-story-media exact-KAC function; only is_showcase=true image IDs. No captions, filenames, notes, external links or raw storage paths exposed. Settings gate gallery on Story, AI and context.",
+    "viewer": "Full-size dialog, next/previous, keyboard arrows, Escape/close, hero click. Eight Yamaha photos returned in final API; opening and Next browser-verified on equivalent renderer.",
+    "badging": "Existing official Keepr Enabled mark on hero, Showcase thumbnails, full-size viewer and owner/visitor QR cards. Activation identity does not assert verification.",
+    "highlights": "Owner-only picker in existing PublicConfig selects actual current service_records, reviews public title/detail and sensitivity. Explicit Publish updates only existing publicConfig.story.passportHighlights with latest metadata and updated_at concurrency check; no second asset/database/route.",
+    "publicHistory": "Anonymous timeline query only after reviewed IDs exist, constrained to exact KAC and asset and selected IDs; reads real date and counts, never raw titles, notes or attachments. Approved titles/details come from reviewed config. Same projection on page, AI and API.",
+    "proof": "Counts require explicit per-highlight choice and saved proof/badge permissions. No attachment contents or unsupported Verified certification published.",
+    "settings": "Mode/defaults intact. Hydration does not trigger autosave; user edits retain existing save behavior. No engineering Publish/Save actions or migrations executed."
   },
   "validation": {
-    "syntheticChecks": 43,
+    "automatedChecks": 50,
     "failures": 0,
-    "sourceFilesReadBackExactly": 23,
-    "freshGitHubRestoreExact": true,
-    "artifactFiles": 7523,
-    "artifactTreeSha256": "6ba88807e914f7a3000f04feacf3cb8abfb6a80348929ecca123060862c4e961",
-    "ownerBundleSha256": "784403b56d2a4fc1bcc76c665c1cafbce670e55b8d500e01d9304e8de04a6459",
-    "liveAssets": [
-      "Harris boat and Alfa vehicle render their own saved public projection",
-      "Two private fleet assets remain unavailable",
-      "Story, assistant and context API use the same public projection",
-      "Forged owner/mode/other-KAC parameters produce unchanged public context",
-      "Request-service scope narrows actions to one existing enabled action",
-      "Canonical QR SVG endpoint returns the existing production link payload",
-      "Mailbox routes return404; production alias unchanged",
-      "Current source: forged mode/viewer/assetId query leaves Yamaha API context exactly unchanged; saved current_story versus Alfa inquiry confirmed; private Bennington remains404"
+    "sourceInputsReadBackExactly": 25,
+    "sourceHashes": [
+      {
+        "path": "modules/sharedPassport20261211/README.md",
+        "sha256": "da3ca48bd637f93a3509ec5d5ae24d066d3fc2b153a46844613f8eaf67296ab6"
+      },
+      {
+        "path": "modules/sharedPassport20261211/build.cjs",
+        "sha256": "e2f0242f6e7be4a4fa06903ba166522df9cb7dfd8e1023830d504e358b2620fa"
+      },
+      {
+        "path": "modules/sharedPassport20261211/context.cjs",
+        "sha256": "fa0a10db4308abf4d677b2204db274e6e3938193dbf246cc4a51002074442ce2"
+      },
+      {
+        "path": "modules/sharedPassport20261211/handler.cjs",
+        "sha256": "20a42944f52f4c966723558e08823533409eb609fccc13ae15044d4084fc6171"
+      },
+      {
+        "path": "modules/sharedPassport20261211/owner-gateway.js",
+        "sha256": "80e67d5b13219ebdf6611a3f034a5ab99c1ee51bbc325b9aec03384886dbcab7"
+      },
+      {
+        "path": "modules/sharedPassport20261211/owner-patch.cjs",
+        "sha256": "2f934aa7b6e0652cc992f7449c7859e22e4595249b50e259e2997a4df6e7c965"
+      },
+      {
+        "path": "modules/sharedPassport20261211/owner-test.cjs",
+        "sha256": "c71e9a2f27855e81da8148d1d0762f15ab8c8d962829dd477e7d2092389d71cd"
+      },
+      {
+        "path": "modules/sharedPassport20261211/package.json",
+        "sha256": "5a9a84eedee982416325643e5e7377d0dcb21d1c1bdc63e5842a499437c8c044"
+      },
+      {
+        "path": "modules/sharedPassport20261211/passport-preview.css",
+        "sha256": "db3c46649dc098c5cef86eb9eae01fc1a7c1cbbe62e083a5a56a5145f5a118e6"
+      },
+      {
+        "path": "modules/sharedPassport20261211/passport-preview.js",
+        "sha256": "97a216401fa8bca63b9567e47f4ec828c0c792cfe61baf24f417f53dc1113be5"
+      },
+      {
+        "path": "modules/sharedPassport20261211/projection.cjs",
+        "sha256": "9d22af3011457fc05568ef21bb141595eb1dacb7100eb4b54c4098d5a26e419c"
+      },
+      {
+        "path": "modules/sharedPassport20261211/qr-LICENSE.txt",
+        "sha256": "ce8a7590db451d4b4fe1d4febefe17470a29dae0518b15b0c3fd9c9cb016ce10"
+      },
+      {
+        "path": "modules/sharedPassport20261211/qr.cjs",
+        "sha256": "e0bb689e9067dc526cde547b0fe928eff87404cd8a5b3067badd2895e896b290"
+      },
+      {
+        "path": "modules/sharedPassport20261211/reader.cjs",
+        "sha256": "b33a4f049185c147460d40aed1fda961c349d799cc269ec845eec15c80c79fce"
+      },
+      {
+        "path": "modules/sharedPassport20261211/released/1548.js",
+        "sha256": "088eea1569f3cdf1fd6d61cdc6894e6119fc580e68104cd675e467083734ea88"
+      },
+      {
+        "path": "modules/sharedPassport20261211/released/1562.js",
+        "sha256": "b4e577c724b8e0e1e78d063178d23648fb19f313c932c8fde96b959fc47766cb"
+      },
+      {
+        "path": "modules/sharedPassport20261211/render.cjs",
+        "sha256": "7977f0b7541d0a91e5dc7f8b3cec9c3b77905ccba410af09c3ca8b6ac98fe3fc"
+      },
+      {
+        "path": "modules/sharedPassport20261211/test.cjs",
+        "sha256": "f268bad4e8e13706bd2d2a9a9317d82c48539fb179681ab8072e673666dc8eee"
+      },
+      {
+        "path": "modules/sharedPassport20261211/vendor-qr.cjs",
+        "sha256": "568562420d3e4df859f69f3f128b336906c64437aad7ec60d0e9b922222aa77d"
+      },
+      {
+        "path": "modules/sharedPassport20261211/vercel.json",
+        "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
+      },
+      {
+        "path": "modules/sharedPassport20261211/released/1641.js",
+        "sha256": "f1afab6a018cdfded6280898d534f241ab000d6baf9cbb7c60b80e3e6ed5df44"
+      },
+      {
+        "path": "modules/sharedPassport20261211/released/2305.js",
+        "sha256": "3238fb074efb7fb2a2ecc4abd88c2e5256e2505ac9c02aed67142191dcae1316"
+      },
+      {
+        "path": "modules/sharedPassport20261211/publication.cjs",
+        "sha256": "56d113daac8da3fabdfc5b39427cfe973ba9ea545d106e98b9b1c7309d822cdc"
+      },
+      {
+        "path": "modules/sharedPassport20261211/owner-highlights.js",
+        "sha256": "08532c776ad7381792cb755bc329d020aa11b92399aae796992522f0f060ed08"
+      },
+      {
+        "path": "vercel.json",
+        "sha256": "60b668fe354d56aa5f1dc96b8aa727d6c80231ed57a3031e7fe2eed3d2a13420"
+      }
     ],
-    "browser": [
-      "Final Harris cover, exact identity and actual hero rendered",
-      "Record and Actions tabs work; arrow-key selection updates active tab and fragment",
-      "Configured Action links point to existing exact-asset canonical destinations",
-      "QR disclosure works in preceding equivalent shared-reader deployment",
-      "Alfa identity and distinct configured sharing/mode verified on preceding equivalent renderer deployment",
-      "Readable assistant handoff and copy feedback verified on preceding equivalent renderer deployment",
-      "Explicitly authorized Google sign-in completed; authenticated owner common controls, exact-asset AI Context and original PublicConfig read-only verified",
-      "Yamaha Story -> Public Settings -> Back returns to exact Yamaha in same tab on final source",
-      "Directly opened Alfa PublicConfig -> Back fallback returns to exact Alfa Story on final source",
-      "Natural-aspect Yamaha hero verified large in owner QR modal and visitor cover on preceding equivalent renderer",
-      "Current source: Yamaha Current Story starts at Record with its saved narrative in right column; Actions tab exposes three configured existing exact-asset links",
-      "Current source: Alfa Information starts at Actions with purpose-specific heading",
-      "Current source: PublicConfig title Public Passport & Actions confirmed; current browser account demo does not load Alfa owner settings, so no fresh owner settings comparison claimed"
+    "independentHostedFreshRestores": 2,
+    "artifactFiles": 7523,
+    "artifactTreeSha256": "1eaa992cd5ca837cc3266d7d3e89361156076496e20f441c142d4664464cfa50",
+    "artifactHashAlgorithm": "SHA256 over UTF-16 path-sorted path TAB file-SHA256 LF; includes manifest",
+    "hostedTestsPass": true,
+    "apiChecks": [
+      {
+        "path": "/api/k/KPR-ARHQ-PKBD/context",
+        "status": 200,
+        "kac": "KPR-ARHQ-PKBD",
+        "photos": 8,
+        "records": 0
+      },
+      {
+        "path": "/api/k/KPR-ARHQ-PKBD/context?viewer=owner&mode=for_sale&assetId=86d0f47c-6c88-4366-a376-6ef7ba20627a",
+        "status": 200,
+        "kac": "KPR-ARHQ-PKBD",
+        "photos": 8,
+        "records": 0
+      },
+      {
+        "path": "/k/KPR-ARHQ-PKBD/ai",
+        "status": 200,
+        "photos": 0,
+        "records": 0
+      },
+      {
+        "path": "/k/KPR-E4YG-CPMM",
+        "status": 404,
+        "photos": 0,
+        "records": 0
+      },
+      {
+        "path": "/k/BOAT-2008-3BOZ95?view=public",
+        "status": 200,
+        "photos": 0,
+        "records": 0
+      },
+      {
+        "path": "/api/kai-mailbox/status",
+        "status": 404,
+        "photos": 0,
+        "records": 0
+      }
+    ],
+    "browserPassed": [
+      "Eight real Yamaha Showcase thumbnails, official badges and third chapter rendered",
+      "Opening photo 1 in full-size viewer",
+      "Next advances from 1 of 8 to 2 of 8"
+    ],
+    "browserInterrupted": [
+      "Previous/close/hero-click batch interrupted by browser transport closing; result not certified",
+      "Owner highlight picker and actual Publish/save/reload not browser-accepted on this runtime"
     ],
     "notCertified": [
-      "Clipboard payload independently read back",
-      "Physical phone scan",
-      "Mobile viewport/screenshots",
-      "Child-System KAC destination acceptance",
-      "Real provider/revoked/unrelated-account acceptance",
-      "Browser QR download completion; automated download wait timed out although endpoint SVG attachment response passed",
-      "Latest AI-context and PublicConfig visitor-preview shortcuts require browser acceptance"
+      "Actual publication of owner highlights; no records published by engineering",
+      "Real owner/provider/unrelated/revoked account save/RLS acceptance",
+      "Actual attachment/document opening and source verification badges",
+      "Latest screenshots and phone/mobile acceptance",
+      "Physical QR scan, independent clipboard payload and actual browser QR download"
     ]
   },
   "viewerVisibility": [
     {
       "viewer": "Public visitor",
-      "visibility": "Existing enabled Story identity, full shared hero, saved narrative, configured Actions and permitted copy/QR; no live history, plans, provider relationship or attachments"
+      "canSee": "Saved enabled identity, hero/narrative, eight approved Yamaha Showcase photos, configured Actions and permitted sharing. No history until owner deliberately selects highlights."
     },
     {
-      "viewer": "Assistant/API consumer",
-      "visibility": "Same public projection and approved Action scope; no private access or work authorization"
+      "viewer": "AI/context consumer",
+      "canSee": "Same approved photos and selected history; no private context or authority to perform work."
     },
     {
-      "viewer": "Forwarded link or forged owner/mode parameter",
-      "visibility": "Same public projection; no expanded access"
+      "viewer": "Forwarded or forged owner/mode/assetId URL",
+      "canSee": "Same public projection; final API equality verified."
     },
     {
-      "viewer": "Visitor opening private fleet KAC",
-      "visibility": "Unavailable; no identity or records returned"
+      "viewer": "Private fleet visitor",
+      "canSee": "Unavailable; no asset identity."
     },
     {
-      "viewer": "Authenticated owner in app",
-      "visibility": "Existing authorized workspace and compact Passport controls; owner session and same-stack settings/Back browser verified"
+      "viewer": "Asset owner in PublicConfig",
+      "canSee": "New highlight picker reads only after opening and checks exact owner. Publish is explicit and untested against live data."
     },
     {
-      "viewer": "Authorized provider",
-      "visibility": "Existing workspace rules unchanged; automatic relationship-specific Passport assembly unfinished and not certified"
+      "viewer": "Provider",
+      "canSee": "Existing workspace authorization retained; automatic relationship/plan Passport assembly remains unfinished."
     }
   ],
   "limitations": [
-    "Live reader has no governed item-level publication adapter; no real history is shown",
-    "Legacy production public timeline/context/media permission alignment remains a release gate",
-    "Provider plans and relationships are not assembled into this public Passport",
-    "Common entry panel placement is modern owner Overview; fleet/child-System projection acceptance remains unfinished",
-    "Current Harris hero is the existing illustration, not a new approved boat photograph",
-    "No ForSale/IDS/CRM/robot routes, imports, new Passport database or autonomous execution",
-    "Compiled-artifact overlay, not full Expo/native source equivalence"
+    "Legacy timeline records are not automatically republished. Existing highlights_only flag alone is not treated as per-entry consent.",
+    "Gallery restored; proof documents and external Showcase links are not automatically exposed.",
+    "Live systems/location/financial publication adapters remain unfinished.",
+    "Original production public endpoint/media permission alignment remains a release gate.",
+    "No provider/plan routing, IDS import, new process routes or autonomous execution.",
+    "Compiled artifact overlay; full native/Expo source equivalence not claimed.",
+    "Development/browser environment became unavailable during final UI acceptance; remote builds, exact GitHub readbacks and API checks completed."
   ],
-  "blocked": {
-    "mobile": "Prior automatic approval review rejected phone emulation; no workaround or renewed emulation attempted."
-  },
-  "screenshots": {
-    "beforeDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/before-desktop.jpg",
-    "afterRecordDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/harris-record-desktop.jpg",
-    "afterActionsDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/harris-actions-desktop.jpg",
-    "secondAssetDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/alfa-record-desktop.jpg",
-    "mobile": null,
-    "yamahaPhotoFirstOwner": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/yamaha-photo-first-owner.jpg",
-    "yamahaPassportDesktop": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/yamaha-passport-desktop.jpg",
-    "configuredPassportYamaha": "/Users/andydrake/keepr/output/playwright/shared-passport-20261211/configured-passport-yamaha.jpg"
-  },
   "production": {
     "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
-    "changed": false,
-    "databaseWrites": false,
-    "settingsWrites": false,
-    "requestsSubmitted": false,
-    "migration": false
+    "promotion": false,
+    "migration": false,
+    "engineeringPublishOrSaveActions": false,
+    "settingsDefaultsChanged": false
   },
-  "rollback": "Discard preview or reopen prior immutable deployment; production retains independent verified recovery chain.",
-  "configuration": {
-    "mode": "Saved mode drives purpose, headings and default chapter; URL mode cannot override it",
-    "actions": "Configured list with unchanged precedence/defaults; disabled Actions remove chapter; existing canonical request flow retained",
-    "visibility": "Hero, saved narrative, timeline chapter, footer CTA, copy, native-share and QR controls enforced",
-    "dataUnavailable": "Live systems, location, financials, gallery, proof and timeline are not fetched; configuration cannot publish unapproved records",
-    "unchanged": "No mode defaults, saved settings, live records or production changed"
-  }
+  "rollback": "Reassign only preview alias to prior verified preview deployment dpl_HarDTrTgCd21K8n4o72UE7Cs259Q. Production retains its independent verified ownership recovery chain."
 }
