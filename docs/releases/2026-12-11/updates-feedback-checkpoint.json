@@ -1,0 +1,43 @@
+{
+  "kind": "feature-source-checkpoint",
+  "feature": "whats-new-and-feedback",
+  "sourceCommit": "010407abe14e1868bab867d9e924bdcbc35ac112",
+  "branch": "feature/updates-feedback-20261211",
+  "baseSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "githubReadback": {
+    "filesVerified": 22,
+    "contentAndGitBlobHashesMatch": true
+  },
+  "freshRestore": {
+    "location": "/tmp/keepr-feedback-restore-udnibbiw",
+    "sourceFiles": 22,
+    "testsPassed": 16,
+    "testsFailed": 0,
+    "productionArtifactRestored": false,
+    "description": "Exact feature-source inputs restored and retested; existing local pinned development tools reused."
+  },
+  "sourceIntegration": {
+    "boundedPatch": "modules/updatesFeedback20261211/source-integration.patch",
+    "developmentOnly": true,
+    "preExistingDirtyWorkPreserved": true
+  },
+  "artifacts": {
+    "offlineReview": "output/updates-feedback20261211/review.html",
+    "rebuild": "node modules/updatesFeedback20261211/preview.mjs --offline",
+    "syntheticUIFixture": true,
+    "sharedUICompiled": true
+  },
+  "production": {
+    "changed": false,
+    "databaseChanged": false,
+    "emailsSent": 0
+  },
+  "releaseReady": false,
+  "remaining": [
+    "Assemble into isolated Friday candidate on latest verified production baseline",
+    "Hosted migration and real-account authorization acceptance",
+    "Real Postmark admin delivery and controlled update-email acceptance",
+    "Browser/narrow-screen/native acceptance; blocked locally by listen and file URL policies",
+    "Final exact release preservation and production authorization"
+  ]
+}
