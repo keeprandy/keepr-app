@@ -1,99 +1,103 @@
 {
-  "sourceCommit": "d4067a4f8cf0c0c3a2830a7ad3320e1b5267da8d",
+  "sourceCommit": "a9851addef3a30f942d78835dd9de03bfe20ee32",
   "baselineSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
   "baselineDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
   "database": "jjzjuqxysucqutgjnrkk",
   "artifactFiles": 7523,
-  "artifactTreeSha256": "9272bd1dd78f2cd5bafcdd670a94bd5ea8b6323fa583ee127af382faa5933e5a",
+  "artifactTreeSha256": "6ba88807e914f7a3000f04feacf3cb8abfb6a80348929ecca123060862c4e961",
   "freshGitHubInputRestoreExact": true,
   "authoredInputs": [
     {
-      "path": "README.md",
-      "sha256": "170903a5e6aad338b4b37a59dd8fc7e0cb185f20609ef84933a515fe933123ef"
+      "path": "modules/sharedPassport20261211/README.md",
+      "sha256": "9480417898578d933947d5b5c471ab41f821e9b0f1e7bbe59cad529cb6e60ddf"
     },
     {
-      "path": "build.cjs",
+      "path": "modules/sharedPassport20261211/build.cjs",
       "sha256": "9d03b875d94f7fed61e4241474ef8d6a488723ad78de6952275035960103b627"
     },
     {
-      "path": "context.cjs",
-      "sha256": "031dd376503cc81909ea05244ebefa557ae5be7ce0babe8b52d123ffce1e6f92"
+      "path": "modules/sharedPassport20261211/context.cjs",
+      "sha256": "9d39b7dd6aba731a6052ab6b37cc112c950be6fbdc39e40e6b99fa6b0e1070fe"
     },
     {
-      "path": "handler.cjs",
+      "path": "modules/sharedPassport20261211/handler.cjs",
       "sha256": "20a42944f52f4c966723558e08823533409eb609fccc13ae15044d4084fc6171"
     },
     {
-      "path": "owner-gateway.js",
+      "path": "modules/sharedPassport20261211/owner-gateway.js",
       "sha256": "b60b11965c585bb5dec2ff0e0af23748269765c511958ea48abf7b4dc6966d45"
     },
     {
-      "path": "owner-patch.cjs",
-      "sha256": "0e45fa74143062ff9c36081acc1a4d568084a835743e9dda58b26801ff5e0bed"
+      "path": "modules/sharedPassport20261211/owner-patch.cjs",
+      "sha256": "df227be00e547091843573df6fec328d686a628f1231d482fc4dcc3b8f5abeee"
     },
     {
-      "path": "owner-test.cjs",
+      "path": "modules/sharedPassport20261211/owner-test.cjs",
       "sha256": "2479fabe593c7e18bcde710748512ccd0f274071ac17375b6cfe4f971a984491"
     },
     {
-      "path": "package.json",
+      "path": "modules/sharedPassport20261211/package.json",
       "sha256": "5a9a84eedee982416325643e5e7377d0dcb21d1c1bdc63e5842a499437c8c044"
     },
     {
-      "path": "passport-preview.css",
-      "sha256": "ba549a0c501eeb388925c8ce84a57b7fd6e6e27ac0eeb2e16313055f2ed9f79e"
+      "path": "modules/sharedPassport20261211/passport-preview.css",
+      "sha256": "43d9bc1579653f23f1b9f8a4d91133d9dbe38e9e115ea50e74de7a42dea0eebc"
     },
     {
-      "path": "passport-preview.js",
-      "sha256": "74925315bf62f4a9502a82cf683d7ee7358cd954a7597b8927b302347cb29ed8"
+      "path": "modules/sharedPassport20261211/passport-preview.js",
+      "sha256": "e526818e6cfdc4d6ef1fd50a3d0bb5b2d56745dcea9fb516949d211f03a127de"
     },
     {
-      "path": "projection.cjs",
-      "sha256": "a0218bc6a8987e542a0722823036fea9b4335ad9c7ce990fccc1b0c1d30eda57"
+      "path": "modules/sharedPassport20261211/projection.cjs",
+      "sha256": "0039b180396495f3233d44e28aec23d2982d7ef6eca61eab49f736f7ab350a84"
     },
     {
-      "path": "qr-LICENSE.txt",
+      "path": "modules/sharedPassport20261211/qr-LICENSE.txt",
       "sha256": "ce8a7590db451d4b4fe1d4febefe17470a29dae0518b15b0c3fd9c9cb016ce10"
     },
     {
-      "path": "qr.cjs",
+      "path": "modules/sharedPassport20261211/qr.cjs",
       "sha256": "e0bb689e9067dc526cde547b0fe928eff87404cd8a5b3067badd2895e896b290"
     },
     {
-      "path": "reader.cjs",
+      "path": "modules/sharedPassport20261211/reader.cjs",
       "sha256": "e1999becafea0a0edc6828aaf24a5327e6a3cddfcd205e564cd511ec04192937"
     },
     {
-      "path": "released/1548.js",
+      "path": "modules/sharedPassport20261211/released/1548.js",
       "sha256": "088eea1569f3cdf1fd6d61cdc6894e6119fc580e68104cd675e467083734ea88"
     },
     {
-      "path": "released/1562.js",
+      "path": "modules/sharedPassport20261211/released/1562.js",
       "sha256": "b4e577c724b8e0e1e78d063178d23648fb19f313c932c8fde96b959fc47766cb"
     },
     {
-      "path": "render.cjs",
-      "sha256": "ba4fc793fa1a962acd7aa8757701ea0179645571c00b545c4501308c0d96729b"
+      "path": "modules/sharedPassport20261211/render.cjs",
+      "sha256": "83b2aa43d058d588832e9f53e6bd38a769fb05163ac115f79b8b6f7740c8c25e"
     },
     {
-      "path": "test.cjs",
-      "sha256": "c51fa931bc78aa5f89098ea4e1e02b20838ef6184388d9cdb37d9eb077f38909"
+      "path": "modules/sharedPassport20261211/test.cjs",
+      "sha256": "4a3629a75f8fb5dab2101a543b9b169ca972218406cdd63963904b80156f5241"
     },
     {
-      "path": "vendor-qr.cjs",
+      "path": "modules/sharedPassport20261211/vendor-qr.cjs",
       "sha256": "568562420d3e4df859f69f3f128b336906c64437aad7ec60d0e9b922222aa77d"
     },
     {
-      "path": "vercel.json",
+      "path": "modules/sharedPassport20261211/vercel.json",
       "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
     },
     {
-      "path": "released/1641.js",
+      "path": "modules/sharedPassport20261211/released/1641.js",
       "sha256": "f1afab6a018cdfded6280898d534f241ab000d6baf9cbb7c60b80e3e6ed5df44"
     },
     {
-      "path": "released/2305.js",
+      "path": "modules/sharedPassport20261211/released/2305.js",
       "sha256": "3238fb074efb7fb2a2ecc4abd88c2e5256e2505ac9c02aed67142191dcae1316"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "60b668fe354d56aa5f1dc96b8aa727d6c80231ed57a3031e7fe2eed3d2a13420"
     }
   ],
   "buildManifest": {
@@ -147,11 +151,11 @@
       {
         "id": 2305,
         "beforeSha256": "3238fb074efb7fb2a2ecc4abd88c2e5256e2505ac9c02aed67142191dcae1316",
-        "afterSha256": "dcd2605f7f7a1cceb53443cd8c6ba9e7b1f48fa96af89a199bf63f837d6ff3a7"
+        "afterSha256": "f397175f833d76636c4f7f09e59f4cf6788ea2a613be777f8150e01331d445ad"
       }
     ],
-    "ownerBundle": "index-2e10de561f46356bfcb3e843b6567d7c.js",
-    "ownerBundleSha256": "2e10de561f46356bfcb3e843b6567d7cc2fa088a92286520b10381ae3d53d03f",
+    "ownerBundle": "index-784403b56d2a4fc1bcc76c665c1cafbc.js",
+    "ownerBundleSha256": "784403b56d2a4fc1bcc76c665c1cafbce670e55b8d500e01d9304e8de04a6459",
     "ownerHtmlShells": 22,
     "baselineFilesPreserved": 7487,
     "backendImplementationsPreserved": 37,
@@ -192,7 +196,7 @@
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport/context.cjs",
-        "sha256": "031dd376503cc81909ea05244ebefa557ae5be7ce0babe8b52d123ffce1e6f92"
+        "sha256": "9d39b7dd6aba731a6052ab6b37cc112c950be6fbdc39e40e6b99fa6b0e1070fe"
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport/handler.cjs",
@@ -200,7 +204,7 @@
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport/projection.cjs",
-        "sha256": "a0218bc6a8987e542a0722823036fea9b4335ad9c7ce990fccc1b0c1d30eda57"
+        "sha256": "0039b180396495f3233d44e28aec23d2982d7ef6eca61eab49f736f7ab350a84"
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport/qr-LICENSE.txt",
@@ -216,7 +220,7 @@
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport/render.cjs",
-        "sha256": "ba4fc793fa1a962acd7aa8757701ea0179645571c00b545c4501308c0d96729b"
+        "sha256": "83b2aa43d058d588832e9f53e6bd38a769fb05163ac115f79b8b6f7740c8c25e"
       },
       {
         "path": "functions/api/k/[kac]/context.func/passport-binding.mjs",
@@ -344,23 +348,25 @@
       },
       {
         "path": "static/passport-preview.css",
-        "sha256": "ba549a0c501eeb388925c8ce84a57b7fd6e6e27ac0eeb2e16313055f2ed9f79e"
+        "sha256": "43d9bc1579653f23f1b9f8a4d91133d9dbe38e9e115ea50e74de7a42dea0eebc"
       },
       {
         "path": "static/passport-preview.js",
-        "sha256": "74925315bf62f4a9502a82cf683d7ee7358cd954a7597b8927b302347cb29ed8"
+        "sha256": "e526818e6cfdc4d6ef1fd50a3d0bb5b2d56745dcea9fb516949d211f03a127de"
       }
     ]
   },
   "preview": {
-    "url": "https://keepr-qbkknshc6-see-you-then.vercel.app",
-    "deployment": "dpl_AmTdpn6nXH692gHzxbKrPPcJnR4m",
+    "url": "https://keepr-r8dvqba8p-see-you-then.vercel.app",
+    "deployment": "dpl_HarDTrTgCd21K8n4o72UE7Cs259Q",
     "target": "preview",
     "publicAccess": "Anonymous public summary only; explicit columns; no history, plans, private relationships or attachments queried",
     "authenticatedAccess": "Existing app/client and authorization preserved; production-pinned backend; no engineering settings writes or request submissions",
     "mailboxRoutesEnabled": false,
     "crons": [],
-    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app"
+    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app",
+    "branchAutomaticRootBuilds": false,
+    "branchDeploymentRule": "git.deploymentEnabled[feature/shared-passport-20261211]=false; explicit verified module preview only"
   },
   "rollback": "Discard preview or reopen prior immutable deployment; production retains independent verified recovery chain."
 }
