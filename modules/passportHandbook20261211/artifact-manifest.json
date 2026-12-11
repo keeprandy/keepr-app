@@ -1,0 +1,72 @@
+{
+  "baselineSha": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "baselineDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+  "baselineDatabase": "jjzjuqxysucqutgjnrkk",
+  "previewDatabase": "jjzjuqxysucqutgjnrkk (anonymous public view; reads only)",
+  "baselineBundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01",
+  "modifiedExistingFiles": [
+    "config.json",
+    "functions/api/k/[kac]/context.func/.vc-config.json"
+  ],
+  "baselineFilesPreserved": 7509,
+  "backendImplementationsPreserved": 37,
+  "previewExecutableHandler": "anonymous public summary reader; no private history query, no writes",
+  "crons": [],
+  "artifactFileCount": 7521,
+  "artifactTreeSha256": "a137be9082200071886b8cf2d4023ed6a285a51c2f6c9c7e1b683edd3436ae70",
+  "authoredInputs": [
+    {
+      "path": "README.md",
+      "sha256": "fe91b2c0841983805e493a4445f625d1a7c86cad1925d215580a79792f409453"
+    },
+    {
+      "path": "build.cjs",
+      "sha256": "224b0c147533cea9f6b87a2ece10a767a6f2d952a567095c542f0b4d5f4993c4"
+    },
+    {
+      "path": "context.js",
+      "sha256": "ca21c09f7f60f0bd7ac3100c14e9794320d14693ec1dea66c05545cc18db3ac9"
+    },
+    {
+      "path": "handler.cjs",
+      "sha256": "af00be9b25ad3b74a79dd6c56590e7edc6567364ffb8bb905d1bfc80339c0826"
+    },
+    {
+      "path": "package.json",
+      "sha256": "5a9a84eedee982416325643e5e7377d0dcb21d1c1bdc63e5842a499437c8c044"
+    },
+    {
+      "path": "passport-keeprcode.svg",
+      "sha256": "dee81f55f3f732b20c7323c8883cdb1f645ad076975d4c209c3f4e0b8ff01460"
+    },
+    {
+      "path": "passport-preview.css",
+      "sha256": "bb1636b829d703c3f290ec071ced13a212f722f90222906c7926cc4c8c0618cf"
+    },
+    {
+      "path": "passport-preview.js",
+      "sha256": "f18dde902d4c486e567b108c5e4bd5f40071e70e4ef853eb8d34f90dcc23f6a3"
+    },
+    {
+      "path": "projection.cjs",
+      "sha256": "38444f72d9d238fe68b2ac65d16303cb8b80691dbba5c83f13ea6bfd354e3314"
+    },
+    {
+      "path": "reader.cjs",
+      "sha256": "fe93284701af562dbf3ea0c48d2a6cbe3bbab8d8dde6c8c53329fa7f323de7d2"
+    },
+    {
+      "path": "render.cjs",
+      "sha256": "ef47c5ca4325445b85cb6069528fc9c7a85c0923a5bd3f815f2d1dae09987e68"
+    },
+    {
+      "path": "test.cjs",
+      "sha256": "23f2191b5f6a9d3db81dd9d3a8496f4a9095726bc08104e6436702976da28c8e"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "273a46eb94ad502769129d2b0c68019197bed714f285bc7d28db6202fd0410c8"
+    }
+  ],
+  "freshRemoteSourceRestoreExact": true
+}
