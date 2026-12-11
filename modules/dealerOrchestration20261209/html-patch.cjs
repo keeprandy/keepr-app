@@ -1,0 +1,2 @@
+const assert=require('assert/strict');
+module.exports=function apply(moduleCode,edits){const start=moduleCode.indexOf('const s=')+8,end=moduleCode.lastIndexOf('},604,[]);');assert.ok(start>=8&&end>start);let html=JSON.parse(moduleCode.slice(start,end));for(const {before,after}of edits){assert.equal(html.split(before).length-1,1,'Ambiguous owner Hub edit: '+before.slice(0,55));html=html.replace(before,after);}return moduleCode.slice(0,start)+JSON.stringify(html)+moduleCode.slice(end);};

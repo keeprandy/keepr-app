@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09",
+  "phase": "fleet search and Action scheduling",
+  "checksPassed": 43,
+  "productionPublished": false,
+  "databaseChanged": false,
+  "acceptance": "New search/action revision pending deployment verification",
+  "previousPreview": "https://keepr-is6ojol7r-see-you-then.vercel.app",
+  "limits": [
+    "full-fleet RPC not installed",
+    "cohort batch application and annual cycle generation unfinished",
+    "relative-date rule editor unfinished",
+    "resource/capacity conflicts unfinished",
+    "live proposal and owner-decision acceptance pending",
+    "mobile and second-account acceptance pending"
+  ],
+  "githubCheckpoint": "saved and exact file hashes verified",
+  "hostedPreview": "READY",
+  "localBundleSha256": "5c5372b5c9a7a10ac95055c06f5ab253ee541a6207d2e365b71be3aba5dc6791",
+  "sourceCommit": "6b619722c36f8843005a55d0ad9ec01a7b1d7f0c",
+  "deployment": "dpl_DanuMV88iJr57HnFxHHXRiNZvbKH",
+  "url": "https://keepr-dealer-preview.vercel.app",
+  "ready": false,
+  "hostedReceiptMatchesLocal": false,
+  "freshRestoreMatches": false,
+  "remoteInputsReadBack": 52,
+  "deploymentUrl": "https://keepr-csdipfbkh-see-you-then.vercel.app",
+  "remoteChangedInputsReadBack": 7
+}

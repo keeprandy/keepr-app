@@ -1,0 +1,35 @@
+{
+  "baseDeployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+  "baseSource": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+  "baseBundle": "index-171c2aa8117250d113f53c40a75fd783.js",
+  "bundle": "index-5c5372b5c9a7a10ac95055c06f5ab253.js",
+  "bundleSha256": "5c5372b5c9a7a10ac95055c06f5ab253ee541a6207d2e365b71be3aba5dc6791",
+  "changedModules": [
+    604,
+    3864,
+    3865,
+    3834,
+    2347,
+    1604,
+    1177,
+    603,
+    605
+  ],
+  "addedModules": [
+    7800,
+    7803,
+    7804,
+    7805,
+    7806,
+    7807,
+    7802
+  ],
+  "unrelatedModuleDefinitionsBytePreserved": 2430,
+  "otherArtifactsBytePreserved": 7489,
+  "backendFunctionsBytePreserved": 37,
+  "htmlShells": 22,
+  "database": "jjzjuqxysucqutgjnrkk",
+  "databaseChanged": false,
+  "productionPublished": false,
+  "fullNativeSourceEquivalence": false
+}

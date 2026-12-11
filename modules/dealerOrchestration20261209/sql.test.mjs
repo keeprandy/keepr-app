@@ -1,0 +1,37 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {PGlite} from '/tmp/keepr-dealer-care-tests/node_modules/@electric-sql/pglite/dist/index.js';
+const org='11111111-1111-4111-8111-111111111111',actor='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+test('authorized 7,000-boat SQL rollup, paging, lead windows and foreign/anonymous denial',async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon;create role authenticated;create schema auth;
+ create function auth.uid() returns uuid language sql as $$select nullif(current_setting('test.actor',true),'')::uuid$$;
+ create function activator_user_can_act_for_org(actor uuid,org uuid) returns boolean language sql as $$select actor='${actor}' and org='${org}'$$;
+ create table assets(id uuid primary key,name text,deleted_at timestamptz);
+ create table links(asset_id uuid,organization_id uuid);
+ create function fleet_ops_assets(p_org uuid) returns table(asset_id uuid) language sql as $$select asset_id from links where organization_id=p_org$$;
+ create function keeprspace_user_can_read_playbook(actor uuid,p_plan uuid) returns boolean language sql as $$select actor='${actor}'$$;
+ create table playbooks(id uuid primary key,name text,asset_id uuid,organization_id uuid,status text,metadata jsonb);
+ create index on playbooks(organization_id,asset_id,status);
+ create table playbook_steps(id uuid primary key,playbook_id uuid,action_id uuid,position integer,title text,status text,due_date date);
+ create index on playbook_steps(playbook_id);
+ create table reminders(id uuid primary key,asset_id uuid,status text,extra_metadata jsonb);
+ insert into assets select md5('boat'||n)::uuid,'Synthetic boat '||n,null from generate_series(1,7000)n;
+ insert into links select id,'${org}' from assets;
+ insert into playbooks select id,'Seasonal care',id,'${org}','active','{}' from assets;
+ insert into playbook_steps select md5('step'||n)::uuid,md5('boat'||n)::uuid,null,7,'Spring care',case when n<=10 then 'in_progress' else 'planned' end,case when n<=10 then null else '2027-04-16'::date end from generate_series(1,7000)n;
+ set test.actor='${actor}';`);
+ await db.exec(fs.readFileSync(new URL('./sql/001_fleet_care_outlook.sql',import.meta.url),'utf8'));
+ const query=async(filter='attention',day='2026-12-09',after=null)=> (await db.query(`select fleet_care_outlook($1::uuid,$2::date,$3,$4::uuid,4) value`,[org,day,filter,after])).rows[0].value;
+ const start=performance.now(),all=await query();const elapsed=performance.now()-start;
+ assert.equal(all.connected_boats,7000);assert.equal(all.counts.active,10);assert.equal(all.counts.upcoming,6990);assert.equal(all.items.length,4);assert.equal(all.matching_plans,10);assert.equal(all.has_more,true);assert.equal(all.scope,'entire_authorized_fleet');
+ const page2=await query('attention','2026-12-09',all.next_cursor);assert.equal(page2.items.some(r=>all.items.some(a=>a.plan_id===r.plan_id)),false);
+ const feb=await query('planning','2027-02-16');assert.equal(feb.counts.planning,6990);assert.equal(feb.items[0].planning_date,'2027-02-16');
+ // One boat with another active Plan is counted once, at the most urgent category.
+ await db.exec(`insert into playbooks values(md5('extra')::uuid,'Other care',md5('boat11')::uuid,'${org}','active','{}');insert into playbook_steps values(md5('extra-step')::uuid,md5('extra')::uuid,null,1,'Repair','in_progress',null);`);
+ const duplicate=await query();assert.equal(duplicate.counts.active,11);assert.equal(duplicate.counts.upcoming,6989);assert.equal(duplicate.boats_with_plans,7000);
+ await db.exec(`insert into playbooks values(md5('foreign')::uuid,'Foreign private',md5('boat1')::uuid,'22222222-2222-4222-8222-222222222222','active','{}'),(md5('owner')::uuid,'Owner private',md5('boat1')::uuid,null,'active','{}');`);
+ assert.equal((await query('all')).matching_plans,7001);
+ await assert.rejects(()=>db.query(`select fleet_care_outlook('22222222-2222-4222-8222-222222222222','2026-12-09')`),/not authorized/);
+ await db.exec(`set test.actor='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';`);await assert.rejects(()=>query(),/not authorized/);
+ await db.exec(`set role anon;`);await assert.rejects(()=>query(),/permission denied/);
+ console.log(JSON.stringify({syntheticBoats:7000,active:10,upcoming:6990,firstReadMs:Math.round(elapsed),database:'isolated in-memory PostgreSQL',productionChanged:false}));
+ }finally{await db.close();}});
