@@ -1,44 +1,46 @@
 # Shared Keepr Passport preview
 
-The existing public /k/{KAC} Story is the Passport destination for the same asset. Canonical KeeprLinks and printed QR payloads are unchanged. No second asset, Passport database, destination, migration, production promotion or engineering Publish/Save action.
+The existing /k/{KAC} Public Story is the Passport for the same asset. Canonical KeeprLinks, printed QR destinations, existing PublicConfig and authenticated MCP connection remain authoritative. No production promotion, migration or engineering Publish/Save action.
 
-## Baseline and recovery
+## Current review
+- Runtime source: e8f982b90340630313cee0e1785b62dadb7269b0
+- Deployment: dpl_DdQHyTJJxoqBdjwWJ1urhKs6Sqq7
+- Immutable preview: https://keepr-kee1b8jp9-see-you-then.vercel.app
+- Stable preview: https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app
+- Production baseline: e7aa6e562f175a862139698ddb74c3c39b6b6fef / dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v
+- Production database: jjzjuqxysucqutgjnrkk
 
-Production source e7aa6e562f175a862139698ddb74c3c39b6b6fef; deployment dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v; database jjzjuqxysucqutgjnrkk; bundle SHA256 f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01. This branch retains the exact verified ownership/dashboard/Gmail recovery chain. Dealer PR18, System-hero PR17 and dirty root work remain excluded.
+## Public Passport and AI
+Shared identity, hero, narrative, Showcase, timeline highlights, Actions and sharing obey saved configuration. Approved Showcase photos open the existing full-size gallery with navigation. Official Keepr Enabled marks identify the linked asset and do not certify its history.
 
-Run node modules/sharedPassport20261211/build.cjs from this checkout. It runs both tests, restores the production archive into a fresh temporary directory, checks the baseline bundle, applies four exact module patches (1548,1562,1641,2305), updates 22 HTML bundle references and overlays the shared public reader/renderer. Existing 37 backend implementations remain preserved; preview mailbox routes are disabled and crons are empty. The builder prints the complete deterministic artifact identity. The archived production runtime and authored overlay are recoverable; full native/Expo source equivalence is not claimed.
+The existing keepr.link.context.v2 public envelope is retained. The previous invented external v3 envelope has been removed. The AI view restores allowed system descriptors through the existing anonymous exact-KAC source manifest; it does not republish legacy receipt/insurance/resource names. Structured year remains unknown if the database has no year. Owner narrative is distinct from dated evidence.
 
-## Public Passport & Actions
+Use Keepr with your AI appears on the Passport and public AI page. ChatGPT gets a short prompt and the current public Passport link via q, with clipboard fallback. Claude and Gemini copy the prompt and open their web apps with explicit paste instructions. The existing owner AI Context screen buttons use the same link-first approach. No private records, credentials or session parameters are added to the prompt. Prefilling is not represented as a guaranteed vendor API. Actual assistant launch/clipboard and URL retrieval acceptance remain pending.
 
-Saved mode sets purpose, headings and the opening chapter. Saved supported Actions retain their existing precedence/defaults and existing canonical request destinations. Hidden timeline/narrative sections are absent rather than displayed as large placeholders. Hero, narrative, footer CTA, copy, native-share and QR obey independent saved controls. URL mode/viewer/assetId and fragments do not expand access. Owner AI Context and PublicConfig stay in the existing navigation stack; Back returns to the originating asset, with a direct-link fallback.
+The same base KAC responds to an explicit application/json request with the existing v2 projection, advertises AI/JSON alternate links in HTTP headers, and exposes visible AI links in server-rendered HTML. Browser requests keep the Passport. Assistants unable to retrieve links can receive the copied public brief with actual source/photo/action URLs.
 
-## Showcase and Keepr Enabled
+## MCP alignment
+See MCP-ALIGNMENT.md. ChatGPT OAuth, client registration, scope, registered tools, grants and approval configuration are unchanged. Public Action URLs are request forms, not MCP execution verbs or work approval. Read-only describes the current public/read grant, not Keepr's product limit. Requests and changes follow existing connected-account permissions and approvals.
 
-The anonymous reader invokes the existing exact-KAC public-story-media function, accepts only explicitly selected Showcase image IDs, binds them to the resolved asset and validates IDs. Raw filenames, captions, notes, storage URLs, documents and external links are not exposed. The Yamaha final context has all eight existing approved photos. Showcase thumbnails and hero open a full-size dialog with next/previous, keyboard arrows, Escape and a close button. Official existing Keepr Enabled marks return to hero, thumbnails, viewer and owner/visitor QR cards. The mark identifies the linked activated asset; it is not a verification certificate.
+34 existing MCP/authorization/context source tests passed locally. Live Keepr Staging comparison requires reauthentication; no reconnect was started. Source tests are not certification of a deployed MCP account or approval status.
 
-## Deliberately shared timeline highlights
+## Owner controls and routing
+PublicConfig retains modes, defaults, Actions and Visibility. Loading saved config does not autosave hydration. Its collapsed owner-only highlight picker reads dated entries only after expansion, requires reviewed public text and sensitivity choices, and explicitly publishes references in existing publicConfig.story.passportHighlights. It rechecks ownership/current metadata and uses updated_at concurrency matching. Engineering published no records and changed no settings. Actual Publish/save/reload, concurrent changes and cross-account RLS remain gates.
 
-The new collapsed Shared highlights section inside existing PublicConfig loads current dated service_records only after the signed-in viewer opens it and is confirmed as the exact asset owner. The owner selects real entries, edits the public title and optional detail, classifies sensitivity and optionally shares actual evidence counts. Nothing is published merely by opening the selector.
+Open in Keepr uses released Story route names/parameters. An explicit inaccessible vehicle/home/other target now shows unavailable rather than silently selecting the first owned asset. This corrects a browser-observed Demo account fallback from the requested Yamaha to another vehicle. Final browser acceptance of the fix and the full signed-out return journey remain pending.
 
-Publish selected highlights is explicit. It reads current asset metadata again, checks owner, validates selected existing IDs and applicable sensitivity permissions, merges only publicConfig.story.passportHighlights into the existing metadata and uses updated_at for optimistic concurrency. It creates no records or tables and does not enable public view or change the mode/visibility defaults. Normal config hydration is prevented from triggering autosave; actual user edits retain existing save behavior.
+## Build and evidence
+Run node modules/sharedPassport20261211/build.cjs. The build restores the archived production recovery chain, verifies the baseline bundle, applies seven exact module patches (1545,1548,1562,1579,1602,1641,2305), updates 22 HTML references, and preserves 37 backend implementations. Mailbox routes are disabled and crons empty in preview.
 
-Public history is fetched only for deliberately selected IDs, constrained to exact KAC and asset. The query never requests raw timeline titles, descriptions, notes or attachments. It reads real dates and linked document/photo counts; displayed title/detail are the owner's reviewed public text. Counts require the saved proof/badge permission and the per-highlight choice. No unsupported Verified label or listing-import certification is added. Story, readable AI brief and context API receive the same public projection.
+58 automated Passport checks passed in the hosted final build. All 30 runtime/deployment inputs were independently read back exactly from GitHub. Current artifact: 7524 files, SHA256 f3b8f84220bf352521fea492f862466654de0bdecafb807a103e3002490d80c9. Algorithm: SHA256 over UTF-16 path-sorted path TAB file-SHA256 LF; includes manifest. The preceding v2/routing candidate also had two independent local fresh builds with matching artifact identity; that is not claimed for the final handoff changes.
 
-There are currently no live published highlights in the checked Yamaha. Engineering did not publish owner records, alter settings, submit requests or run a migration. Actual Publish/save/reload, concurrent owner settings edits and real cross-account authorization remain acceptance gates. Keep the selector in preview until those checks complete.
+Final hosted API checks: Yamaha has eight systems, eight approved photos, zero shared timeline entries and zero published source documents. Forged mode/viewer/other-asset parameters return identical context. Private purpose returns401; private fleet KAC returns404. The base page exposes all three AI buttons.
 
-## Deployment and validation
+An independent web-reader test could not retrieve production or preview URLs. Server-side connector fetches succeeded, but that does not establish third-party assistant retrieval. The computer/browser connection disconnected before final assistant, clipboard and screenshot checks. Do not claim that every assistant can read every shared link.
 
-Runtime source: b5783ef11c615f0ca4c55326b1e6de13c8028a81
-Verified preview: https://keepr-op7pykt95-see-you-then.vercel.app
-Stable preview: https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app
-Independent recovery build: https://keepr-6j1u6y1ug-see-you-then.vercel.app
+## Release gates
+Real owner-highlight publishing/concurrency and provider/unrelated/revoked permission acceptance; proof documents/external links; relationship/plan projections; legacy production endpoint/media privacy alignment; full signed-out routing; phone/mobile screenshots; physical QR scan and QR download; external assistant retrieval/prefill/clipboard; full native source equivalence. Production readiness is not asserted.
 
-50 automated checks pass. All 25 runtime/deployment inputs were independently read back exactly from GitHub. Two independent hosted fresh restores produce 7,523 identical artifact files, SHA256 1eaa992cd5ca837cc3266d7d3e89361156076496e20f441c142d4664464cfa50. See verification.json and artifact-manifest.json for the precise hash algorithm and limits.
+Branch-only automatic root deployment remains disabled to prevent an unverified root build replacing this preview with a different authentication backend. Explicit module previews remain available; production and other branches are unchanged. Dealer PR18, System-hero PR17 and dirty root work are excluded.
 
-Browser verified eight Yamaha photos, official badging, photo opening and Next on the equivalent gallery renderer. The browser/development environment disconnected during the Previous/close/hero batch, before owner-selector acceptance or final screenshots. Those are not certified. Mobile, physical scan, independent clipboard readback and real browser QR download remain unverified.
-
-Root vercel.json disables automatic Git deployment only for feature/shared-passport-20261211. Explicit verified module previews still deploy; this prevents default root builds from overwriting the preview alias with the wrong authentication backend. Production and other branches are unchanged.
-
-Live systems/location/financial adapters, proof document/link publication, source verification certification, relationship/plan Passport assembly, provider/revoked/unrelated account acceptance, child-System destination acceptance and legacy production public endpoint/media privacy alignment remain release gates. No IDS/import/robot integration or autonomous work authorization is implemented.
-
-Rollback: reassign the preview alias to dpl_HarDTrTgCd21K8n4o72UE7Cs259Q. Production retains its separate ownership recovery script and deployment.
+Rollback affects preview only: reassign stable alias to dpl_FJrHjfPCSQomCNxDw14YDi1EptPe. Stop at preview for review.
