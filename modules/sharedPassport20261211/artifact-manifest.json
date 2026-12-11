@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "e8f982b90340630313cee0e1785b62dadb7269b0",
+  "deployment": "dpl_DdQHyTJJxoqBdjwWJ1urhKs6Sqq7",
+  "files": 7524,
+  "sha256": "f3b8f84220bf352521fea492f862466654de0bdecafb807a103e3002490d80c9",
+  "algorithm": "SHA256 over UTF-16 path-sorted path TAB file-SHA256 LF; includes manifest",
+  "inputCount": 30,
+  "exactGithubReadback": true,
+  "finalIndependentBuildCount": 1,
+  "previousCandidateIndependentLocalBuilds": 2
+}

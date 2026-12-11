@@ -1,0 +1,126 @@
+{
+  "sourceCommit": "e8f982b90340630313cee0e1785b62dadb7269b0",
+  "baseline": {
+    "source": "e7aa6e562f175a862139698ddb74c3c39b6b6fef",
+    "deployment": "dpl_8z4WQWG6NbrMgTxdcPNJwyw5q79v",
+    "database": "jjzjuqxysucqutgjnrkk",
+    "bundleSha256": "f95dcc04057219571651fb432ae6f3d709ca502ae27c504cdcbf84706723ba01"
+  },
+  "preview": {
+    "id": "dpl_DdQHyTJJxoqBdjwWJ1urhKs6Sqq7",
+    "url": "keepr-kee1b8jp9-see-you-then.vercel.app",
+    "sha": "e8f982b90340630313cee0e1785b62dadb7269b0",
+    "target": "preview",
+    "stableAlias": "https://keepr-app-git-feature-shared-passport-20261211-see-you-then.vercel.app",
+    "automaticBranchRootDeployments": false
+  },
+  "artifact": {
+    "files": 7524,
+    "sha256": "f3b8f84220bf352521fea492f862466654de0bdecafb807a103e3002490d80c9",
+    "algorithm": "SHA256 over UTF-16 path-sorted path TAB file-SHA256 LF; includes manifest"
+  },
+  "authoredInputs": {
+    "count": 30,
+    "readBackExactly": true,
+    "paths": [
+      "modules/sharedPassport20261211/README.md",
+      "modules/sharedPassport20261211/build.cjs",
+      "modules/sharedPassport20261211/context.cjs",
+      "modules/sharedPassport20261211/handler.cjs",
+      "modules/sharedPassport20261211/owner-gateway.js",
+      "modules/sharedPassport20261211/owner-patch.cjs",
+      "modules/sharedPassport20261211/owner-test.cjs",
+      "modules/sharedPassport20261211/package.json",
+      "modules/sharedPassport20261211/passport-preview.css",
+      "modules/sharedPassport20261211/passport-preview.js",
+      "modules/sharedPassport20261211/projection.cjs",
+      "modules/sharedPassport20261211/qr-LICENSE.txt",
+      "modules/sharedPassport20261211/qr.cjs",
+      "modules/sharedPassport20261211/reader.cjs",
+      "modules/sharedPassport20261211/released/1548.js",
+      "modules/sharedPassport20261211/released/1562.js",
+      "modules/sharedPassport20261211/render.cjs",
+      "modules/sharedPassport20261211/test.cjs",
+      "modules/sharedPassport20261211/vendor-qr.cjs",
+      "modules/sharedPassport20261211/vercel.json",
+      "modules/sharedPassport20261211/released/1641.js",
+      "modules/sharedPassport20261211/released/2305.js",
+      "modules/sharedPassport20261211/publication.cjs",
+      "modules/sharedPassport20261211/owner-highlights.js",
+      "vercel.json",
+      "modules/sharedPassport20261211/workspace.cjs",
+      "modules/sharedPassport20261211/released/1545.js",
+      "modules/sharedPassport20261211/released/1579.js",
+      "modules/sharedPassport20261211/released/1602.js",
+      "modules/sharedPassport20261211/MCP-ALIGNMENT.md"
+    ]
+  },
+  "tests": {
+    "passportHosted": {
+      "passed": 58,
+      "failed": 0
+    },
+    "mcpSourceLocal": {
+      "passed": 34,
+      "failed": 0,
+      "liveConnectionVerified": false
+    }
+  },
+  "modulesPatched": [
+    1545,
+    1548,
+    1562,
+    1579,
+    1602,
+    1641,
+    2305
+  ],
+  "backendImplementationsPreserved": 37,
+  "htmlReferences": 22,
+  "acceptance": {
+    "publicSchema": "keepr.link.context.v2",
+    "yamaha": {
+      "systems": 8,
+      "photos": 8,
+      "sharedHistory": 0,
+      "publishedSources": 0,
+      "structuredYear": null
+    },
+    "forgedParamsEqual": true,
+    "privatePurposeStatus": 401,
+    "privateFleetStatus": 404,
+    "basePageAiButtons": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "externalWebReader": "Could not retrieve production or preview URL; not certified",
+    "finalBrowser": "Unavailable after transport disconnected",
+    "MCP": "Live staging comparison requires reauthentication; no reconnect or configuration change"
+  },
+  "mcpChanges": {
+    "oauth": false,
+    "clientRegistration": false,
+    "scope": false,
+    "toolCatalog": false,
+    "grants": false,
+    "approvalSettings": false
+  },
+  "production": {
+    "promotion": false,
+    "migration": false,
+    "settingsWrites": false,
+    "engineeringPublish": false
+  },
+  "notVerified": [
+    "External assistant prompt/prefill/clipboard and retrieval",
+    "Final exact-asset unavailable UI and full signed-out return",
+    "Owner highlight publish/save/reload, concurrency, provider/unrelated/revoked RLS",
+    "Proof document/external link publication",
+    "Legacy production public endpoint/media privacy alignment",
+    "Relationship/plan projections",
+    "Mobile screenshots, physical QR, actual QR download",
+    "Full native-source equivalence"
+  ],
+  "rollback": "Preview alias to dpl_FJrHjfPCSQomCNxDw14YDi1EptPe"
+}
